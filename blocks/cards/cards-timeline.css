@@ -177,8 +177,8 @@
   line-height: 27px;
 }
 
-.cards.timeline .cards-timeline-body p + p,
-.cards.timeline .cards-timeline-body .prosemirror-editor + .prosemirror-editor p {
+.cards.timeline .cards-timeline-body p:not(:first-of-type),
+.cards.timeline .cards-timeline-body .prosemirror-editor:not(:first-child, :has(h4)) p {
   margin-top: 27px;
 }
 
@@ -279,8 +279,8 @@
   line-height: 24px;
 }
 
-.cards.timeline .cards-timeline-modal-text p + p,
-.cards.timeline .cards-timeline-modal-text .prosemirror-editor + .prosemirror-editor p {
+.cards.timeline .cards-timeline-modal-text p:not(:first-of-type),
+.cards.timeline .cards-timeline-modal-text .prosemirror-editor:not(:first-child) p {
   margin-top: 24px;
 }
 
