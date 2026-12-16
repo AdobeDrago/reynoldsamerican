@@ -277,6 +277,11 @@ export default {
     WebImporter.rules.createMetadata(main, document);
     WebImporter.rules.transformBackgroundImages(main, document);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+    // Charts hosted as DA media (rasterised from the source's inline SVG) keep their /media-da/
+    // path: adjustImageUrls resolves it against the source origin, where it does not exist.
+    main.querySelectorAll('img[src*="/media-da/"]').forEach((img) => {
+      img.setAttribute('src', new URL(img.getAttribute('src'), url).pathname);
+    });
 
     // A fragment's nodes left `main` before afterTransform: finalize it the same way, without the
     // page-only section breaks and metadata.
