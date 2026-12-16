@@ -1,0 +1,115 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* subnav: in-page anchor bar, fixed under the header once scrolled to (source: .anniversary__subnav) */
+.cards.subnav .cards-subnav-nav {
+  box-sizing: border-box;
+  padding: 24px 5%;
+  background-color: #fff;
+  box-shadow: rgb(217 217 217 / 25%) 0 4px 4px 0;
+}
+
+/* fixed: the source pins the 15px colour break and the bar together under the header */
+.cards.subnav.is-fixed .cards-subnav-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: 39px;
+}
+
+.cards.subnav.is-fixed .cards-subnav-nav::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background:
+    linear-gradient(90deg, #0e2b63 42%, transparent 42%),
+    linear-gradient(90deg, #004f9f 58%, transparent 58%),
+    linear-gradient(90deg, #10b0e6 72%, transparent 72%),
+    linear-gradient(90deg, #c6c8ca 81%, transparent 81%),
+    linear-gradient(90deg, #ec230e 90%, transparent 90%),
+    linear-gradient(90deg, #ae1e23 100%, transparent);
+  content: "";
+}
+
+.cards.subnav .cards-subnav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cards.subnav .cards-subnav-list::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.cards.subnav .cards-subnav-item {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.cards.subnav a.cards-subnav-link:any-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.64px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.3s ease-in-out;
+}
+
+.cards.subnav .cards-subnav-link::before {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin: 0 0 4px;
+  border-radius: 999px;
+  background-color: currentcolor;
+  transition: 0.3s ease-in-out;
+}
+
+/* links other than the current section are dimmed (dot dimmed again), full on hover */
+.cards.subnav a.cards-subnav-link:not([aria-current="true"]),
+.cards.subnav a.cards-subnav-link:not([aria-current="true"])::before {
+  opacity: 0.7;
+}
+
+.cards.subnav a.cards-subnav-link:hover,
+.cards.subnav a.cards-subnav-link:hover::before {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.cards.subnav .cards-subnav-item-1 a.cards-subnav-link:any-link {
+  color: #4faf46;
+}
+
+.cards.subnav .cards-subnav-item-2 a.cards-subnav-link:any-link {
+  color: #e72481;
+}
+
+.cards.subnav .cards-subnav-item-3 a.cards-subnav-link:any-link {
+  color: #ef7d00;
+}
+
+.cards.subnav .cards-subnav-item-4 a.cards-subnav-link:any-link {
+  color: #0f2b64;
+}
+
+@media (width >= 900px) {
+  .cards.subnav a.cards-subnav-link:any-link {
+    gap: 20px;
+  }
+}

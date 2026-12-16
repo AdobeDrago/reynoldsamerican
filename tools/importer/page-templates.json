@@ -1,0 +1,1364 @@
+{
+  "templates": [
+    {
+      "name": "search",
+      "urls": [
+        "https://www.reynoldsamerican.com/?s"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/?s",
+      "description": "To be named in naming step",
+      "blocks": [
+        {
+          "name": "search-results",
+          "instances": [
+            "main.main > div.container > div.search-page",
+            "div.search-page"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Search form, results and pagination",
+          "selector": [
+            "main.main > div.container > div.search-page",
+            "div.search-page"
+          ],
+          "style": null,
+          "blocks": [
+            "search-results"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "urls": [
+        "https://www.reynoldsamerican.com/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/",
+      "description": "To be named in naming step",
+      "blocks": [],
+      "urlPattern": "/"
+    },
+    {
+      "name": "esg-reports",
+      "urls": [
+        "https://www.reynoldsamerican.com/esg-reports/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/esg-reports/",
+      "description": "Content page: esg-reports",
+      "blocks": [
+        {
+          "name": "columns-callout",
+          "instances": [
+            "section.general-content.thr-special-second-column .inner.content-row"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "section.general-content:not(.thr-special-second-column) .inner.content-row"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "section.news-category-block .news-slider-wrapper"
+          ]
+        }
+      ],
+      "urlPattern": "/esg-reports/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "main.main > section.smallhero",
+            "section.smallhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            "section.smallhero .container > h1"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Purpose statement",
+          "selector": [
+            "main.main > section.general-content.thr-special-second-column",
+            "section.thr-special-second-column"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-callout"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Guidance and reporting",
+          "selector": [
+            "main.main > section.general-content.bg-gray:has(.content-row)",
+            "main.main > section.general-content.bg-gray:nth-of-type(3)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Five impact areas",
+          "selector": [
+            "main.main > section.general-content.bg-white:not(.thr-special-second-column):has(.content-row)",
+            "main.main > section.general-content.bg-white:nth-of-type(4)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Ambitions",
+          "selector": [
+            "main.main > section.general-content.bg-gray:not(:has(.content-row))",
+            "main.main > section.general-content.bg-gray:nth-of-type(5)"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [],
+          "defaultContent": [
+            "section.general-content.bg-gray:not(:has(.content-row)) .inner > h2",
+            "section.general-content.bg-gray:not(:has(.content-row)) .inner > p:has(img)"
+          ]
+        },
+        {
+          "id": "rc7",
+          "name": "Discover more",
+          "selector": [
+            "main.main > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "Sustainability articles",
+          "selector": [
+            "main.main > section.news-category-block",
+            "section.news-category-block.container"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block > h2.news-category-title",
+            "section.news-category-block > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc9",
+          "name": "Closing rule",
+          "selector": [
+            "main.main > hr"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc10",
+          "name": "Forward-looking statements disclaimer",
+          "selector": [
+            "main.main > section.general-content.bg-white:has(.inner > h6)",
+            "main.main > section.general-content.bg-white:nth-of-type(8)"
+          ],
+          "style": "disclaimer",
+          "blocks": [],
+          "defaultContent": [
+            "section.general-content.bg-white:has(.inner > h6) .inner > h6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leadership",
+      "urls": [
+        "https://www.reynoldsamerican.com/leadership/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/leadership/",
+      "description": "Content page: leadership",
+      "blocks": [
+        {
+          "name": "cards-leadership",
+          "instances": [
+            "section.leadership-section > div.grid"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "section.news-category-block .news-slider-wrapper"
+          ]
+        }
+      ],
+      "urlPattern": "/leadership/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "main.main > section.smallhero",
+            "section.smallhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            "section.smallhero .container > h1"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Leadership grid",
+          "selector": [
+            "main.main > section.leadership-section",
+            "section.leadership-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-leadership"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Discover more",
+          "selector": [
+            "main.main > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "Growing A Smokeless America articles",
+          "selector": [
+            "main.main > section.news-category-block",
+            "section.news-category-block.container"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block > h2.news-category-title",
+            "section.news-category-block > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Closing rule",
+          "selector": [
+            "main.main > hr"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "media-center",
+      "urls": [
+        "https://www.reynoldsamerican.com/media-center/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/media-center/",
+      "description": "Content page: media-center",
+      "blocks": [
+        {
+          "name": "columns-panels",
+          "instances": [
+            "section.two-column-cta > .cta-columns"
+          ]
+        },
+        {
+          "name": "cards-jump-menu",
+          "instances": [
+            "div.news-filter-form > form.news-category-dropdown",
+            "form.news-category-dropdown"
+          ]
+        },
+        {
+          "name": "search-inline",
+          "instances": [
+            "div.news-filter-form > form.news-search-form",
+            "form.news-search-form"
+          ]
+        },
+        {
+          "name": "cards-featured",
+          "instances": [
+            "section.featured-articles-block > .featured-articles-container"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "section.news-category-block .news-slider-wrapper"
+          ]
+        },
+        {
+          "name": "cards-social",
+          "instances": [
+            "main.main > section.general-content.bg-white .inner > div"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "main.main > div.accordion",
+            "div.accordion"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        }
+      ],
+      "urlPattern": "/media-center/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "main.main > section.smallhero",
+            "section.smallhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            "section.smallhero h1"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Media Inquiries",
+          "selector": [
+            "main.main > section.two-column-cta",
+            "section.two-column-cta"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-panels"
+          ],
+          "defaultContent": [
+            "section.two-column-cta > h2.cta-title"
+          ]
+        },
+        {
+          "id": "rc3",
+          "name": "Category jump menu and news search",
+          "selector": [
+            "#news-category-dropdown",
+            "main.main > div.news-filter-form"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-jump-menu",
+            "search-inline"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Latest Updates",
+          "selector": [
+            "main.main > section.featured-articles-block",
+            "section.featured-articles-block"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-featured"
+          ],
+          "defaultContent": [
+            "section.featured-articles-block > h2.cta-title"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Press Releases articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/press-releases/'])",
+            "main.main > section.news-category-block.container:nth-of-type(4)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/press-releases/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/press-releases/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/press-releases/']) + hr",
+            "main.main > hr:nth-of-type(1)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "For The Record articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/for-the-record/'])",
+            "main.main > section.news-category-block.container:nth-of-type(5)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/for-the-record/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/for-the-record/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/for-the-record/']) + hr",
+            "main.main > hr:nth-of-type(2)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc9",
+          "name": "Features articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/features/'])",
+            "main.main > section.news-category-block.container:nth-of-type(6)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/features/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/features/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc10",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/features/']) + hr",
+            "main.main > hr:nth-of-type(3)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc11",
+          "name": "Building a Smokeless World articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/building-a-smokeless-world/'])",
+            "main.main > section.news-category-block.container:nth-of-type(7)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/building-a-smokeless-world/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/building-a-smokeless-world/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc12",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/building-a-smokeless-world/']) + hr",
+            "main.main > hr:nth-of-type(4)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc13",
+          "name": "Growing Community articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-community/'])",
+            "main.main > section.news-category-block.container:nth-of-type(8)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-community/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-community/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc14",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-community/']) + hr",
+            "main.main > hr:nth-of-type(5)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc15",
+          "name": "Growing Responsibly articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-responsibly/'])",
+            "main.main > section.news-category-block.container:nth-of-type(9)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-responsibly/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-responsibly/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc16",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-responsibly/']) + hr",
+            "main.main > hr:nth-of-type(6)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc17",
+          "name": "Growing Innovation articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-innovation/'])",
+            "main.main > section.news-category-block.container:nth-of-type(10)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-innovation/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-innovation/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc18",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-innovation/']) + hr",
+            "main.main > hr:nth-of-type(7)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc19",
+          "name": "Growing Careers articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-careers/'])",
+            "main.main > section.news-category-block.container:nth-of-type(11)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-careers/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-careers/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc20",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-careers/']) + hr",
+            "main.main > hr:nth-of-type(8)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc21",
+          "name": "Growing Performance articles",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-performance/'])",
+            "main.main > section.news-category-block.container:nth-of-type(12)"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-performance/']) > h2.news-category-title",
+            "section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-performance/']) > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc22",
+          "name": "Rule",
+          "selector": [
+            "main.main > section.news-category-block:has(> h2.news-category-title a[href*='/news-category/growing-performance/']) + hr",
+            "main.main > hr:nth-of-type(9)"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rc23",
+          "name": "Social links",
+          "selector": [
+            "main.main > section.general-content.bg-white",
+            "section.general-content.bg-white:not(.no-padding):not(.thr-special-second-column)"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-social"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc24",
+          "name": "FAQ",
+          "selector": [
+            "main.main > div.accordion",
+            "div.accordion"
+          ],
+          "style": null,
+          "blocks": [
+            "accordion-faq"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc28",
+          "name": "Discover more",
+          "selector": [
+            "main.main > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "our-history",
+      "urls": [
+        "https://www.reynoldsamerican.com/our-history/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/our-history/",
+      "description": "Content page: our-history",
+      "blocks": [
+        {
+          "name": "cards-subnav",
+          "instances": [
+            ".anniversary__subnav .anniversary__period-list"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "section.media-text .media-text__columns"
+          ]
+        },
+        {
+          "name": "cards-videos",
+          "instances": [
+            "div.video-carousel .video-stories-slideshow"
+          ]
+        },
+        {
+          "name": "cards-timeline",
+          "instances": [
+            ".anniversary__period > .container > .anniversary__period-bottom"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        }
+      ],
+      "urlPattern": "/our-history/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "div.anniversary > div.anniversary__subhero",
+            ".anniversary__subhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            ".anniversary__subhero .container > h1"
+          ]
+        },
+        {
+          "id": "rc3",
+          "name": "Sticky period sub-navigation",
+          "selector": [
+            "div.anniversary > div.fixed-on-scroll > div.anniversary__subnav",
+            ".anniversary__subnav"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-subnav"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Growing America intro (video)",
+          "selector": [
+            "section#growing-america.media-text",
+            "#growing-america"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Growing America video stories carousel",
+          "selector": [
+            "div.anniversary__intro > div.video-carousel",
+            "div.video-carousel.bg-white"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-videos"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "N.C. economy (text beside image)",
+          "selector": [
+            "div.anniversary__intro > section.media-text:nth-of-type(2)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "N.C. manufacturing (text beside image)",
+          "selector": [
+            "div.anniversary__intro > section.media-text:nth-of-type(3)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc8",
+          "name": "N.C. job growth (text beside image)",
+          "selector": [
+            "div.anniversary__intro > section.media-text:nth-of-type(4)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc9",
+          "name": "Timeline title band",
+          "selector": [
+            "div.anniversary > div.anniversary__timeline-intro",
+            ".anniversary__timeline-intro"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            ".anniversary__timeline-intro .container > h2"
+          ]
+        },
+        {
+          "id": "rc10",
+          "name": "Timeline period 1850 \u2013 1918",
+          "selector": [
+            "#establishing-the-foundation.anniversary__period",
+            "#establishing-the-foundation"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-timeline"
+          ],
+          "defaultContent": [
+            "#establishing-the-foundation .anniversary__period-top > .years",
+            "#establishing-the-foundation .anniversary__period-top > .label"
+          ]
+        },
+        {
+          "id": "rc11",
+          "name": "Timeline period 1918 \u2013 1975",
+          "selector": [
+            "#growth-expansion-progression.anniversary__period",
+            "#growth-expansion-progression"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-timeline"
+          ],
+          "defaultContent": [
+            "#growth-expansion-progression .anniversary__period-top > .years",
+            "#growth-expansion-progression .anniversary__period-top > .label"
+          ]
+        },
+        {
+          "id": "rc12",
+          "name": "Timeline period 1975 \u2013 Today",
+          "selector": [
+            "#transforming-in-a-new-era.anniversary__period",
+            "#transforming-in-a-new-era"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-timeline"
+          ],
+          "defaultContent": [
+            "#transforming-in-a-new-era .anniversary__period-top > .years",
+            "#transforming-in-a-new-era .anniversary__period-top > .label"
+          ]
+        },
+        {
+          "id": "rc13",
+          "name": "Informational disclaimer",
+          "selector": [
+            "div.anniversary > div.anniversary__disclaimer",
+            ".anniversary__disclaimer"
+          ],
+          "style": "rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            ".anniversary__disclaimer-inner > p"
+          ]
+        },
+        {
+          "id": "rc15",
+          "name": "Discover more",
+          "selector": [
+            "div.anniversary > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reducing-harm",
+      "urls": [
+        "https://www.reynoldsamerican.com/reducing-harm/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/reducing-harm/",
+      "description": "Content page: reducing-harm",
+      "blocks": [
+        {
+          "name": "columns-callout",
+          "instances": [
+            "section.general-content.thr-special-second-column .inner.content-row"
+          ]
+        },
+        {
+          "name": "cards-risk-continuum",
+          "instances": [
+            "main.main > div.risk-continuum-graph",
+            "div.risk-continuum-graph"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "section.news-category-block .news-slider-wrapper"
+          ]
+        }
+      ],
+      "urlPattern": "/reducing-harm/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "main.main > section.smallhero",
+            "section.smallhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            "section.smallhero h1"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "THR opportunity statement",
+          "selector": [
+            "main.main > section.general-content.thr-special-second-column",
+            "section.thr-special-second-column"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-callout"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "THR highlighted statement",
+          "selector": [
+            "main.main > div.esg-highlighted-text",
+            "div.esg-highlighted-text"
+          ],
+          "style": "blue, centered",
+          "blocks": [],
+          "defaultContent": [
+            "div.esg-highlighted-text > .container > p"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "Empowering Adult Smoker Choice",
+          "selector": [
+            "main.main > section.general-content.empowering-adult-smoker-choice",
+            "section.empowering-adult-smoker-choice"
+          ],
+          "style": "light-grey",
+          "blocks": [],
+          "defaultContent": [
+            "section.empowering-adult-smoker-choice .inner > h2",
+            "section.empowering-adult-smoker-choice .inner > p"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "The Risk Continuum intro",
+          "selector": [
+            "main.main > section.general-content.bg-gray:not(.empowering-adult-smoker-choice)",
+            "main.main > section.general-content.bg-gray:nth-of-type(4)"
+          ],
+          "style": "light-grey",
+          "blocks": [],
+          "defaultContent": [
+            "section.general-content.bg-gray:not(.empowering-adult-smoker-choice) .inner > h2",
+            "section.general-content.bg-gray:not(.empowering-adult-smoker-choice) .inner > p"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "Risk continuum graph with product pop-ups",
+          "selector": [
+            "main.main > div.risk-continuum-graph",
+            "div.risk-continuum-graph"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-risk-continuum"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc8",
+          "name": "Discover more",
+          "selector": [
+            "main.main > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        },
+        {
+          "id": "rc9",
+          "name": "Building a Smokeless World articles",
+          "selector": [
+            "main.main > section.news-category-block",
+            "section.news-category-block.container"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block > h2.news-category-title",
+            "section.news-category-block > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc10",
+          "name": "Closing rule",
+          "selector": [
+            "main.main > hr"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "who-we-are",
+      "urls": [
+        "https://www.reynoldsamerican.com/who-we-are/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/who-we-are/",
+      "description": "Content page: who-we-are",
+      "blocks": [
+        {
+          "name": "columns-media",
+          "instances": [
+            "section.general-content.no-padding > .container > .inner"
+          ]
+        },
+        {
+          "name": "cards-circles",
+          "instances": [
+            ".wp-block-columns:has(.wp-block-cover.clickable-cover)"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "section.news-category-block .news-slider-wrapper"
+          ]
+        }
+      ],
+      "urlPattern": "/who-we-are/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title band",
+          "selector": [
+            "main.main > section.smallhero",
+            "section.smallhero"
+          ],
+          "style": "dark, rainbow-bottom",
+          "blocks": [],
+          "defaultContent": [
+            "section.smallhero h1"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Intro: image beside purpose copy",
+          "selector": [
+            "main.main > section.general-content.bg-white.no-padding",
+            "section.general-content.no-padding"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Discover more",
+          "selector": [
+            "main.main > section.ra-section.ra-section--contained",
+            "section.ra-section.ra-section--bg-gray-100.ra-section--contained"
+          ],
+          "style": "light-grey, split",
+          "blocks": [
+            "cards-circles"
+          ],
+          "defaultContent": [
+            "section.ra-section--contained .wp-block-column > p.wp-block-paragraph"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Building A Smokeless World articles",
+          "selector": [
+            "main.main > section.news-category-block",
+            "section.news-category-block.container"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "section.news-category-block > h2.news-category-title",
+            "section.news-category-block > .news-category-description"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "Closing rule",
+          "selector": [
+            "main.main > hr"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "news-listing",
+      "urls": [
+        "https://www.reynoldsamerican.com/news-category/press-releases/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/news-category/press-releases/",
+      "description": "To be named in naming step",
+      "blocks": [
+        {
+          "name": "cards-jump-menu",
+          "instances": [
+            "div.news-filter-form > form.news-category-dropdown",
+            "form.news-category-dropdown"
+          ]
+        },
+        {
+          "name": "search-inline",
+          "instances": [
+            "div.news-filter-form > form.news-search-form",
+            "form.news-search-form"
+          ]
+        },
+        {
+          "name": "cards-news-grid",
+          "instances": [
+            "div.news-articles-grid",
+            "main.main > div.news-articles-grid.container"
+          ]
+        }
+      ],
+      "urlPattern": "/news-category/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Category title band",
+          "selector": [
+            "main.main > header.news-category-header",
+            "header.news-category-header"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "header.news-category-header > h1.archive-title",
+            "header.news-category-header > a",
+            "header.news-category-header > div.taxonomy-description"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Category jump menu and news search",
+          "selector": [
+            "main.main > div.news-filter-form",
+            "div.news-filter-form"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-jump-menu",
+            "search-inline"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Press Releases article grid (page 1)",
+          "selector": [
+            "main.main > div.news-articles-grid",
+            "div.news-articles-grid"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-news-grid"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Pagination",
+          "selector": [
+            "main.main > div.pagination-container",
+            "div.pagination-container"
+          ],
+          "style": "pagination, centered",
+          "blocks": [],
+          "defaultContent": [
+            "div.pagination-container nav.pagination .nav-links"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "article",
+      "urls": [
+        "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/",
+        "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/"
+      ],
+      "representativeUrl": "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/",
+      "description": "To be named in naming step",
+      "blocks": [
+        {
+          "name": "cards-author",
+          "instances": [
+            "div.news-content-wrapper > aside.news-author",
+            "aside.news-author"
+          ]
+        },
+        {
+          "name": "cards-news-grid",
+          "instances": [
+            "section.related-news > div.related-news-row",
+            "div.related-news-row"
+          ]
+        }
+      ],
+      "urlPattern": "/news/*",
+      "sections": [
+        {
+          "id": "rc1-a",
+          "name": "Back link and featured image",
+          "selector": [
+            "article.news-article > div.back-link",
+            "main.main > article.news-article"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "article.news-article > div.back-link",
+            "article.news-article > div.news-featured-image"
+          ]
+        },
+        {
+          "id": "rc1-b",
+          "name": "Article body with author aside",
+          "selector": [
+            "article.news-article > div.news-content-wrapper",
+            "div.news-content-wrapper"
+          ],
+          "style": "split",
+          "blocks": [
+            "cards-author"
+          ],
+          "defaultContent": [
+            "div.news-main-content > div.news-meta",
+            "div.news-main-content > h1.news-title",
+            "div.news-entry-content > :not([data-excat-after-hr], [data-excat-after-hr] ~ *):not(hr.wp-block-separator):not(.wp-block-spacer)"
+          ]
+        },
+        {
+          "id": "rc1-c",
+          "name": "Press release boilerplate and media contact",
+          "selector": [
+            "div.news-entry-content > [data-excat-after-hr]",
+            "article.news-article > a"
+          ],
+          "style": "boilerplate",
+          "blocks": [],
+          "defaultContent": [
+            "div.news-entry-content > [data-excat-after-hr], [data-excat-after-hr] ~ p",
+            "article.news-article > a"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Latest Articles",
+          "selector": [
+            "main.main > section.related-news",
+            "section.related-news"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-news-grid"
+          ],
+          "defaultContent": [
+            "section.related-news > h2.related-news-title"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

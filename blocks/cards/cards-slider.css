@@ -1,0 +1,87 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* shared: slider (videos, timeline) */
+.cards .cards-slider {
+  position: relative;
+}
+
+.cards .cards-slider-track {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards .cards-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cards .cards-slider-slide {
+  position: relative;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.cards .cards-slider-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.cards .cards-slider-static .cards-slider-nav {
+  display: none;
+}
+
+.cards .cards-slider-prev,
+.cards .cards-slider-next {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dark-color) 50% 50% / 14px 14px no-repeat;
+  cursor: pointer;
+}
+
+.cards .cards-slider-prev {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'><path fill='%23fff' d='M6.4 2.3.7 8l5.7 5.7 1.4-1.4L4.5 9h8.8V7H4.5l3.3-3.3z'/></svg>");
+}
+
+.cards .cards-slider-next {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'><path fill='%23fff' d='M7.6 2.3 13.3 8l-5.7 5.7-1.4-1.4L9.5 9H.7V7h8.8L6.2 3.7z'/></svg>");
+}
+
+.cards .cards-slider-prev:disabled,
+.cards .cards-slider-next:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cards .cards-slider-dots {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.cards .cards-slider-dots button {
+  width: 8px;
+  height: 8px;
+  margin: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #000;
+  opacity: 0.2;
+  cursor: pointer;
+}
+
+.cards .cards-slider-dots button[aria-current="true"] {
+  background-color: var(--dark-color);
+  opacity: 1;
+}

@@ -1,0 +1,64 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* news-grid: uniform grid of article cards. 1 column up to 480px, 2 up to 768px, 3 up to 1024px,
+   then 4 (source breakpoints). Values measured on reynoldsamerican.com press releases and articles. */
+.cards.news-grid {
+  margin: 40px 5%;
+}
+
+/* article "Latest Articles": the row sits inside the 1260px section, cards drop 50px below the heading */
+body.article .cards.news-grid {
+  margin: 0;
+}
+
+.cards.news-grid .cards-news-grid-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards.news-grid .cards-news-card {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 5px;
+  background-color: #fff;
+}
+
+body.article .cards.news-grid .cards-news-grid-list > li {
+  margin-top: 50px;
+}
+
+.cards.news-grid .cards-news-meta {
+  padding: 10px 15px;
+  color: #6b6b6b;
+}
+
+.cards.news-grid .cards-news-card h3 a:any-link {
+  transition: color 0.3s;
+}
+
+.cards.news-grid .cards-news-grid-more {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+@media (width > 480px) {
+  .cards.news-grid .cards-news-grid-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width > 768px) {
+  .cards.news-grid .cards-news-grid-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width > 1024px) {
+  .cards.news-grid .cards-news-grid-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

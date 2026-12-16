@@ -31,3 +31,428 @@
     order: unset;
   }
 }
+
+
+/* ---------------------------------------------------------------------------------------------
+ * Variants. Values measured on reynoldsamerican.com at 1440 and 390. Sections holding only a
+ * block get no padding from styles.css, so callout/media carry the source section rhythm
+ * (86px / 50px vertical, 5% side margin); inside a light-grey section only the side margin.
+ * ------------------------------------------------------------------------------------------- */
+
+/* variant rules target mutually exclusive option classes */
+/* stylelint-disable no-descending-specificity */
+
+.columns.callout,
+.columns.media {
+  margin: 0 5%;
+  padding: 50px 0;
+}
+
+main .section.light-grey .columns.media,
+main .section.light-grey .columns.callout {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* stacked white columns sections read as one band (our-history N.C. rows) */
+main .section.columns-container:not(.light-grey) + .section.columns-container:not(.light-grey) .columns.media {
+  padding-top: 0;
+}
+
+.columns.callout > div,
+.columns.media > div {
+  gap: 40px;
+}
+
+.columns.callout h2,
+.columns.media h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #152c60;
+}
+
+.columns.callout h2 strong,
+.columns.media h2 strong {
+  font-weight: 900;
+}
+
+.columns.callout p,
+.columns.media p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: #777589;
+}
+
+.columns.callout p strong,
+.columns.media p strong {
+  font-weight: 700;
+}
+
+.columns.media p a:any-link {
+  color: #00e;
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .columns.callout,
+  .columns.media {
+    padding: 86px 0;
+  }
+
+  .columns.callout > div,
+  .columns.media > div {
+    align-items: stretch;
+  }
+
+  .columns.callout h2,
+  .columns.media h2 {
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  .columns.callout p,
+  .columns.media p {
+    font-size: 19px;
+    line-height: 28px;
+    letter-spacing: normal;
+  }
+}
+
+/* callout: heading/copy beside a tinted statement panel */
+.columns.callout > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.columns.callout > div > .columns-callout-panel {
+  justify-content: center;
+  padding: 50px;
+  background-color: #f2f6fa;
+}
+
+.columns.callout .columns-callout-panel p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #0e2b63;
+  text-align: center;
+}
+
+.columns.callout .columns-callout-panel p strong {
+  font-size: 26px;
+  font-weight: 600;
+  color: #e72582;
+}
+
+/* a fully bold panel reads as a left-aligned statement (esg-reports) */
+.columns.callout .columns-callout-statement p {
+  margin: 20px 0;
+  font-size: 22px;
+  line-height: 22px;
+  letter-spacing: normal;
+  color: #0e2b63;
+  text-align: left;
+}
+
+.columns.callout .columns-callout-statement p strong {
+  font-size: inherit;
+  font-weight: 900;
+  color: inherit;
+}
+
+@media (width >= 900px) {
+  .columns.callout > div > div {
+    gap: 28px;
+  }
+
+  .columns.callout .columns-callout-panel p {
+    font-size: 19px;
+    line-height: 28px;
+  }
+
+  .columns.callout .columns-callout-statement p {
+    font-size: 22px;
+    line-height: 22px;
+  }
+}
+
+/* media: copy beside an image (optionally a video poster) */
+.columns.media > div > div {
+  order: unset;
+}
+
+.columns.media > div > div:not(.columns-img-col) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.columns.media > div > div:not(.columns-img-col) h2 {
+  margin-bottom: 20px;
+}
+
+.columns.media .columns-img-col img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (width >= 900px) {
+  .columns.media > div > div:not(.columns-img-col) {
+    gap: 28px;
+  }
+
+  .columns.media > div > div:not(.columns-img-col) h2 {
+    margin-bottom: 28px;
+  }
+}
+
+/* media, copy wrapped around a left-floated image (who-we-are) */
+.columns.media:has(.columns-media-wrap) {
+  padding: 20px 0 50px;
+}
+
+.columns.media > .columns-media-wrap {
+  display: flow-root;
+}
+
+.columns.media > .columns-media-wrap > .columns-img-col {
+  float: left;
+  max-width: 100%;
+  margin: 0 0 10px;
+}
+
+/* the 20px gutter only once copy can sit beside the 500px image */
+@media (width >= 600px) {
+  .columns.media > .columns-media-wrap > .columns-img-col {
+    margin-right: 20px;
+  }
+}
+
+.columns.media > .columns-media-wrap > .columns-img-col img {
+  width: 500px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.columns.media > .columns-media-wrap > div:not(.columns-img-col) {
+  display: block;
+}
+
+.columns.media .columns-media-wrap p {
+  margin-bottom: 20px;
+}
+
+.columns.media .columns-media-wrap p:last-child,
+.columns.media .columns-media-wrap .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+.columns.media .columns-media-wrap p strong {
+  font-weight: 600;
+  color: #0e2b63;
+}
+
+@media (width >= 900px) {
+  .columns.media .columns-media-wrap p {
+    margin-bottom: 28px;
+  }
+
+  .columns.media .columns-media-wrap p:last-child,
+  .columns.media .columns-media-wrap .prosemirror-editor:last-child p {
+    margin-bottom: 0;
+  }
+}
+
+/* media, text beside a click-to-play video poster (our-history) */
+.columns.media:has(.columns-video-col) {
+  padding: 64px 0 0;
+}
+
+.columns.media > div:has(.columns-video-col) > .columns-video-col {
+  order: -1;
+}
+
+.columns.media > div:has(.columns-video-col) p {
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: normal;
+}
+
+.columns.media .columns-video-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.columns.media .columns-video-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* play icon: translucent white disc with a grey triangle (source play-icon.png, 100px) */
+.columns.media .columns-video-trigger::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 45%);
+  transform: translate(-50%, -50%);
+}
+
+.columns.media .columns-video-trigger::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  border-style: solid;
+  border-width: 18px 0 18px 30px;
+  border-color: transparent transparent transparent rgb(80 80 80 / 75%);
+  transform: translate(-35%, -50%);
+}
+
+.columns.media .columns-video-trigger:focus-visible {
+  outline: 3px solid #0e2b63;
+  outline-offset: 2px;
+}
+
+@media (width >= 900px) {
+  .columns.media > div:has(.columns-video-col) {
+    gap: 80px;
+  }
+
+  .columns.media > div:has(.columns-video-col) > .columns-video-col {
+    order: unset;
+  }
+}
+
+/* video modal (appended to body): 70% black overlay, 80vw 16:9 player, X at the top right */
+.columns-video-dialog {
+  width: 80vw;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #000;
+  overflow: visible;
+}
+
+.columns-video-dialog::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.columns-video-dialog-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.columns-video-dialog-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.columns-video-dialog-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.columns-video-open {
+  overflow: hidden;
+}
+
+/* panels: grey rounded cards in a 1260px band, navy mailto buttons */
+.columns-wrapper:has(> .columns.panels) {
+  box-sizing: border-box;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px 50px;
+}
+
+.columns.panels > div {
+  gap: 20px;
+}
+
+.columns.panels > div + div {
+  margin-top: 20px;
+}
+
+.columns.panels > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #e6e6e6;
+  text-align: center;
+}
+
+.columns.panels p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+main .columns.panels a[href^='mailto:']:any-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #0e2b63;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+main .columns.panels a[href^='mailto:']:any-link:hover,
+main .columns.panels a[href^='mailto:']:any-link:focus-visible {
+  background-color: #081836;
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .columns.panels > div {
+    align-items: stretch;
+  }
+}

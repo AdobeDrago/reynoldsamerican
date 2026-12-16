@@ -16,3 +16,7 @@ helix-importer-ui
 /index.html
 /nav.plain.html
 /footer.plain.html
+
+# importer build output
+tools/importer/*.bundle.js
+tools/importer/reports/

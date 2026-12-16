@@ -1,0 +1,59 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* featured: one large card beside a 2x2 grid (stacked below 768px; the small cards stay 2-up).
+   Values measured on reynoldsamerican.com/media-center at 1440 and 390. */
+
+/* the source container is 1260px max with 20px side padding (cards span 1220px at 1440, 350px at 390);
+   vertical padding and the "Latest Updates" heading belong to the section */
+.cards.featured {
+  box-sizing: border-box;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cards.featured .cards-featured-main,
+.cards.featured .cards-featured-grid > li {
+  min-width: 0;
+}
+
+.cards.featured .cards-news-card {
+  height: 100%;
+}
+
+.cards.featured .cards-featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.cards.featured .cards-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards.featured .cards-featured-main h3 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  line-height: 33px;
+}
+
+.cards.featured .cards-featured-grid .cards-news-meta {
+  gap: 10px;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+.cards.featured .cards-featured-grid h3 {
+  margin: 0 0 16px;
+}
+
+@media (width >= 768px) {
+  .cards.featured .cards-featured-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Stacked expandable rows built from native details/summary. faq: borderless #f2f6fa rows with a plus/minus circle on the right.",
+  "contentPattern": "One row per item: cell 1 = question/label, cell 2 = answer/body. Extra cells are merged into the body; empty rows are dropped.",
+  "options": [
+    {
+      "class": "faq",
+      "label": "FAQ"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": "Accordion (FAQ) for question/answer lists (media-center). The faq option also emits FAQPage JSON-LD.",
+  "reuseGuidance": "Use the bare accordion for generic collapsible content; add faq for Q&A content."
+}

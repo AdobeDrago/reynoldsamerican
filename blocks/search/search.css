@@ -1,0 +1,188 @@
+/*
+ * Search block. Values measured on reynoldsamerican.com:
+ * - inline: form.news-search-form (press releases / media center), 1440 and 390
+ * - results: div.search-page (/?s), 1440 and 390; source form breakpoint 600px
+ */
+
+/* results (default) variant: search page */
+.search:not(.inline) {
+  box-sizing: border-box;
+  width: min(900px, 90%);
+  margin: 0 auto;
+  padding: 64px 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.search:not(.inline) .search-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 64px;
+}
+
+.search:not(.inline) .search-input,
+.search:not(.inline) .search-submit {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 30px;
+  box-shadow: rgb(0 0 0 / 7%) 0 2px 20px;
+  background-color: #fff;
+  color: #172962;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 52px;
+}
+
+.search:not(.inline) .search-input {
+  appearance: none;
+}
+
+.search:not(.inline) .search-submit {
+  background-color: #172962;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* results list */
+.search:not(.inline) .search-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search:not(.inline) .search-result {
+  padding: 32px 0;
+  border-bottom: 2px solid rgb(0 0 0 / 7%);
+}
+
+.search:not(.inline) .search-result + .search-result {
+  margin-top: 16px;
+}
+
+.search:not(.inline) .search-result-title {
+  margin: 0;
+  color: #000;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.search:not(.inline) .search-result-excerpt {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.search:not(.inline) .search-result-title a:any-link,
+.search:not(.inline) .search-result-more:any-link,
+.search:not(.inline) .search-pagination a:any-link {
+  color: #00e;
+  text-decoration: underline;
+}
+
+.search:not(.inline) .search-no-results {
+  margin: 0;
+  padding: 0;
+}
+
+/* pagination: plain inline links "1 2 … 16 Next" */
+.search:not(.inline) .search-pagination {
+  display: block;
+  margin: 0;
+  color: #000;
+}
+
+.search:not(.inline) .search-pagination:empty {
+  display: none;
+}
+
+@media (width > 600px) {
+  .search:not(.inline) .search-form {
+    grid-template-columns: 2fr minmax(80px, 1fr);
+    gap: 32px;
+  }
+
+  .search:not(.inline) .search-input,
+  .search:not(.inline) .search-submit {
+    height: 60px;
+    font-size: 24px;
+    line-height: 60px;
+  }
+}
+
+/* inline variant: 300px box with the magnifier inside at the right */
+.search.inline .search-form {
+  position: relative;
+  display: flex;
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.search.inline .search-input {
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 12px 40px 12px 15px;
+  border: 2px solid #ccc;
+  border-radius: 16px;
+  outline: none;
+  background-color: #fff;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  transition: border-color 0.3s;
+}
+
+/* source: border turns red on focus (its only focus indicator) */
+.search.inline .search-input:focus {
+  border-color: #af232f;
+}
+
+.search.inline .search-submit {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: block;
+  width: 16px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #555;
+  line-height: 24px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.3s;
+}
+
+.search.inline .search-submit:hover {
+  color: #af232f;
+}
+
+/* magnifier drawn in currentcolor so it follows the button colour */
+.search.inline .search-submit .icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 4px 0;
+  background-color: currentcolor;
+  mask: url('../../icons/search.svg') center / 20px 20px no-repeat;
+}

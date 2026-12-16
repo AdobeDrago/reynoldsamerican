@@ -429,3 +429,479 @@ main > .section.rule {
   border-bottom: 1px solid #eee;
   overflow: hidden;
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Content pages (who-we-are, leadership, our-history, reducing-harm, esg-reports, media-center,
+ * news listing, articles, search). Values measured on reynoldsamerican.com at 1440 and 390.
+ * Home-page sections (explore, news, rainbow, rule) keep their gated rules above.
+ * ------------------------------------------------------------------------------------------- */
+main > .section:not(.explore, .news, .rainbow, .rule) > .default-content-wrapper {
+  margin: 0 5%;
+}
+
+main > .section:not(.explore, .news) > .default-content-wrapper h1 {
+  margin: 0;
+  font: 700 37px/1.0882 var(--heading-font-family);
+  color: #000;
+}
+
+main > .section:not(.explore, .news) > .default-content-wrapper h2 {
+  margin: 0;
+  font: 700 24px/24px var(--heading-font-family);
+  color: #152c60;
+}
+
+main > .section:not(.explore, .news) > .default-content-wrapper p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #777589;
+}
+
+main > .section:not(.explore, .news) > .default-content-wrapper > * + p,
+main > .section:not(.explore, .news) > .default-content-wrapper > p + * {
+  margin-top: 20px;
+}
+
+main > .section:not(.explore, .news) > .default-content-wrapper img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (width >= 900px) {
+  main > .section:not(.explore, .news) > .default-content-wrapper h1 {
+    font-size: 51.7521px;
+  }
+
+  main > .section:not(.explore, .news) > .default-content-wrapper h2 {
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  main > .section:not(.explore, .news) > .default-content-wrapper p {
+    font-size: 19px;
+    line-height: 28px;
+  }
+
+  main > .section:not(.explore, .news) > .default-content-wrapper > * + p,
+  main > .section:not(.explore, .news) > .default-content-wrapper > p + * {
+    margin-top: 28px;
+  }
+}
+
+/* news band on content pages: description under the linked heading */
+main .section.news > .default-content-wrapper p {
+  margin: 0;
+  font: 16px/24px var(--body-font-family);
+  color: #0e2b63;
+}
+
+/* dark: navy title band (H1 page title) */
+main > .section.dark {
+  padding: 38px 0;
+  background-color: #0e2b63;
+  color: #fff;
+}
+
+main > .section.dark.rainbow-bottom {
+  padding-bottom: 48px;
+}
+
+main > .section.dark > .default-content-wrapper h1,
+main > .section.dark > .default-content-wrapper h2,
+main > .section.dark > .default-content-wrapper p {
+  color: #fff;
+}
+
+/* light-grey: #f2f6fa band */
+main > .section.light-grey {
+  padding: 50px 0;
+  background-color: #f2f6fa;
+}
+
+/* white content sections that only hold default content get the same vertical rhythm */
+main > .section:not([class*="-container"], .dark, .light-grey, .blue, .news, .rule, .rainbow, .explore, .split, .pagination, .boilerplate) {
+  padding: 50px 0;
+}
+
+@media (width >= 900px) {
+  main > .section.light-grey,
+  main > .section:not([class*="-container"], .dark, .light-grey, .blue, .news, .rule, .rainbow, .explore, .split, .pagination, .boilerplate) {
+    padding: 86px 0;
+  }
+}
+
+/* consecutive light-grey bands read as one band */
+main > .section.light-grey + .section.light-grey {
+  padding-top: 0;
+}
+
+/* centered */
+main > .section.centered > .default-content-wrapper,
+main > .section.centered > .default-content-wrapper h2,
+main > .section.centered > .default-content-wrapper p {
+  text-align: center;
+}
+
+/* blue: contained #004f9f statement panel with coloured bold phrases */
+main > .section.blue {
+  padding: 0 0 40px;
+}
+
+main > .section.blue > .default-content-wrapper {
+  padding: 30px 20px;
+  background-color: #004f9f;
+}
+
+main > .section.blue > .default-content-wrapper p {
+  font-size: 20px;
+  line-height: 30px;
+  color: #fff;
+}
+
+main > .section.blue > .default-content-wrapper strong:nth-of-type(1) { color: #00b1eb; }
+main > .section.blue > .default-content-wrapper strong:nth-of-type(2) { color: #396; }
+main > .section.blue > .default-content-wrapper strong:nth-of-type(3) { color: #9c0; }
+
+@media (width >= 900px) {
+  main > .section.blue {
+    padding-bottom: 75px;
+  }
+
+  main > .section.blue > .default-content-wrapper {
+    padding: 50px;
+  }
+
+  main > .section.blue > .default-content-wrapper p {
+    font-size: 26px;
+    line-height: 39px;
+  }
+}
+
+/* split: "Discover more" label beside the round tiles */
+main > .section.split {
+  padding: 50px 0;
+}
+
+main > .section.split > .default-content-wrapper {
+  margin: 0 calc(5% + 28px);
+}
+
+main > .section.split > .default-content-wrapper p {
+  margin: 0 0 30px;
+  font-size: 24px;
+  line-height: 1;
+  color: #004f9f;
+  text-transform: uppercase;
+}
+
+@media (width >= 900px) {
+  main > .section.split:not(.boilerplate) {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    box-sizing: border-box;
+    padding: 71px max(calc((100% - 960px) / 2 + 11px), 5%);
+  }
+
+  main > .section.split > .default-content-wrapper {
+    flex: 0 0 300px;
+    margin: 0;
+  }
+
+  main > .section.split > .default-content-wrapper p {
+    margin: 0;
+    font-size: 33px;
+    line-height: 33px;
+    text-align: left;
+  }
+
+  main > .section.split > div:not(.default-content-wrapper) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* disclaimer: forward-looking statements small print */
+main > .section.disclaimer > .default-content-wrapper h6,
+main > .section.disclaimer > .default-content-wrapper p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 10.72px;
+  font-weight: 700;
+  line-height: 16.08px;
+  color: #000;
+}
+
+main > .section.disclaimer > .default-content-wrapper > * + h6,
+main > .section.disclaimer > .default-content-wrapper > * + p {
+  margin-top: 16px;
+}
+
+/* pagination: square page buttons, current page in red */
+main > .section.pagination {
+  padding: 0 0 50px;
+}
+
+main > .section.pagination > .default-content-wrapper p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  font: 700 16px/24px var(--body-font-family);
+  color: #0e2b63;
+}
+
+main > .section.pagination .page-numbers,
+main > .section.pagination a:any-link {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 8px 12px;
+  background-color: #f4f4f4;
+  color: #0e2b63;
+  text-decoration: none;
+}
+
+main > .section.pagination .page-numbers.current {
+  background-color: #af232f;
+  color: #fff;
+}
+
+/* reducing-harm footnotes */
+main .default-content-wrapper sub {
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: baseline;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * article template (Template: article -> body.article)
+ * ------------------------------------------------------------------------------------------- */
+body.article main > .section > div,
+body.article main > .section > .default-content-wrapper {
+  box-sizing: border-box;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+body.article main > .section:first-of-type {
+  padding: 50px 0 16px;
+}
+
+body.article main > .section:first-of-type > .default-content-wrapper p:first-child a:any-link {
+  font-weight: 700;
+  color: #0e2b63;
+  text-decoration: none;
+}
+
+body.article main > .section:first-of-type > .default-content-wrapper p + p {
+  margin-top: 16px;
+}
+
+body.article main > .section:first-of-type img {
+  width: 100%;
+}
+
+body.article main > .section.split {
+  padding: 0;
+}
+
+body.article main > .section.split > .default-content-wrapper h1 {
+  margin: 20px 0;
+  font-size: 48px;
+  line-height: 52.2353px;
+  color: #0e2b63;
+}
+
+body.article main .section.split > .default-content-wrapper > p:first-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #0e2b63;
+}
+
+body.article main > .section.split > .default-content-wrapper p {
+  text-transform: none;
+}
+
+body.article main > .section.split > .default-content-wrapper ul {
+  margin: 0;
+  padding: 0 0 0 2em;
+  color: #333;
+}
+
+body.article main > .section.split > .default-content-wrapper li {
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+body.article main > .section.split > .default-content-wrapper p,
+body.article main > .section.boilerplate > .default-content-wrapper p {
+  margin: 0;
+  padding: 10.72px 0;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: #333;
+}
+
+body.article main > .section.split > .default-content-wrapper > h1 + p:has(> em:only-child) {
+  padding: 10.72px 16px;
+  font-size: 20px;
+  line-height: 32px;
+  color: #0e2b63;
+  text-align: center;
+}
+
+body.article main > .section.split > .default-content-wrapper > h1 + p > em:only-child {
+  font-style: normal;
+}
+
+body.article main > .section.split > .default-content-wrapper > * + p,
+body.article main > .section.boilerplate > .default-content-wrapper > * + p {
+  margin-top: 0;
+}
+
+body.article main > .section.boilerplate {
+  padding: 0 0 50px;
+}
+
+body.article main > .section.boilerplate > .default-content-wrapper {
+  border-top: 2px solid #0e2b63;
+  padding-top: 2px;
+}
+
+body.article main > .section.boilerplate > .default-content-wrapper strong {
+  font-style: italic;
+}
+
+body.article main > .section.boilerplate > .default-content-wrapper > p:last-child {
+  padding: 0;
+}
+
+body.article main > .section.boilerplate > .default-content-wrapper > p:last-child a:any-link {
+  color: #00e;
+  text-decoration: underline;
+}
+
+body.article main > .section:not(.split, .boilerplate, :first-of-type) {
+  padding: 50px 0;
+}
+
+body.article main > .section:not(.split, .boilerplate, :first-of-type) > .default-content-wrapper h2 {
+  font-size: 24px;
+  line-height: 36px;
+  color: #0e2b63;
+}
+
+@media (width >= 900px) {
+  body.article main > .section.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 298px;
+    gap: 30px;
+    box-sizing: border-box;
+    width: min(1220px, calc(100% - 40px));
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  body.article main > .section.split > div,
+  body.article main > .section.split > .default-content-wrapper {
+    width: auto;
+    margin: 0;
+  }
+
+  body.article main > .section.boilerplate > .default-content-wrapper {
+    padding-right: calc(298px + 30px);
+    border-top: 0;
+    background: linear-gradient(#0e2b63, #0e2b63) top left / calc(100% - 328px) 2px no-repeat;
+  }
+
+  body.article main > .section:not(.split, .boilerplate, :first-of-type) > div {
+    width: min(1260px, calc(100% - 40px));
+  }
+}
+
+/* news listing title band (white, no style): back link and description */
+main > .section:first-of-type > .default-content-wrapper > h1 + p > a:only-child {
+  color: #00e;
+  text-decoration: underline;
+}
+
+main > .section:first-of-type:not(.dark) > .default-content-wrapper p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #0e2b63;
+}
+
+main > .section:first-of-type:not(.dark) > .default-content-wrapper > * + p {
+  margin-top: 10px;
+}
+
+/* media-center / news listing filter row: Jump to Category beside the inline search */
+main > .section:has(> .cards-wrapper .cards.jump-menu):has(> .search-wrapper) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5%;
+}
+
+@media (width > 768px) {
+  main > .section:has(> .cards-wrapper .cards.jump-menu):has(> .search-wrapper) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+/* media-center: "Media Inquiries" heading above the contact panels, "Latest Updates" heading above
+   the featured cards: 1260px band, 24-28px headings */
+main > .section:has(.columns.panels) > .default-content-wrapper,
+main > .section:has(.cards.featured) > .default-content-wrapper {
+  box-sizing: border-box;
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main > .section:has(.columns.panels) {
+  padding-top: 50px;
+}
+
+main > .section:has(.columns.panels) > .default-content-wrapper h2 {
+  margin-bottom: 16px;
+  font-size: 28px;
+  line-height: 42px;
+  color: #0e2b63;
+}
+
+main > .section:has(.cards.featured) {
+  padding: 50px 0;
+}
+
+main > .section:has(.cards.featured) > .default-content-wrapper h2 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 36px;
+  color: #0e2b63;
+}
+
+main > .section:has(.cards.social) {
+  padding: 50px 0;
+}
+
+@media (width >= 900px) {
+  main > .section:has(.cards.social) {
+    padding: 86px 0;
+  }
+}
+
+/* news listing: the white title band starts right under the header */
+main > .section:first-of-type:not(.dark, [class*="-container"]) {
+  padding: 0 0 24px;
+}
+
+main > .section.pagination.centered {
+  padding: 0 0 40px;
+}

@@ -1,0 +1,52 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* author: round icon above name and title (values measured on reynoldsamerican.com articles) */
+.cards.author .cards-author-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.cards.author .cards-author-media {
+  line-height: 0;
+}
+
+.cards.author .cards-author-media picture {
+  display: block;
+}
+
+.cards.author .cards-author-media img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #ccc;
+  object-fit: cover;
+}
+
+.cards.author .cards-author-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cards.author .cards-author-body h1,
+.cards.author .cards-author-body h2,
+.cards.author .cards-author-body h3,
+.cards.author .cards-author-body h4,
+.cards.author .cards-author-body h5,
+.cards.author .cards-author-body h6 {
+  margin: 0;
+  font: 700 16px/24px var(--heading-font-family);
+  color: #0e2b63;
+}
+
+.cards.author .cards-author-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #777;
+}

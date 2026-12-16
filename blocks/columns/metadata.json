@@ -1,0 +1,24 @@
+{
+  "variantName": "columns",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Two or more cells side by side that stack on mobile (image column first). callout: right cell is a tinted #f2f6fa centred statement panel. media: copy beside an image; a poster image followed by a Vimeo link becomes a click-to-play video modal. panels: every cell is a grey (#e6e6e6) rounded, centred panel; mailto links render as navy buttons.",
+  "contentPattern": "One row per layout row; one cell per column. Cells hold headings, paragraphs, links or a single image. media video: in the image cell, put the poster image then a paragraph with the Vimeo URL (player.vimeo.com/video/<id> or vimeo.com/<id>).",
+  "options": [
+    {
+      "class": "callout",
+      "label": "Callout"
+    },
+    {
+      "class": "media",
+      "label": "Media"
+    },
+    {
+      "class": "panels",
+      "label": "Panels"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": "Columns (default) for generic side-by-side content; Columns (Callout) for a heading beside a highlighted statement; Columns (Media) for copy beside an image or video poster (esg-reports, our-history, who-we-are); Columns (Panels) for contact/info panels (media-center).",
+  "reuseGuidance": "Reuse an option when the layout matches; differences in amount of copy are handled by the same code. Image-first vs text-first is controlled by cell order."
+}

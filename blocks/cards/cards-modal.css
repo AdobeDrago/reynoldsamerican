@@ -1,0 +1,89 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* shared: modal (dialog; rendered in the top layer). Reference look: the leadership bio pop-up —
+   white panel on a light scrim, navy close X at top right, rainbow bar above the content. */
+.cards .cards-modal {
+  box-sizing: border-box;
+  width: min(925px, 90%);
+  max-width: none;
+  max-height: 100vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+  overflow: hidden auto;
+}
+
+.cards .cards-modal::backdrop {
+  background-color: rgb(0 0 0 / 20%);
+}
+
+.cards .cards-modal-body {
+  padding: 75px;
+}
+
+/* rainbow bar: 42% navy, 16% blue, 14% cyan, 9% grey, 9% red, 10% dark red */
+.cards .cards-modal-body::before {
+  content: "";
+  display: block;
+  height: 10px;
+  margin-top: 20px;
+  background-image: linear-gradient(90deg, #0e2b63 42%, #004f9f 42% 58%, #10b0e6 58% 72%, #c6c8ca 72% 81%, #ec230e 81% 90%, #ae1e23 90%);
+}
+
+.cards .cards-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0e2b63;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.cards .cards-modal-close::before,
+.cards .cards-modal-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 24px;
+  height: 2px;
+  margin-top: -1px;
+  background-color: currentcolor;
+  transform: rotate(45deg);
+}
+
+.cards .cards-modal-close::after {
+  transform: rotate(-45deg);
+}
+
+.cards .cards-modal-close:focus-visible {
+  outline: 2px solid #10b0e6;
+  outline-offset: 4px;
+}
+
+.cards .cards-modal img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (width < 768px) {
+  .cards .cards-modal {
+    max-height: 59vh;
+    margin: 29vh auto auto;
+  }
+
+  .cards .cards-modal-body {
+    padding: 43px;
+  }
+}

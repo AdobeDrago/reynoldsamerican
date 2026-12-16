@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toClassName,
+  toCamelCase,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +146,59 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies any Section Metadata tables still present in the markup.
+ * The delivery pipeline already turns Section Metadata into section classes/attributes on
+ * published pages; this covers markup that skipped that step (local content previews).
+ * `Style` values become section classes, other keys become `data-*` attributes.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section div.section-metadata').forEach((meta) => {
+    const section = meta.closest('.section');
+    const config = readBlockConfig(meta);
+    Object.entries(config).forEach(([key, value]) => {
+      if (key === 'style') {
+        `${value}`.split(',').map((s) => toClassName(s.trim())).filter(Boolean)
+          .forEach((cls) => section.classList.add(cls));
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    const wrapper = meta.parentElement;
+    meta.remove();
+    if (wrapper && wrapper !== section && !wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
+ * Pagination sections: wraps the bare current-page number and ellipsis in spans so they can be
+ * styled like the linked page numbers.
+ * @param {Element} main The main element
+ */
+function decoratePagination(main) {
+  main.querySelectorAll('.section.pagination .default-content-wrapper p').forEach((p) => {
+    [...p.childNodes].forEach((node) => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const parts = node.textContent.split(/\s+/).filter(Boolean);
+      if (!parts.length) {
+        node.remove();
+        return;
+      }
+      const spans = parts.map((text) => {
+        const span = document.createElement('span');
+        span.className = /^\d+$/.test(text) ? 'page-numbers current' : 'page-numbers dots';
+        span.textContent = text;
+        return span;
+      });
+      node.replaceWith(...spans);
+    });
+    p.querySelectorAll('strong').forEach((strong) => {
+      strong.classList.add('page-numbers', 'current');
+    });
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +207,8 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
+  decoratePagination(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

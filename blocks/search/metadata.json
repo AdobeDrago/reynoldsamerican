@@ -1,0 +1,20 @@
+{
+  "variantName": "search",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "inline: compact rounded search box (max 300px) with a magnifier button. results: full-width form (input + Search button) above a list of results separated by rules, each an h2 title link and an excerpt ending in a Continued link, followed by plain-link pagination (1 2 … N Next).",
+  "contentPattern": "inline: row 1 = placeholder text (optional row with a link = form action; its query params become hidden fields, otherwise type=news is sent to /search). results: row 1 = link to the query index (default /query-index.json), row 2 = input placeholder (optional), row 3 = button label (optional). Results page reads ?q= (or legacy ?s=), ?type= (or legacy ?post_type=) as a /<type>/ path filter, and ?page=N.",
+  "options": [
+    {
+      "class": "inline",
+      "label": "Inline"
+    },
+    {
+      "class": "results",
+      "label": "Results"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": "Search (Inline) on media-center and news listing pages; Search (Results) on the /search page.",
+  "reuseGuidance": "The query index must expose path, title and description. Empty query lists all indexed pages, 10 per page."
+}

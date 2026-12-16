@@ -1,0 +1,207 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* risk-continuum: chart with hotspot buttons; mobile chart up to 900px, desktop chart above.
+   Source: .risk-continuum-graph (50px top/bottom padding) > .container (5% side margins,
+   max 1550px) > svg at 100% width. */
+.cards.risk-continuum {
+  padding: 50px 0;
+}
+
+.cards.risk-continuum .cards-risk-charts {
+  width: 90%;
+  max-width: 1550px;
+  margin: 0 auto;
+}
+
+.cards.risk-continuum .cards-risk-chart {
+  position: relative;
+  line-height: 0;
+}
+
+.cards.risk-continuum .cards-risk-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards.risk-continuum .cards-risk-chart-desktop {
+  display: none;
+}
+
+@media (width > 900px) {
+  .cards.risk-continuum .cards-risk-chart-desktop {
+    display: block;
+  }
+
+  .cards.risk-continuum .cards-risk-chart-mobile {
+    display: none;
+  }
+}
+
+/* hotspot: transparent button over the chart's orange + marker (box set inline from the source) */
+.cards.risk-continuum .cards-risk-hotspot {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 17.5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cards.risk-continuum .cards-risk-chart-desktop .cards-risk-hotspot {
+  border-radius: 50%;
+}
+
+/* desktop hover: the source fills the marker's halo (r 27.69 around the r 17.69 marker) with
+   #ef7d001a over .15s; the ring leaves the marker itself untouched */
+.cards.risk-continuum .cards-risk-chart-desktop .cards-risk-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: radial-gradient(closest-side, transparent 63.88%, rgb(239 125 0 / 10%) 63.88%);
+  opacity: 0;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.cards.risk-continuum .cards-risk-chart-desktop .cards-risk-hotspot:hover::before {
+  opacity: 1;
+}
+
+.cards.risk-continuum .cards-risk-hotspot:focus-visible {
+  outline: 2px solid #0e2b63;
+  outline-offset: 2px;
+}
+
+.cards.risk-continuum .cards-risk-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* pop-up (source dialog.risk-dialog): white 8px-radius panel, 50% black scrim, round close X */
+.cards.risk-continuum .cards-risk-modal {
+  width: min(777px, 90vw);
+  max-width: calc(100% - 38px);
+  max-height: calc(100vh - 4rem);
+  margin: auto;
+  padding: 40px 44px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 12px 40px #0f1c2d40;
+  color: #2c2c2c;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cards.risk-continuum .cards-risk-modal::backdrop {
+  background-color: #00000080;
+}
+
+.cards.risk-continuum .cards-risk-modal .cards-modal-body {
+  padding: 0;
+}
+
+.cards.risk-continuum .cards-risk-modal .cards-modal-body::before {
+  content: none;
+}
+
+.cards.risk-continuum .cards-risk-modal h2 {
+  margin: 0 40px 0 0;
+  color: #0e2b63;
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cards.risk-continuum .cards-risk-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 24px;
+}
+
+.cards.risk-continuum .cards-risk-icon {
+  flex-shrink: 0;
+  max-width: 200px;
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.cards.risk-continuum .cards-risk-icon img {
+  display: block;
+  max-width: 200px;
+}
+
+.cards.risk-continuum .cards-risk-text {
+  flex: 1;
+  align-self: stretch;
+}
+
+.cards.risk-continuum .cards-risk-text p {
+  margin: 0;
+  color: #777589;
+}
+
+.cards.risk-continuum .cards-risk-modal .cards-modal-close {
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #0e2b63;
+  font-family: var(--body-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cards.risk-continuum .cards-risk-modal .cards-modal-close::before,
+.cards.risk-continuum .cards-risk-modal .cards-modal-close::after {
+  content: none;
+}
+
+/* the source close button is autofocused (and shown filled) on open; :focus reproduces that */
+.cards.risk-continuum .cards-risk-modal .cards-modal-close:hover,
+.cards.risk-continuum .cards-risk-modal .cards-modal-close:focus {
+  background-color: #0e2b63;
+  color: #fff;
+  outline: none;
+}
+
+@media (width > 900px) {
+  .cards.risk-continuum .cards-risk-row {
+    flex-direction: row;
+  }
+
+  .cards.risk-continuum .cards-risk-icon {
+    margin: 0;
+  }
+
+  .cards.risk-continuum .cards-risk-text {
+    align-self: auto;
+  }
+}
+
+@media (width <= 900px) {
+  .cards.risk-continuum .cards-risk-modal {
+    padding: 32px 24px 24px;
+  }
+}

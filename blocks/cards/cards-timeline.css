@@ -1,0 +1,420 @@
+/* stylelint-disable no-descending-specificity -- variant rules target disjoint elements */
+
+/* timeline: period heading (years, label, arrows) over a slider of 465px-tall slides
+ * (source: .anniversary__period; values measured at 1440 and 390) */
+.cards.timeline {
+  padding: 128px 5%;
+}
+
+/* light-grey sections already add their own vertical padding (50px / 86px) */
+.section.light-grey .cards.timeline {
+  padding-block: 78px;
+}
+
+/* heading */
+.cards.timeline .cards-timeline-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid #0e2b63;
+}
+
+.cards.timeline .cards-timeline-head p {
+  margin: 0;
+}
+
+.cards.timeline .cards-timeline-years {
+  color: #0f2b64;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 52.5px;
+}
+
+.cards.timeline .cards-timeline-label,
+.cards.timeline .cards-timeline-head .prosemirror-editor:has(.cards-timeline-label) {
+  flex-grow: 1;
+}
+
+.cards.timeline .cards-timeline-label {
+  color: #000;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.cards.timeline .cards-slider-nav {
+  flex: 0 0 auto;
+  gap: 12px;
+  margin: 0;
+}
+
+.cards.timeline:has(.cards-slider-static) .cards-slider-nav {
+  display: none;
+}
+
+.cards.timeline .cards-slider-prev,
+.cards.timeline .cards-slider-next {
+  width: 44px;
+  height: 18.75px;
+  border-radius: 0;
+  background: transparent 50% 50% / 100% 100% no-repeat;
+}
+
+.cards.timeline .cards-slider-prev {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 17.9'><g fill='none' stroke='%230e2b63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M41 8.88H1'/><path d='M10.67 16.9 1 8.88 10.51 1'/></g></svg>");
+}
+
+.cards.timeline .cards-slider-next {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 17.9'><g fill='none' stroke='%230e2b63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 9.01h40'/><path d='m31.33 1 9.67 8.01-9.51 7.88'/></g></svg>");
+}
+
+.cards.timeline .cards-slider-prev:disabled,
+.cards.timeline .cards-slider-next:disabled {
+  opacity: 0.25;
+}
+
+/* slider */
+.cards.timeline .cards-slider {
+  padding: 32px 0 18px;
+}
+
+.cards.timeline .cards-slider-slide {
+  box-sizing: border-box;
+  width: 100%;
+  height: 465px;
+}
+
+/* image slides */
+.cards.timeline .cards-timeline-figure {
+  position: relative;
+  height: 100%;
+  margin: 0;
+}
+
+.cards.timeline .cards-timeline-media {
+  position: relative;
+  height: 100%;
+  line-height: 0;
+}
+
+.cards.timeline .cards-timeline-media picture {
+  display: block;
+  height: 100%;
+}
+
+.cards.timeline .cards-timeline-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the caption is clipped below the image on the source; it shows in the enlarged view */
+.cards.timeline .cards-timeline-figure figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the whole image opens the enlarged view; the magnifier badge sits top left */
+.cards.timeline .cards-timeline-zoom-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cards.timeline .cards-timeline-zoom-open::before {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 50%) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7a32 32 0 0 1-45.3 45.3L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/></svg>") 50% 50% / 50% auto no-repeat;
+  content: "";
+}
+
+.cards.timeline .cards-timeline-zoom-open:focus-visible {
+  outline: 2px solid #0e2b63;
+  outline-offset: -2px;
+}
+
+/* text slides: date heading and text, centred vertically, ruled bottom and right */
+.cards.timeline .cards-timeline-text {
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #0e2b63;
+  border-bottom: 1px solid #0e2b63;
+}
+
+.cards.timeline .cards-timeline-body {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px 32px 32px 0;
+}
+
+.cards.timeline .cards-timeline-body h4 {
+  margin: 0;
+  color: #0e2b63;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 75px;
+}
+
+.cards.timeline .cards-timeline-body p {
+  margin: 0;
+  color: #777589;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.cards.timeline .cards-timeline-body p + p,
+.cards.timeline .cards-timeline-body .prosemirror-editor + .prosemirror-editor p {
+  margin-top: 27px;
+}
+
+.cards.timeline .cards-timeline-body .cards-timeline-more-wrap {
+  margin: 0;
+}
+
+.cards.timeline .cards-timeline-more {
+  display: block;
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
+  background: none;
+  color: #0e2b63;
+  font: inherit;
+  font-size: 18px;
+  line-height: 27px;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* highlight (quote) slides: blue panel, large white text */
+.cards.timeline .cards-timeline-highlight {
+  display: flex;
+  align-items: center;
+  padding: 32px 64px;
+  background-color: #004f9f;
+}
+
+.cards.timeline .cards-timeline-highlight blockquote {
+  margin: 0;
+}
+
+.cards.timeline .cards-timeline-highlight p,
+.cards.timeline .cards-timeline-highlight blockquote p {
+  color: #fff;
+  font-size: 24px;
+  line-height: 36px;
+}
+
+.cards.timeline .cards-timeline-highlight .cards-timeline-more {
+  color: #fff;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+/* modals: the source look is set in full here so it does not depend on the shared
+ * cards-modal defaults (which follow the leadership pop-up) */
+.cards.timeline .cards-timeline-modal,
+.cards.timeline .cards-timeline-zoom {
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 0;
+}
+
+.cards.timeline .cards-timeline-modal::backdrop,
+.cards.timeline .cards-timeline-zoom::backdrop {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-body::before,
+.cards.timeline .cards-timeline-zoom .cards-modal-body::before {
+  content: none;
+}
+
+/* read more modal: 600px white box, navy square close button, title hidden */
+.cards.timeline .cards-timeline-modal {
+  width: min(600px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+  overflow: hidden auto;
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-body {
+  padding: 80px 40px 40px;
+}
+
+.cards.timeline .cards-timeline-modal-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cards.timeline .cards-timeline-modal-text p {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards.timeline .cards-timeline-modal-text p + p,
+.cards.timeline .cards-timeline-modal-text .prosemirror-editor + .prosemirror-editor p {
+  margin-top: 24px;
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-close,
+.cards.timeline .cards-timeline-zoom .cards-modal-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: #0e2b63;
+  cursor: pointer;
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-close::before,
+.cards.timeline .cards-timeline-zoom .cards-modal-close::before {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='white' d='m345 137 17-17-33.9-33.9-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17 33.9 33.9 17-17 119-119L311 409l17 17 33.9-33.9-17-17-119-119L345 137z'/></svg>") 50% 50% / contain no-repeat;
+  transform: none;
+  content: "";
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-close::after,
+.cards.timeline .cards-timeline-zoom .cards-modal-close::after {
+  content: none;
+}
+
+.cards.timeline .cards-timeline-modal .cards-modal-close:focus-visible,
+.cards.timeline .cards-timeline-zoom .cards-modal-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* enlarged image: bare image (up to 80% of the viewport) with a white caption; close button
+ * in the viewport corner */
+.cards.timeline .cards-timeline-zoom {
+  width: fit-content;
+  height: fit-content;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+}
+
+.cards.timeline .cards-timeline-zoom .cards-modal-body {
+  padding: 0;
+}
+
+.cards.timeline .cards-timeline-zoom .cards-modal-close {
+  position: fixed;
+}
+
+.cards.timeline .cards-timeline-zoom .cards-timeline-zoom-media img {
+  display: block;
+  width: auto;
+  max-width: 80vw;
+  height: auto;
+  max-height: 80vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.cards.timeline .cards-timeline-zoom-caption {
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: 10px 0;
+  font-size: 18px;
+  line-height: 27px;
+  text-align: center;
+}
+
+.cards.timeline .cards-timeline-zoom-caption p {
+  margin: 0;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards.timeline .cards-modal[open]::backdrop {
+    animation: cards-timeline-fade-in 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .cards.timeline .cards-timeline-modal[open] {
+    animation: cards-timeline-slide-in 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .cards.timeline .cards-timeline-zoom[open] {
+    animation: cards-timeline-fade-in 0.3s cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes cards-timeline-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes cards-timeline-slide-in {
+  0% { transform: translateY(15%); }
+  100% { transform: translateY(0); }
+}
+
+@media (width >= 900px) {
+  .section.light-grey .cards.timeline {
+    padding-block: 42px;
+  }
+
+  .cards.timeline .cards-timeline-head {
+    gap: 32px;
+  }
+
+  .cards.timeline .cards-slider-nav {
+    gap: 20px;
+  }
+
+  .cards.timeline .cards-slider-prev,
+  .cards.timeline .cards-slider-next {
+    width: 60px;
+    height: 25.56px;
+  }
+
+  .cards.timeline .cards-slider-slide {
+    width: 550px;
+  }
+
+  .cards.timeline .cards-timeline-portrait {
+    width: 354px;
+  }
+}

@@ -1,0 +1,205 @@
+.accordion details {
+  border: 1px solid #dadada;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.accordion details + details {
+  margin-top: 16px;
+}
+
+.accordion details p {
+  margin-bottom: 0.8em;
+}
+
+.accordion details summary {
+  position: relative;
+  padding: 10px 16px;
+  padding-right: 52px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s;
+}
+
+.accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion details summary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%) rotate(135deg);
+  width: 6px;
+  height: 6px;
+  border: 2px solid;
+  border-width: 2px 2px 0 0;
+  transition: transform 0.2s;
+}
+
+.accordion details[open] summary::after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.accordion details .accordion-item-body {
+  padding: 0 16px;
+}
+
+.accordion details .accordion-item-body > :first-child,
+.accordion details .accordion-item-body > .prosemirror-editor:first-child :is(p, h1, h2, h3, h4, h5, h6, ol, ul) {
+  margin-top: 0;
+}
+
+/*
+ * faq variant: tinted #f2f6fa rows with 2px white gaps and a plus/minus circle.
+ * Values measured on reynoldsamerican.com/media-center (div.accordion) at 390, 1440 and 1600;
+ * source breakpoints: 900px and 1500px.
+ */
+.accordion.faq {
+  width: min(1550px, 90%);
+  margin: 0 auto 40px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.accordion.faq details {
+  margin: 0 0 2px;
+  padding: 10px 20px;
+  border: 0;
+  background-color: #f2f6fa;
+}
+
+.accordion.faq details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  color: #0e2b63;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.65px;
+  transition: none;
+}
+
+/* the circle replaces the default chevron */
+.accordion.faq details summary::after {
+  content: none;
+}
+
+.accordion.faq .accordion-item-question {
+  min-width: 0;
+}
+
+.accordion.faq .accordion-item-icon {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 40.8px;
+  height: 40px;
+  border: 2px solid #0e2b63;
+  border-radius: 100%;
+  opacity: 0.7;
+  transform: scale(0.6);
+}
+
+/* closed: both bars turned -90deg (plus); open: both turned 90deg with one faded out (minus) */
+.accordion.faq .accordion-item-icon::before,
+.accordion.faq .accordion-item-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #0e2b63;
+  transform: rotate(-90deg);
+}
+
+.accordion.faq .accordion-item-icon::before {
+  width: 30px;
+  height: 2px;
+  margin: -1px 0 0 -15px;
+}
+
+.accordion.faq .accordion-item-icon::after {
+  width: 2px;
+  height: 30px;
+  margin: -15px 0 0 -1px;
+}
+
+.accordion.faq details[open] .accordion-item-icon::before,
+.accordion.faq details[open] .accordion-item-icon::after {
+  transform: rotate(90deg);
+}
+
+.accordion.faq details[open] .accordion-item-icon::before {
+  opacity: 0;
+}
+
+.accordion.faq details .accordion-item-body {
+  margin-top: 20px;
+  padding: 0 20px 20px;
+  color: #0e2b63;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+
+.accordion.faq details .accordion-item-body p {
+  margin: 0;
+}
+
+@media (width > 900px) {
+  .accordion.faq details {
+    padding: 20px;
+  }
+
+  .accordion.faq details summary {
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: -1.44px;
+  }
+
+  .accordion.faq .accordion-item-icon {
+    transform: scale(0.8);
+  }
+
+  .accordion.faq details .accordion-item-body {
+    padding: 0 30px 30px;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+  }
+}
+
+@media (width > 1500px) {
+  .accordion.faq details summary {
+    font-size: 36px;
+    line-height: 54px;
+  }
+
+  .accordion.faq .accordion-item-icon {
+    transform: none;
+  }
+}
+
+/* source: bars spin 0.5s ease-in-out; the answer slides open (jQuery slideToggle, 400ms) */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion.faq .accordion-item-icon::before,
+  .accordion.faq .accordion-item-icon::after {
+    transition: 0.5s ease-in-out;
+  }
+
+  .accordion.faq details {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion.faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.4s, content-visibility 0.4s allow-discrete;
+  }
+
+  .accordion.faq details[open]::details-content {
+    block-size: auto;
+  }
+}
