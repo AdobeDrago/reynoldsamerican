@@ -9,3 +9,9 @@ sync-block-collection.sh
 import-work/
 
 docs/*
+catalog/
+
+# migration tooling (not served)
+tools/importer/
+.migration/
+migration-work/
