@@ -1,0 +1,89 @@
+/* cards-image-overlay: row of photo tiles with a bold white caption over a dark bottom fade */
+.cards-image-overlay {
+  padding: 0 0 25px;
+  background-color: #fff;
+  color: #000;
+  font-family: Aeroport, sans-serif;
+}
+
+.cards-image-overlay ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0 max(5%, calc((100% - 1296px) / 2));
+  padding: 0;
+  list-style: none;
+}
+
+.cards-image-overlay .cards-image-overlay-card {
+  position: relative;
+  overflow: hidden;
+  height: 340px;
+}
+
+.cards-image-overlay .cards-image-overlay-card-image,
+.cards-image-overlay .cards-image-overlay-card-image picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-image-overlay .cards-image-overlay-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* dark fade behind the caption */
+.cards-image-overlay .cards-image-overlay-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(60 59 69 / 0%) 60%, rgb(60 59 69) 100%);
+  pointer-events: none;
+}
+
+.cards-image-overlay .cards-image-overlay-card-caption {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  width: max-content;
+  max-width: 80%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.28px;
+  text-align: center;
+  color: #fff;
+}
+
+.cards-image-overlay .cards-image-overlay-card-caption p,
+.cards-image-overlay .cards-image-overlay-card-caption h2,
+.cards-image-overlay .cards-image-overlay-card-caption h3,
+.cards-image-overlay .cards-image-overlay-card-caption h4 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.cards-image-overlay .cards-image-overlay-card-link {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .cards-image-overlay ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 21px;
+  }
+
+  .cards-image-overlay .cards-image-overlay-card-caption {
+    font-size: 26px;
+    line-height: 28px;
+    letter-spacing: -1.04px;
+  }
+}

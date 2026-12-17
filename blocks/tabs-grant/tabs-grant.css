@@ -1,0 +1,117 @@
+/* tabs-grant: values from source computed styles (reynolds-foundation / santa-fe-foundation .tabset) */
+.tabs-grant {
+  --tabs-grant-active: #004f9f;
+
+  margin: 0 5%;
+  background-color: var(--light-color);
+  color: rgb(0 0 0);
+}
+
+.tabs-grant.orange {
+  --tabs-grant-active: rgb(239 125 0);
+
+  background-color: rgb(254 248 242);
+}
+
+.tabs-grant .tabs-grant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tabs-grant .tabs-grant-tab {
+  position: relative;
+  margin: 0;
+  padding: 30px 0 35px;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(119 117 137);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--body-font-family);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 39px;
+  letter-spacing: -2px;
+  text-align: center;
+}
+
+.tabs-grant .tabs-grant-tab[aria-selected='true'] {
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-bottom: 36px;
+  background-color: var(--tabs-grant-active);
+  cursor: default;
+}
+
+.tabs-grant .tabs-grant-tab:focus-visible {
+  outline: 2px solid rgb(0 102 204);
+}
+
+.tabs-grant .tabs-grant-panel {
+  padding: 29px 50px 30px;
+  border: 1px solid var(--tabs-grant-active);
+  color: var(--text-color);
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+}
+
+.tabs-grant .tabs-grant-panel[hidden] {
+  display: none;
+}
+
+.tabs-grant .tabs-grant-panel:focus-visible {
+  outline: 2px solid rgb(0 102 204);
+}
+
+.tabs-grant .tabs-grant-panel p,
+.tabs-grant .tabs-grant-panel ul,
+.tabs-grant .tabs-grant-panel ol {
+  margin: 0;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.tabs-grant .tabs-grant-panel ul,
+.tabs-grant .tabs-grant-panel ol {
+  padding-left: 40px;
+}
+
+.tabs-grant .tabs-grant-panel strong,
+.tabs-grant .tabs-grant-panel b {
+  font-weight: 700;
+}
+
+/* source separates bold sub-headings ("Limitations") from the list above with one empty line */
+.tabs-grant .tabs-grant-panel p:has(> strong:only-child) {
+  margin-top: 22px;
+}
+
+.tabs-grant .tabs-grant-panel > p:first-child:has(> strong:only-child),
+.tabs-grant .tabs-grant-panel > .prosemirror-editor:first-child p:has(> strong:only-child) {
+  margin-top: 0;
+}
+
+.tabs-grant .tabs-grant-panel a:any-link {
+  color: rgb(0 0 238);
+  font-size: 18px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.tabs-grant .tabs-grant-panel strong a:any-link {
+  font-weight: 700;
+}
+
+@media (width >= 600px) {
+  .tabs-grant .tabs-grant-list {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .tabs-grant .tabs-grant-tab {
+    flex: 0 1 33%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "variantName": "tabs-grant",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + text + list",
+    "purpose": "Tab buttons switching between grant information panels (Eligibility / Rules, Application Instructions, Proposal Cycles)"
+  },
+  "contentPattern": {
+    "description": "Tab buttons switching between grant information panels (Eligibility / Rules, Application Instructions, Proposal Cycles).",
+    "rows": [
+      "One row per tab: tab label | panel content. Panel content is inline rich text (headings, paragraphs, lists), or a single link to a /fragments/ page which is loaded with loadFragment."
+    ],
+    "structure": "One row per tab: tab label | panel content. Panel content is inline rich text (headings, paragraphs, lists), or a single link to a /fragments/ page which is loaded with loadFragment"
+  },
+  "options": [
+    {
+      "class": "orange",
+      "label": "Orange"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2fc72e5a77ac",
+    "v_2fc72e5a77ac-1"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/american-snuff-trust/",
+        "variantId": "v_2fc72e5a77ac"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/reynolds-foundation/",
+        "variantId": "v_2fc72e5a77ac"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/santa-fe-foundation/",
+        "variantId": "v_2fc72e5a77ac-1"
+      }
+    ],
+    "reuseCount": 3
+  },
+  "reuseGuidance": "Use for foundation/trust grant pages. `orange` is a colour hook for the Santa Fe foundation variant; styling comes from the design pass."
+}

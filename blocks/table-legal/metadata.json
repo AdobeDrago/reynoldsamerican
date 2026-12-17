@@ -1,0 +1,48 @@
+{
+  "variantName": "table-legal",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table",
+    "purpose": "Bordered data table (e.g. categories of personal information and purposes) on legal pages"
+  },
+  "contentPattern": {
+    "description": "Bordered data table (e.g. categories of personal information and purposes) on legal pages.",
+    "rows": [
+      "Row 1: column headers (rendered as th) unless the `no-header` option is set.",
+      "Following rows: one cell per column, rich text allowed (bold labels, links, lists). A short row spans the remaining columns."
+    ],
+    "structure": "Row 1: column headers (rendered as th) unless the `no-header` option is set. Following rows: one cell per column, rich text allowed (bold labels, links, lists). A short row spans the remaining columns"
+  },
+  "options": [
+    {
+      "class": "no-header",
+      "label": "No Header"
+    }
+  ],
+  "memberVariantIds": [
+    "v_19f12f2bf887"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/ca-privacy-notice/",
+        "variantId": "v_19f12f2bf887"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/privacy-policy/",
+        "variantId": "v_19f12f2bf887"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/retailer-compliance/",
+        "variantId": "v_19f12f2bf887"
+      }
+    ],
+    "reuseCount": 3
+  },
+  "reuseGuidance": "Use for any tabular legal/privacy content. Wide tables scroll horizontally on small screens."
+}

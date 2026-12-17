@@ -1,0 +1,113 @@
+/* cards-foundation: logo panel above a coloured text panel (source: .foundation-giving .row) */
+.cards-foundation {
+  width: 90%;
+  margin: 0 auto;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-foundation ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-foundation .cards-foundation-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 20px;
+}
+
+.cards-foundation .cards-foundation-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: rgb(0 0 238);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cards-foundation .cards-foundation-card-link:hover {
+  color: rgb(0 0 238);
+  text-decoration: none;
+}
+
+.cards-foundation .cards-foundation-card-logo {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  padding: 0 62px;
+  background-color: #fff;
+}
+
+.cards-foundation .cards-foundation-card-logo p {
+  width: 100%;
+  margin: 0;
+}
+
+.cards-foundation .cards-foundation-card-logo picture {
+  display: block;
+  width: 100%;
+}
+
+.cards-foundation .cards-foundation-card-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards-foundation .cards-foundation-card-body {
+  flex: 1;
+  padding: 43px 42px;
+  color: rgb(255 255 255);
+  text-align: center;
+}
+
+.cards-foundation .cards-foundation-card-1 .cards-foundation-card-body {
+  background-color: #004f9f;
+}
+
+.cards-foundation .cards-foundation-card-2 .cards-foundation-card-body {
+  background-color: #ef7d00;
+}
+
+.cards-foundation .cards-foundation-card-3 .cards-foundation-card-body {
+  background-color: #00b1eb;
+}
+
+.cards-foundation .cards-foundation-card-body p {
+  margin: 0;
+  color: rgb(255 255 255);
+  font-family: Aeroport, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+@media (width >= 900px) {
+  .cards-foundation ul {
+    flex-direction: row;
+  }
+
+  .cards-foundation .cards-foundation-card {
+    flex: 0 0 32.25%;
+    margin: 0;
+  }
+
+  .cards-foundation .cards-foundation-card-logo {
+    height: 285px;
+    padding: 0 70px;
+  }
+
+  .cards-foundation .cards-foundation-card-body {
+    padding-bottom: 58px;
+  }
+}

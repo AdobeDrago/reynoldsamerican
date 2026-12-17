@@ -1,0 +1,33 @@
+{
+  "variantName": "columns-benefits",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "description": "Benefits bullet list beside a tinted panel of icon highlight items (icon, title, short text) in a 2x2 grid.",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + list + text",
+    "purpose": "list employee benefits next to a panel of headline commitments"
+  },
+  "contentPattern": {
+    "structure": "Row 1 (optional): one cell with the heading. Row 2: cell 1 = bulleted benefits list / rich text; cell 2 = highlight items, each an icon followed by a bold title and a short paragraph. Extra rows (icon | title + text) are appended as further highlight items",
+    "rows": [
+      "heading",
+      "list | highlight-items",
+      "icon | title + text (optional, repeatable)"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_50cc1173b9f6"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/careers/"
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for a long list beside a grid of icon highlights. For plain two-column text use columns-intro; for image + text use columns-media."
+}

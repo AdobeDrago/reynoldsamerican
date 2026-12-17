@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-intro",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "description": "Fixed two-column intro: large statement heading (or stacked images) on the left, tinted summary panel with centred short text on the right.",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading",
+    "purpose": "open a topic section with a statement and a short summary"
+  },
+  "contentPattern": {
+    "structure": "One row, two cells: cell 1 = statement (heading, text or images); cell 2 = summary panel text. Further rows repeat the pattern; a single-cell row renders full width",
+    "rows": [
+      "statement | panel"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ccf260d1f64e"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/environment/",
+      "https://www.reynoldsamerican.com/esg-reports/",
+      "https://www.reynoldsamerican.com/product-stewardship/",
+      "https://www.reynoldsamerican.com/reducing-harm/",
+      "https://www.reynoldsamerican.com/societal-impact/"
+    ],
+    "reuseCount": 5
+  },
+  "reuseGuidance": "Use for a statement beside a summary panel without a CTA. For text + photo + CTA use columns-media; for list + icon grid use columns-benefits."
+}

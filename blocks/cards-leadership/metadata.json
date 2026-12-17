@@ -1,0 +1,42 @@
+{
+  "variantName": "cards-leadership",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text + heading",
+    "purpose": "Executive portrait grid with name and job title overlaid on the photo, plus an optional quote tile"
+  },
+  "contentPattern": {
+    "structure": "cell 1 = portrait image; cell 2 = name as heading (optionally linked to the profile page), job title as the first paragraph, optional bio paragraphs after it. A row with no heading is a quote tile (cell 1 = optional quote-mark image, cell 2 = quote text)",
+    "rows": "one row per person (4 per desktop row)",
+    "cells": [
+      "portrait image",
+      "name heading + title + optional bio"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ef451034831e"
+  ],
+  "variants": [
+    {
+      "variantId": "v_ef451034831e",
+      "option": null,
+      "description": "image + text + heading"
+    }
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/leadership/",
+        "variantId": "v_ef451034831e"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for leadership/team grids. Link the name heading to send the tile to a profile page; otherwise any bio content after the title opens in a modal dialog when the tile is clicked. Bio text stays in the DOM for search engines."
+}

@@ -1,0 +1,48 @@
+{
+  "variantName": "timeline",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "Interactive history timeline grouped into eras with dated entries, images and pull quotes"
+  },
+  "contentPattern": {
+    "description": "Interactive history timeline grouped into eras with dated entries, images and pull quotes.",
+    "rows": [
+      "Era row: one cell starting with a heading (h2/h3) such as \"1850 – 1918\", optionally followed by a paragraph with the era name (\"Growing America\"). Starts a new era.",
+      "Image row: image | caption.",
+      "Entry row: one cell with a date heading (h4) and body paragraphs.",
+      "Quote row: one cell holding a blockquote."
+    ],
+    "structure": "Era row: one cell starting with a heading (h2/h3) such as \"1850 – 1918\", optionally followed by a paragraph with the era name (\"Growing America\"). Starts a new era. Image row: image | caption. Entry row: one cell with a date heading (h4) and body paragraphs. Quote row: one cell holding a blockquote"
+  },
+  "options": [
+    {
+      "class": "pager",
+      "label": "Pager"
+    },
+    {
+      "class": "era-legend",
+      "label": "Era Legend"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0507905d7abb",
+    "v_4452fbd67b29",
+    "v_7a167a06440f"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/our-history/",
+        "variantId": "v_0507905d7abb"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use on the history page. Add `pager` for a per-era slider with prev/next and dots, and `era-legend` for the sticky era jump links; the source page uses both (merged pager and legend variants)."
+}

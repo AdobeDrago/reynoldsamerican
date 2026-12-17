@@ -1,0 +1,180 @@
+/* cards-topic: "Discover more" band - heading beside round image links */
+.cards-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 0;
+  background-color: #f2f6fa;
+  color: #000;
+  font-family: Aeroport, sans-serif;
+
+  --cards-topic-inset: 29.5px;
+}
+
+.cards-topic > .cards-topic-intro,
+.cards-topic > .cards-topic-list {
+  margin-inline: var(--cards-topic-inset);
+}
+
+/* heading */
+.cards-topic .cards-topic-intro p {
+  margin: 0;
+  font-size: 33px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #004f9f;
+}
+
+.cards-topic .cards-topic-intro strong {
+  font-weight: 700;
+}
+
+/* round image links */
+.cards-topic .cards-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-topic .cards-topic-card {
+  box-sizing: border-box;
+  position: relative;
+  overflow: clip;
+  border: 5px solid #004f9f;
+  border-radius: 300px;
+  background: #fff;
+}
+
+.cards-topic .cards-topic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 15%);
+  background: #f8f8f8;
+  border-color: #10b0e6;
+}
+
+.cards-topic .cards-topic-circle {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cards-topic .cards-topic-circle:focus-visible {
+  outline-offset: -4px;
+}
+
+.cards-topic .cards-topic-image {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-topic .cards-topic-image picture,
+.cards-topic .cards-topic-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* image dim overlay */
+.cards-topic .cards-topic-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 50%);
+}
+
+.cards-topic .cards-topic-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cards-topic .cards-topic-body p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* blue-image-orange: lighter dim on the first image, olive tint on the last */
+.cards-topic.blue-image-orange .cards-topic-card:first-child .cards-topic-image::after {
+  background-color: rgb(0 0 0 / 30%);
+}
+
+.cards-topic.blue-image-orange .cards-topic-card:last-child .cards-topic-image::after {
+  background-color: rgb(103 99 27 / 50%);
+}
+
+/* light, blue-image-orange: band inside a contained box (vertical spacing on the inner content) */
+.cards-topic.light,
+.cards-topic.blue-image-orange {
+  --cards-topic-inset: 46.5px;
+
+  padding: 0;
+}
+
+.cards-topic.light > .cards-topic-list,
+.cards-topic.blue-image-orange > .cards-topic-list {
+  margin-bottom: 40px;
+}
+
+.cards-topic.light > .cards-topic-intro,
+.cards-topic.blue-image-orange > .cards-topic-intro,
+.cards-topic.light:not(:has(.cards-topic-intro)) > .cards-topic-list,
+.cards-topic.blue-image-orange:not(:has(.cards-topic-intro)) > .cards-topic-list {
+  margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-topic .cards-topic-card {
+    transition: all 0.3s ease;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-topic {
+    flex-direction: row;
+    align-items: center;
+    padding: 71.2px 0;
+  }
+
+  .cards-topic > .cards-topic-intro {
+    flex: 0 0 300px;
+    margin-inline: max(var(--cards-topic-inset), calc((100% - 938px) / 2)) 0;
+  }
+
+  .cards-topic > .cards-topic-list {
+    flex: 1 1 0;
+    flex-direction: row;
+    min-width: 0;
+    margin-inline: 0 max(var(--cards-topic-inset), calc((100% - 938px) / 2));
+  }
+
+  .cards-topic:not(:has(.cards-topic-intro)) > .cards-topic-list {
+    margin-inline-start: max(var(--cards-topic-inset), calc((100% - 938px) / 2));
+  }
+
+  .cards-topic.light > .cards-topic-intro,
+  .cards-topic.light > .cards-topic-list,
+  .cards-topic.blue-image-orange > .cards-topic-intro,
+  .cards-topic.blue-image-orange > .cards-topic-list,
+  .cards-topic.light:not(:has(.cards-topic-intro)) > .cards-topic-list,
+  .cards-topic.blue-image-orange:not(:has(.cards-topic-intro)) > .cards-topic-list {
+    margin-block: 71.2px;
+  }
+
+  .cards-topic .cards-topic-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

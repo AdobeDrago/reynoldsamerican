@@ -1,0 +1,208 @@
+.cards-leadership {
+  color: rgb(0 0 0);
+}
+
+/* grid: full-bleed, 8px gutters, fixed tile height (354px mobile, 430px desktop) */
+.cards-leadership ul:has(> .cards-leadership-card) {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 354px;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-leadership .cards-leadership-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* an authored-first quote tile sits after the first portrait (source orders it second) */
+.cards-leadership ul:has(> .cards-leadership-quote:first-child) > li {
+  order: 1;
+}
+
+.cards-leadership ul > .cards-leadership-quote:first-child + .cards-leadership-card {
+  order: 0;
+}
+
+.cards-leadership .cards-leadership-card-image,
+.cards-leadership .cards-leadership-card-image picture {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-leadership .cards-leadership-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* name + title band over the photo */
+.cards-leadership .cards-leadership-card-overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px;
+  background-color: rgb(14 43 99 / 60%);
+  color: rgb(255 255 255);
+}
+
+.cards-leadership .cards-leadership-card-overlay > * {
+  margin: 0;
+}
+
+.cards-leadership .cards-leadership-card-name {
+  font-family: Aeroport, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: rgb(255 255 255);
+}
+
+.cards-leadership .cards-leadership-card-name a:any-link {
+  color: inherit;
+}
+
+.cards-leadership .cards-leadership-card-title {
+  font-family: Aeroport, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgb(255 255 255);
+}
+
+.cards-leadership .cards-leadership-card-bio {
+  display: none;
+}
+
+.cards-leadership .cards-leadership-card-linked .cards-leadership-card-name a::after,
+.cards-leadership .cards-leadership-card-open {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cards-leadership .cards-leadership-card-open:focus-visible,
+.cards-leadership .cards-leadership-card-linked .cards-leadership-card-name a:focus-visible::after {
+  outline: 2px solid rgb(255 255 255);
+  outline-offset: -4px;
+}
+
+/* quote tile */
+.cards-leadership .cards-leadership-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: 64px 32px;
+  background-color: #004f9f;
+  color: rgb(255 255 255);
+}
+
+.cards-leadership .cards-leadership-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cards-leadership .cards-leadership-quote-mark img {
+  display: block;
+  width: 150px;
+  max-width: none;
+  height: 89px;
+  object-fit: cover;
+  mix-blend-mode: overlay;
+}
+
+.cards-leadership .cards-leadership-quote-text {
+  position: relative;
+  font-family: Aeroport, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 39px;
+  color: rgb(255 255 255);
+}
+
+.cards-leadership .cards-leadership-quote-text p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* bio dialog */
+.cards-leadership .cards-leadership-dialog {
+  width: min(90vw, 800px);
+  max-height: 85vh;
+  padding: 40px 32px 32px;
+  border: 0;
+  overflow: auto;
+}
+
+.cards-leadership .cards-leadership-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.cards-leadership .cards-leadership-dialog .cards-leadership-card-bio {
+  display: block;
+}
+
+.cards-leadership .cards-leadership-dialog-head .cards-leadership-card-name,
+.cards-leadership .cards-leadership-dialog-head .cards-leadership-card-title {
+  margin: 0 0 8px;
+  color: #0e2b63;
+}
+
+.cards-leadership .cards-leadership-dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cards-leadership .cards-leadership-dialog-close::before,
+.cards-leadership .cards-leadership-dialog-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  background: currentcolor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cards-leadership .cards-leadership-dialog-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (width >= 600px) {
+  .cards-leadership ul:has(> .cards-leadership-card) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 430px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-leadership ul:has(> .cards-leadership-card) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-leadership .cards-leadership-quote-mark img {
+    width: 142px;
+    height: 108px;
+  }
+}

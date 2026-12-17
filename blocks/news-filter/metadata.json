@@ -1,0 +1,88 @@
+{
+  "variantName": "news-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button",
+    "purpose": "Category dropdown plus search field filtering a news listing. Navigation-only: no backend query"
+  },
+  "contentPattern": {
+    "description": "Category dropdown plus search field filtering a news listing. Navigation-only: no backend query.",
+    "rows": [
+      "Row 1 (categories): a list of links, label -> category listing URL. The link matching the current page is preselected; selecting another navigates to it. A plain-text paragraph in the cell becomes the prompt option when no link matches.",
+      "Row 2 (optional, search): placeholder text, optionally a link whose URL is the search results page (default /search). Submits ?q=<term>."
+    ],
+    "structure": "Row 1 (categories): a list of links, label -> category listing URL. The link matching the current page is preselected; selecting another navigates to it. A plain-text paragraph in the cell becomes the prompt option when no link matches. Row 2 (optional, search): placeholder text, optionally a link whose URL is the search results page (default /search). Submits ?q=<term>"
+  },
+  "options": [
+    {
+      "class": "no-search",
+      "label": "No Search"
+    }
+  ],
+  "memberVariantIds": [
+    "v_404d1201e7f7"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/media-center/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/features/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/for-the-record/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-careers/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-community/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-innovation/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-performance/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-responsibly/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/people-culture/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/press-releases/",
+        "variantId": "v_404d1201e7f7"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/sustainability/",
+        "variantId": "v_404d1201e7f7"
+      }
+    ],
+    "reuseCount": 13
+  },
+  "reuseGuidance": "Use above media-center and news-category listings. Add a `no-search` option to hide the search field when no search row is authored."
+}

@@ -1,0 +1,121 @@
+/* columns-benefits: values measured from the source capture
+   (careers, wp-block-columns: 55% benefits list | 5px spacer | grey icon-grid panel) */
+
+.columns-benefits {
+  margin-inline: max(18.5px, calc((100% - 1296px) / 2));
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-benefits .columns-benefits-heading h3,
+.columns-benefits .columns-benefits-list h3 {
+  margin: 0;
+  color: rgb(14 43 99);
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.columns-benefits .columns-benefits-heading {
+  margin-bottom: 20px;
+}
+
+.columns-benefits .columns-benefits-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-benefits .columns-benefits-list {
+  min-width: 0;
+}
+
+/* 20px wp-block-spacer between the heading and the list */
+.columns-benefits .columns-benefits-list ul {
+  margin: 20px 0 0;
+  padding-left: 40px;
+  list-style: disc;
+}
+
+.columns-benefits .columns-benefits-list li {
+  color: rgb(14 43 99);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* grey panel: 2x2 grid, spacing--50 (24px) padding, spacing--20 (7.04px) block margins;
+   mobile offset = 2 x 24px column gap + 50px wp-block-spacer */
+.columns-benefits .columns-benefits-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 105.04px 0 7.04px;
+  padding: 24px;
+  background-color: var(--light-color);
+  list-style: none;
+}
+
+.columns-benefits .columns-benefits-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.columns-benefits .columns-benefits-item h4 {
+  margin: 0;
+  color: rgb(14 43 99);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+
+  /* source title is <strong> inside a 700 h4, so it computes to 900 (renders the 700 face) */
+  font-weight: 900;
+  line-height: 20.8px;
+}
+
+.columns-benefits .columns-benefits-item p {
+  margin: 0;
+  padding: 7.04px 0;
+  color: rgb(14 43 99);
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+/* source icons: 40px inline SVGs in rgb(231 37 130); only styled when an icon is authored */
+.columns-benefits .columns-benefits-item-icon {
+  margin: 0;
+  line-height: 0;
+}
+
+.columns-benefits .columns-benefits-item-icon img,
+.columns-benefits .columns-benefits-item-icon .icon,
+.columns-benefits .columns-benefits-item-icon svg {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: rgb(231 37 130);
+  object-fit: contain;
+}
+
+@media (width >= 900px) {
+  .columns-benefits .columns-benefits-body {
+    flex-direction: row;
+    align-items: flex-start;
+
+    /* 24px column gap + 5px spacer column + 24px column gap */
+    gap: 53px;
+  }
+
+  .columns-benefits .columns-benefits-list {
+    flex: 0 0 55%;
+  }
+
+  /* 50px wp-block-spacer + 7.04px group margin */
+  .columns-benefits .columns-benefits-panel {
+    flex: 1 1 0;
+    margin: 57.04px 0 7.04px;
+  }
+}

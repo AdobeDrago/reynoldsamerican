@@ -1,0 +1,34 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "description": "Responsive 16:9 video player for Vimeo, YouTube or a direct video file, lazy-loaded on scroll or on poster click.",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "embed a brand or campaign video inline on a page"
+  },
+  "contentPattern": {
+    "structure": "Row 1: one cell with the video link (Vimeo, YouTube or .mp4/.webm/.mov), optionally with a poster image (click-to-play). Row 2 (optional): caption text",
+    "rows": [
+      "video link (+ poster image)",
+      "caption (optional)"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_1bf6a3b5bfbf",
+    "v_5e6d62ad2ba5"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/growing-tomorrow/",
+      "https://www.reynoldsamerican.com/our-values/"
+    ],
+    "reuseCount": 2
+  },
+  "reuseGuidance": "Use for any inline video. For a video playing behind a heading use hero-banner (video-background)."
+}
