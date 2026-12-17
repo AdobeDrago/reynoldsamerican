@@ -197,6 +197,9 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+
+  // Consent manager first: it loads before any tag it governs (live hosts only).
+  import('./integrations.js').then(({ loadOneTrust }) => loadOneTrust());
 }
 
 /**
@@ -205,6 +208,7 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  import('./integrations.js').then(({ loadGTM }) => loadGTM());
   // load anything that can be postponed to the latest here
 }
 
