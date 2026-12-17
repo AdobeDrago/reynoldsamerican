@@ -1,0 +1,3411 @@
+{
+  "templates": [
+    {
+      "name": "landing-page",
+      "urls": [
+        "https://www.reynoldsamerican.com/",
+        "https://www.reynoldsamerican.com/contact/",
+        "https://www.reynoldsamerican.com/growing-tomorrow/"
+      ],
+      "description": "Landing page with full-width hero banner, multi-block feature sections, card grids and a news carousel",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            "main > section.hero.padding-bottom",
+            "main > section.hero.growing-tomorrow"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/": [
+              "body > div > main > div:nth-child(1) > div.wp-block-cover__image-background.wp-image-4600.size-full.has-parallax",
+              "body > div > main > div:nth-child(3) > div.wp-block-cover__image-background.wp-image-4153.size-full.has-parallax",
+              "body > div > main > section.grid > div.grid-section"
+            ],
+            "https://www.reynoldsamerican.com/contact/": [
+              "body > div > main > section.hero.padding-bottom"
+            ],
+            "https://www.reynoldsamerican.com/growing-tomorrow/": [
+              "body > div > main > section.hero.growing-tomorrow"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "main > section.columns.growing-tomorrow",
+            "main > section.image-with-general-content.growing-tomorrow"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/": [
+              "body > div > main > section.columns.growing-tomorrow"
+            ],
+            "https://www.reynoldsamerican.com/contact/": [
+              "body > div > main > section.general-content.bg-white.padding-bottom"
+            ],
+            "https://www.reynoldsamerican.com/growing-tomorrow/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(4)",
+              "body > div > main > section:nth-child(5)",
+              "body > div > main > section:nth-child(6)",
+              "body > div > main > section:nth-child(7)",
+              "body > div > main > section.adhoc-news.has-bg-color-dark_blue"
+            ]
+          }
+        },
+        {
+          "name": "carousel-news",
+          "instances": [
+            "main section.news-category-block > div.news-slider-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ]
+          }
+        },
+        {
+          "name": "cards-highlight",
+          "instances": [
+            "main > div.esg-3-columns",
+            "main > section.two-column-cta > div"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/contact/": [
+              "body > div > main > div.esg-3-columns",
+              "body > div > main > section.two-column-cta > div"
+            ]
+          }
+        },
+        {
+          "name": "cards-topic",
+          "instances": [
+            "main > section.ra-section.ra-section--bg-gray-100"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/contact/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/growing-tomorrow/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-medium.ra-section--pb-medium.ra-section--contained"
+            ]
+          }
+        },
+        {
+          "name": "embed-video",
+          "instances": [
+            "#gt-content-video > div.container > div > div"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/growing-tomorrow/": [
+              "#gt-content-video > div.container > div > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "main > section.hero",
+            "main > div.wp-block-cover"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "video",
+          "name": "video",
+          "selector": [
+            "#gt-content-video"
+          ],
+          "style": "grey",
+          "blocks": [
+            "embed-video"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "feature-grey",
+          "name": "feature columns",
+          "selector": [
+            "main > section.image-with-general-content.growing-tomorrow",
+            "main > section.columns.growing-tomorrow",
+            "#gt-learn-more"
+          ],
+          "style": "grey",
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "content-white",
+          "name": "content",
+          "selector": [
+            "main > section.general-content.bg-white",
+            "main > div.esg-3-columns",
+            "main > section.two-column-cta",
+            "main > section.grid"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-highlight",
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "adhoc-news",
+          "name": "news band",
+          "selector": [
+            "main > section.adhoc-news"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "ra-grey",
+          "name": "grey band",
+          "selector": [
+            "main > section.ra-section.ra-section--bg-gray-100"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-topic"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "news",
+          "name": "news",
+          "selector": [
+            "main > section.news-category-block"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-news"
+          ],
+          "defaultContent": [
+            "main > section.news-category-block > h2",
+            "main > section.news-category-block > div.news-category-description"
+          ]
+        },
+        {
+          "id": "divider",
+          "name": "rainbow divider",
+          "selector": [
+            "main > div.rainbow-divider-dynamic"
+          ],
+          "style": "rainbow",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rule",
+          "name": "rule",
+          "selector": [
+            "main > hr",
+            "main > div.wp-block-spacer"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/contact/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/growing-tomorrow/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "legal-page",
+      "urls": [
+        "https://www.reynoldsamerican.com/accessibility-statement/",
+        "https://www.reynoldsamerican.com/ca-privacy-notice/",
+        "https://www.reynoldsamerican.com/eeo-aa/",
+        "https://www.reynoldsamerican.com/privacy-policy/"
+      ],
+      "description": "Long-form text page with a page title, rich text body and legal tables",
+      "blocks": [
+        {
+          "name": "table-legal",
+          "instances": [
+            "main > figure.wp-block-table"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/ca-privacy-notice/": [
+              "body > div > main > figure:nth-child(12)",
+              "body > div > main > figure:nth-child(14)",
+              "body > div > main > figure:nth-child(25)",
+              "body > div > main > figure:nth-child(35)",
+              "body > div > main > figure:nth-child(37)",
+              "body > div > main > figure:nth-child(48)"
+            ],
+            "https://www.reynoldsamerican.com/privacy-policy/": [
+              "body > div > main > figure:nth-child(28)",
+              "body > div > main > figure:nth-child(38)"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "page",
+          "name": "legal text",
+          "selector": [
+            "main > section.title-break",
+            "main > h1.wp-block-heading"
+          ],
+          "style": null,
+          "blocks": [
+            "table-legal"
+          ],
+          "defaultContent": [
+            "main > section.general-content",
+            "main > h1",
+            "main > h2",
+            "main > p",
+            "main > ul"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/accessibility-statement/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/ca-privacy-notice/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/eeo-aa/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/privacy-policy/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "content-page",
+      "urls": [
+        "https://www.reynoldsamerican.com/american-snuff-trust/",
+        "https://www.reynoldsamerican.com/besupplier-partnership-platform/",
+        "https://www.reynoldsamerican.com/beyond-nicotine/",
+        "https://www.reynoldsamerican.com/building-brands/",
+        "https://www.reynoldsamerican.com/careers/",
+        "https://www.reynoldsamerican.com/environment/",
+        "https://www.reynoldsamerican.com/esg-reports/",
+        "https://www.reynoldsamerican.com/growing-a-smokeless-america/",
+        "https://www.reynoldsamerican.com/leadership/",
+        "https://www.reynoldsamerican.com/media-center/",
+        "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/",
+        "https://www.reynoldsamerican.com/our-history/",
+        "https://www.reynoldsamerican.com/our-responsibility/",
+        "https://www.reynoldsamerican.com/our-values/",
+        "https://www.reynoldsamerican.com/product-stewardship/",
+        "https://www.reynoldsamerican.com/reducing-harm/",
+        "https://www.reynoldsamerican.com/responsible-marketing/",
+        "https://www.reynoldsamerican.com/responsible-nicotine-regulation/",
+        "https://www.reynoldsamerican.com/retailer-compliance/",
+        "https://www.reynoldsamerican.com/reynolds-foundation/",
+        "https://www.reynoldsamerican.com/santa-fe-foundation/",
+        "https://www.reynoldsamerican.com/societal-impact/",
+        "https://www.reynoldsamerican.com/the-latest-facts/",
+        "https://www.reynoldsamerican.com/thriving-communities/",
+        "https://www.reynoldsamerican.com/who-we-are/",
+        "https://www.reynoldsamerican.com/world-class-science/"
+      ],
+      "description": "Section landing page with hero banner, media-and-text columns, card grids and a discover-more topic band",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            "main > section.hero.gradient-with-image",
+            "main > div.wp-block-cover.has-parallax"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > section.hero.gradient-with-image"
+            ],
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > div.wp-block-cover.is-light.has-parallax"
+            ],
+            "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+              "body > div > main > div.wp-block-cover.has-parallax"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > section.hero.gradient-with-image"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > section.hero.gradient-with-image"
+            ]
+          }
+        },
+        {
+          "name": "carousel-stats",
+          "instances": [
+            "main > div.tc-hero-slider"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > div.tc-hero-slider"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > div.tc-hero-slider"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > div.tc-hero-slider"
+            ]
+          }
+        },
+        {
+          "name": "tabs-grant",
+          "instances": [
+            "main > div.tabbed-data > div > div.tabset"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > div.tabbed-data > div > div.tabset"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > div.tabbed-data > div > div.tabset"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > div.tabbed-data > div > div.tabset"
+            ]
+          }
+        },
+        {
+          "name": "cards-foundation",
+          "instances": [
+            "main > div.foundation-giving > div > div.row"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > div.foundation-giving > div > div.row"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > div.foundation-giving > div > div.row"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > div.foundation-giving > div > div.row"
+            ],
+            "https://www.reynoldsamerican.com/thriving-communities/": [
+              "body > div > main > div.foundation-giving > div > div.row"
+            ]
+          }
+        },
+        {
+          "name": "cards-topic",
+          "instances": [
+            "main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/besupplier-partnership-platform/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/beyond-nicotine/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/building-brands/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-medium.ra-section--pb-medium.ra-section--narrow"
+            ],
+            "https://www.reynoldsamerican.com/environment/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/esg-reports/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/leadership/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-medium.ra-section--pb-medium.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/our-history/": [
+              "body > div > main > div > section"
+            ],
+            "https://www.reynoldsamerican.com/our-responsibility/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/our-values/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/product-stewardship/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/reducing-harm/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/societal-impact/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/thriving-communities/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/who-we-are/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ],
+            "https://www.reynoldsamerican.com/world-class-science/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ]
+          }
+        },
+        {
+          "name": "carousel-news",
+          "instances": [
+            "main section.news-category-block > div.news-slider-wrapper",
+            "main > section > div.news-slider-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/american-snuff-trust/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/besupplier-partnership-platform/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/beyond-nicotine/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/building-brands/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/environment/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/esg-reports/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/leadership/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > section:nth-child(5) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(7) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(9) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(11) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(13) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(15) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(17) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(19) > div.news-slider-wrapper",
+              "body > div > main > section:nth-child(21) > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/our-responsibility/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/our-values/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/product-stewardship/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/reducing-harm/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/responsible-marketing/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/responsible-nicotine-regulation/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/retailer-compliance/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/societal-impact/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/the-latest-facts/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/thriving-communities/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/who-we-are/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/world-class-science/": [
+              "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
+            ]
+          }
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "main > section.featured-articles-block > div"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > section.featured-articles-block > div"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "main > div.wp-block-media-text.has-background",
+            "main > div.uap-marketing-principles > div > div.card-five"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > div.wp-block-media-text.is-stacked-on-mobile.has-gray-100-background-color.has-background",
+              "body > div > main > section.ra-section.ra-section--pt-small.ra-section--pb-small.ra-section--narrow > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex",
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-medium.ra-section--pb-medium.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex",
+              "body > div > main > section.ra-section.ra-section--pt-small.ra-section--pb-medium.ra-section--narrow > div > div > section"
+            ],
+            "https://www.reynoldsamerican.com/environment/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(5)",
+              "body > div > main > section:nth-child(6)",
+              "body > div > main > section:nth-child(7)"
+            ],
+            "https://www.reynoldsamerican.com/esg-reports/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(4)"
+            ],
+            "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+              "body > div > main > section:nth-child(6)",
+              "body > div > main > section:nth-child(7)",
+              "body > div > main > section:nth-child(8)",
+              "body > div > main > section:nth-child(9)",
+              "body > div > main > section:nth-child(10)"
+            ],
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > section.general-content.bg-white"
+            ],
+            "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/our-history/": [
+              "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > div > div > div.video-stories-slideshow.slick-initialized.slick-slider.slick-dotted",
+              "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(3)",
+              "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(4)",
+              "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(5)"
+            ],
+            "https://www.reynoldsamerican.com/product-stewardship/": [
+              "body > div > main > section.general-content.bg-gray"
+            ],
+            "https://www.reynoldsamerican.com/responsible-marketing/": [
+              "body > div > main > div.uap-marketing-principles > div > div.card-five",
+              "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/responsible-nicotine-regulation/": [
+              "body > div > main > section:nth-child(4) > div > div > table > tbody > tr:nth-child(1)",
+              "body > div > main > section:nth-child(4) > div > div > table > tbody > tr:nth-child(2)",
+              "body > div > main > section:nth-child(4) > div > div > table > tbody > tr:nth-child(3)",
+              "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/retailer-compliance/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(4)",
+              "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-foundation/": [
+              "#grant-category-columns",
+              "body > div > main > section:nth-child(8) > div > div > div"
+            ],
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "body > div > main > section:nth-child(9) > div > div > div"
+            ],
+            "https://www.reynoldsamerican.com/societal-impact/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(5)",
+              "body > div > main > section:nth-child(6)",
+              "body > div > main > section:nth-child(7)"
+            ],
+            "https://www.reynoldsamerican.com/the-latest-facts/": [
+              "body > div > main > section:nth-child(3)",
+              "body > div > main > section:nth-child(4)",
+              "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/world-class-science/": [
+              "body > div > main > section.general-content.bg-gray",
+              "body > div > main > section:nth-child(4)"
+            ]
+          }
+        },
+        {
+          "name": "cards-highlight",
+          "instances": [
+            "main > div.circle-image-columns",
+            "main > div.uap-marketing-principles > div > div.top-row",
+            "main > div.uap-two-column-grid",
+            "main > section.two-column-cta > div"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > section:nth-child(5)",
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-small.ra-section--pb-small.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex"
+            ],
+            "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+              "body > div > main > section:nth-child(5)"
+            ],
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > section.two-column-cta > div"
+            ],
+            "https://www.reynoldsamerican.com/responsible-marketing/": [
+              "body > div > main > div.uap-marketing-principles > div > div.top-row",
+              "body > div > main > div.uap-two-column-grid"
+            ],
+            "https://www.reynoldsamerican.com/responsible-nicotine-regulation/": [
+              "body > div > main > div.circle-image-columns"
+            ],
+            "https://www.reynoldsamerican.com/thriving-communities/": [
+              "body > div > main > div.circle-image-columns.has-custom-css.wp-custom-css-27d9bc82",
+              "#tc-giving-columns"
+            ]
+          }
+        },
+        {
+          "name": "columns-benefits",
+          "instances": [],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > section:nth-child(9) > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-7387b849.wp-block-columns-is-layout-flex"
+            ]
+          }
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "main div.accordion:not(.mobile-tabs-accordion) > div.container > div.accordion-row"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/careers/": [
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(1)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(2)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(3)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(4)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(5)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(6)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(7)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(8)",
+              "body > div > main > section:nth-child(18) > div > div > div.accordion > div > div:nth-child(9)"
+            ],
+            "https://www.reynoldsamerican.com/media-center/": [
+              "body > div > main > div.accordion > div > div:nth-child(1)",
+              "body > div > main > div.accordion > div > div:nth-child(2)",
+              "body > div > main > div.accordion > div > div:nth-child(3)"
+            ]
+          }
+        },
+        {
+          "name": "columns-intro",
+          "instances": [
+            "main > section.general-content.bg-white.thr-special-second-column"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/environment/": [
+              "body > div > main > section.general-content.bg-white.thr-special-second-column"
+            ],
+            "https://www.reynoldsamerican.com/esg-reports/": [
+              "body > div > main > section.general-content.bg-white.thr-special-second-column"
+            ],
+            "https://www.reynoldsamerican.com/product-stewardship/": [
+              "body > div > main > section.general-content.bg-white.thr-special-second-column"
+            ],
+            "https://www.reynoldsamerican.com/reducing-harm/": [
+              "body > div > main > section.general-content.bg-white.thr-special-second-column"
+            ],
+            "https://www.reynoldsamerican.com/societal-impact/": [
+              "body > div > main > section.general-content.bg-white.thr-special-second-column"
+            ]
+          }
+        },
+        {
+          "name": "cards-leadership",
+          "instances": [
+            "main > section.leadership-section"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/leadership/": [
+              "body > div > main > section.leadership-section"
+            ]
+          }
+        },
+        {
+          "name": "news-filter",
+          "instances": [],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/media-center/": [
+              "#news-category-dropdown"
+            ]
+          }
+        },
+        {
+          "name": "timeline",
+          "instances": [
+            "main div.anniversary__subnav",
+            "main div.anniversary__intro div.video-slide-nav > ul"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/our-history/": [
+              "body > div > main > div > div.fixed-on-scroll > div.anniversary__subnav",
+              "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > div > div > div.video-slide-nav > ul",
+              "#establishing-the-foundation",
+              "#growth-expansion-progression",
+              "#transforming-in-a-new-era"
+            ]
+          }
+        },
+        {
+          "name": "embed-video",
+          "instances": [],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/our-values/": [
+              "body > div > main > section.ra-section.ra-section--pt-small.ra-section--pb-small.ra-section--narrow"
+            ]
+          }
+        },
+        {
+          "name": "carousel-stewardship",
+          "instances": [
+            "main > div.ei-footer-slideshow > div > div.ei-footer-slideshow-container"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/product-stewardship/": [
+              "body > div > main > div.ei-footer-slideshow > div > div.ei-footer-slideshow-container.slick-initialized.slick-slider"
+            ]
+          }
+        },
+        {
+          "name": "table-legal",
+          "instances": [
+            "main > section.general-content.bg-white.no-padding.container.dark > div > div > table"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/retailer-compliance/": [
+              "body > div > main > section.general-content.bg-white.no-padding.container.dark > div > div > table"
+            ]
+          }
+        },
+        {
+          "name": "cards-image-overlay",
+          "instances": [],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+              "#grant-images"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "page-title",
+          "name": "page title",
+          "selector": [
+            "main > section.smallhero"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            "main > section.smallhero > div.container"
+          ]
+        },
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "main > section.hero.gradient-with-image",
+            "main > div.wp-block-cover"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "stats-slider",
+          "name": "stats slider",
+          "selector": [
+            "main > div.tc-hero-slider"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "carousel-stats"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "content-white",
+          "name": "general content",
+          "selector": [
+            "main > section.general-content.bg-white",
+            "main > section.title-break",
+            "main > section.leadership-section",
+            "main > section.featured-articles-block",
+            "main > section.two-column-cta",
+            "main > p.wp-block-paragraph",
+            "main > p",
+            "main > figure.wp-block-image",
+            "main > div.wp-block-cover.is-light",
+            "main > div.uap-marketing-principles",
+            "main > div.uap-two-column-grid",
+            "main > div.circle-image-columns:not(.has-custom-css)",
+            "main > div.ei-footer-slideshow-nav"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media",
+            "columns-intro",
+            "table-legal",
+            "cards-leadership",
+            "cards-news",
+            "cards-highlight",
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "content-grey",
+          "name": "general content grey",
+          "selector": [
+            "main > section.general-content.bg-gray",
+            "main > div.wp-block-media-text.has-gray-100-background-color",
+            "main > div.risk-continuum-graph",
+            "main > div.circle-image-columns.has-custom-css"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-media",
+            "cards-highlight"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "image-band",
+          "name": "image with content",
+          "selector": [
+            "main > section.image-with-general-content"
+          ],
+          "style": "grey",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "ra-grey",
+          "name": "grey band",
+          "selector": [
+            "main > section.ra-section.ra-section--bg-gray-100",
+            "main > div.anniversary > section.ra-section.ra-section--bg-gray-100"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-topic",
+            "columns-media",
+            "cards-highlight"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "ra-white",
+          "name": "white band",
+          "selector": [
+            "main > section.ra-section:not(.ra-section--bg-gray-100):not(.ra-section--bg-brand):not(.ra-section--bg-brand-light)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media",
+            "embed-video",
+            "columns-benefits",
+            "cards-news"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "ra-brand",
+          "name": "brand band",
+          "selector": [
+            "main > section.ra-section.ra-section--bg-brand"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "ra-brand-light",
+          "name": "brand light band",
+          "selector": [
+            "main > section.ra-section.ra-section--bg-brand-light",
+            "main > div.esg-highlighted-text"
+          ],
+          "style": "brand-blue",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "tabs",
+          "name": "tabs",
+          "selector": [
+            "main > div.tabbed-data"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-grant"
+          ],
+          "defaultContent": [
+            "main > div.tabbed-data > div > h2"
+          ]
+        },
+        {
+          "id": "foundation",
+          "name": "foundation giving",
+          "selector": [
+            "main > div.foundation-giving"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-foundation"
+          ],
+          "defaultContent": [
+            "main > div.foundation-giving > div > h2"
+          ]
+        },
+        {
+          "id": "faq",
+          "name": "faq",
+          "selector": [
+            "main > div.accordion",
+            "main div.accordion:not(.mobile-tabs-accordion) > div.container > div.accordion-row"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "accordion-faq"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "news",
+          "name": "news",
+          "selector": [
+            "main > section.news-category-block"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-news"
+          ],
+          "defaultContent": [
+            "main > section.news-category-block > h2",
+            "main > section.news-category-block > div.news-category-description"
+          ]
+        },
+        {
+          "id": "stewardship-slides",
+          "name": "stewardship slides",
+          "selector": [
+            "main > div.ei-footer-slideshow"
+          ],
+          "style": "dark",
+          "blocks": [
+            "carousel-stewardship"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "foundation-ids",
+          "name": "foundation sections",
+          "selector": [
+            "#charitable-giving-headline",
+            "#grant-categories",
+            "#reynolds-philanthropic-headline",
+            "#societal-impact",
+            "#tc-giving-columns"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-highlight",
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "id-sections",
+          "name": "named sections",
+          "selector": [
+            "#grant-category-columns",
+            "#grant-images",
+            "#growing-america",
+            "#history",
+            "#hundred-m-gifted",
+            "#mission",
+            "#news-category-dropdown"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media",
+            "cards-image-overlay",
+            "news-filter"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "history-intro",
+          "name": "history intro",
+          "selector": [
+            "main div.anniversary > div.anniversary__subhero",
+            "main div.anniversary > div.anniversary__timeline-intro"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "history-content",
+          "name": "history content",
+          "selector": [
+            "main div.anniversary > div.anniversary__disclaimer",
+            "main div.anniversary__intro > div.video-carousel",
+            "main div.anniversary__intro > section.media-text",
+            "main div.anniversary div.anniversary__subnav",
+            "#establishing-the-foundation",
+            "#transforming-in-a-new-era"
+          ],
+          "style": null,
+          "blocks": [
+            "timeline",
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "history-era-grey",
+          "name": "history era grey",
+          "selector": [
+            "#growth-expansion-progression"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "timeline"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "divider",
+          "name": "rainbow divider",
+          "selector": [
+            "main > div.rainbow-divider-dynamic",
+            "main div.anniversary__color-break"
+          ],
+          "style": "rainbow",
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "rule",
+          "name": "rule",
+          "selector": [
+            "main > hr",
+            "main > div.wp-block-spacer"
+          ],
+          "style": "rule",
+          "blocks": [],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/american-snuff-trust/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/besupplier-partnership-platform/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/beyond-nicotine/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/building-brands/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/careers/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/environment/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/esg-reports/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/growing-a-smokeless-america/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/leadership/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal",
+          "div.grid > div:nth-child(3)",
+          "div.grid > div:nth-child(4)",
+          "div.grid > div:nth-child(5)",
+          "div.grid > div:nth-child(6)",
+          "div.grid > div:nth-child(7)",
+          "div.grid > div:nth-child(8)",
+          "div.grid > div:nth-child(9)",
+          "div.grid > div:nth-child(10)",
+          "div.grid > div:nth-child(11)",
+          "div.modal-box-container"
+        ],
+        "https://www.reynoldsamerican.com/media-center/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/our-history/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal",
+          "#image-modal",
+          "#text-modal",
+          "#growing-america > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
+          "#tns1-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns1-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns1-item8 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns1-item8 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns1-item14 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns1-item14 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns1-item19 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns1-item19 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns1-item22 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns1-item22 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns1-item23 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns1-item23 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns1-item36 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns1-item36 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns2-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns2-item5 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item5 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item10 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns2-item10 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns2-item14 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item14 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item15 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item15 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item18 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item18 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item19 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item19 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item21 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns2-item21 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns2-item25 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",
+          "#tns2-item25 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+          "#tns2-item27 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item27 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item28 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item28 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item29 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item29 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item32 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item32 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item37 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item37 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns2-item40 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns2-item40 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "#tns3-item5 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
+          "#tns3-item5 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
+          "a.read-more-modal-btn",
+          "div.read-more-modal-content"
+        ],
+        "https://www.reynoldsamerican.com/our-responsibility/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/our-values/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/product-stewardship/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "main.main > dialog:nth-child(5)",
+          "main.main > dialog:nth-child(5)",
+          "main.main > dialog:nth-child(7)",
+          "dialog.ei-modal-popup",
+          "div.video-modal",
+          "div.ei-modals.gray",
+          "div.ei-modals.white"
+        ],
+        "https://www.reynoldsamerican.com/reducing-harm/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/responsible-marketing/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/responsible-nicotine-regulation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/retailer-compliance/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/reynolds-foundation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/santa-fe-foundation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/societal-impact/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/the-latest-facts/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/thriving-communities/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/who-we-are/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/world-class-science/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "news-article",
+      "urls": [
+        "https://www.reynoldsamerican.com/driving-progress-on-our-esg-goals/",
+        "https://www.reynoldsamerican.com/how-value-based-leaders-empower-teams-and-strengthen-businesses/",
+        "https://www.reynoldsamerican.com/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/",
+        "https://www.reynoldsamerican.com/news/american-snuff-company-grows-clarksville-workforce/",
+        "https://www.reynoldsamerican.com/news/american-snuff-company-memphis-pas-2060-carbon-neutrality-declaration-of-achievement/",
+        "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement-2/",
+        "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement/",
+        "https://www.reynoldsamerican.com/news/american-snuff-company-taylor-brothers-pas-2060-carbon-neutrality-declaration-of-achievement/",
+        "https://www.reynoldsamerican.com/news/bat-working-on-potential-covid-19-vaccine-through-us-bio-tech-subsidiary/",
+        "https://www.reynoldsamerican.com/news/big-brothers-big-sisters-bowl-for-kids-sake/",
+        "https://www.reynoldsamerican.com/news/ceo-david-waterfield-discusses-reynolds-next-chapter-in-custom-content-from-wsj/",
+        "https://www.reynoldsamerican.com/news/driving-progress-on-our-esg-goals/",
+        "https://www.reynoldsamerican.com/news/empowering-responsible-vapor-product-disposal/",
+        "https://www.reynoldsamerican.com/news/fda-accepts-and-files-modified-risk-tobacco-product-applications-for-camel-snus/",
+        "https://www.reynoldsamerican.com/news/forsyth-tech-reynolds-american-launch-future-ready-workforce-alliance/",
+        "https://www.reynoldsamerican.com/news/fortune-brand-studio-interview-the-global-bat-group-leads-the-charge-for-a-smokeless-world/",
+        "https://www.reynoldsamerican.com/news/fostering-transparent-collaboration-to-reduce-tobacco-harm/",
+        "https://www.reynoldsamerican.com/news/growing-tomorrow-reynolds-american-commits-to-invest-3-2-billion-by-2030-to-grow-u-s-manufacturing-and-innovation/",
+        "https://www.reynoldsamerican.com/news/growth-momentum-continues-reynolds-adds-200-manufacturing-positions-to-power-smokeless-transformation/",
+        "https://www.reynoldsamerican.com/news/how-reynolds-is-growing-the-triads-manufacturing-workforce/",
+        "https://www.reynoldsamerican.com/news/how-the-reynolds-american-organization-is-tackling-butt-litter/",
+        "https://www.reynoldsamerican.com/news/how-value-based-leaders-empower-teams-and-strengthen-businesses/",
+        "https://www.reynoldsamerican.com/news/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/",
+        "https://www.reynoldsamerican.com/news/mayoral-proclamation-historic-marker-dedication-recognize-r-j-reynolds-tobacco-company-150th-anniversary/",
+        "https://www.reynoldsamerican.com/news/new-research-supports-the-role-of-smokeless-product-alternatives-in-tobacco-harm-reduction/",
+        "https://www.reynoldsamerican.com/news/news-brief-bat-named-in-dow-jones-sustainability-index-for-19th-consecutive-year/",
+        "https://www.reynoldsamerican.com/news/news-brief-bat-progresses-covid-19-candidate-vaccine-into-phase-i-human-clinical-trials/",
+        "https://www.reynoldsamerican.com/news/news-brief-bat-recognized-as-a-climate-leader-by-the-financial-times/",
+        "https://www.reynoldsamerican.com/news/news-brief-bat-unveils-ambitious-new-environmental-targets-in-2020-esg-report/",
+        "https://www.reynoldsamerican.com/news/our-unwavering-commitment-to-underage-access-prevention/",
+        "https://www.reynoldsamerican.com/news/planting-trees-for-a-better-tomorrow/",
+        "https://www.reynoldsamerican.com/news/podcast-collaborative-efforts-drive-decrease-in-underage-tobacco-use/",
+        "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-clears-u-s-antitrust-hurdle/",
+        "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-gains-japan-antitrust-approval/",
+        "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-clarksville-tn-site/",
+        "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-whitaker-park-site/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-finalizes-donation-of-whitaker-park-to-local-redevelopment-group/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-submits-modified-risk-tobacco-product-applications-for-camel-snus/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-makes-significant-step-on-tobacco-harm-reduction-fda-to-continue-its-evaluation-on-modified-risk-claims-for-camel-snus/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-announces-velo-expanding-emerging-modern-oral-portfolio-and-choice-for-adult-tobacco-consumers/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-completes-pmta-submission-for-age-gated-vuse-pro-e-cigarette-platform/",
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-expands-portfolio-with-introduction-of-sensa-a-zero-nicotine-option-for-adult-tobacco-and-vapor-consumers/",
+        "https://www.reynoldsamerican.com/news/rai-board-declares-quarterly-cash-dividend-susan-cameron-elected-non-executive-chairman/",
+        "https://www.reynoldsamerican.com/news/rai-continues-positive-business-momentum-in-the-first-quarter-of-2017/",
+        "https://www.reynoldsamerican.com/news/rai-post-acquisition-leadership-team-announced/",
+        "https://www.reynoldsamerican.com/news/rai-reports-strong-growth-in-fourth-quarter-and-full-year-2016-earnings/",
+        "https://www.reynoldsamerican.com/news/rai-shareholders-approve-proposals-in-connection-with-proposed-acquisition-by-bat/",
+        "https://www.reynoldsamerican.com/news/rai-to-release-1q17-results-on-may-3/",
+        "https://www.reynoldsamerican.com/news/rai-to-release-4q16-results-on-feb-9/",
+        "https://www.reynoldsamerican.com/news/reducing-emissions-in-operations/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-and-its-employees-donated-13-million-to-nonprofits-in-2016/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-announced-as-a-sponsor-of-truage/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-announces-entry-into-merger-agreement-with-british-american-tobacco/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-celebrates-families-with-announcement-of-new-parental-leave-policy/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-companies-file-complaint-challenging-pmta-rule/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-employees-commemorate-150th-anniversary-by-sealing-time-capsule-in-tobaccoville-nc/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-expands-manufacturing-workforce-at-american-snuff-company-in-clarksville/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-featured-in-politico-focus-when-tradition-meets-transformation/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-foundation-answers-call-to-support-american-red-cross-efforts-in-texas/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-appointment-of-wade-huckabee-as-svp-strategy-transformation/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-changes-in-u-s-manufacturing-operations/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-notice-of-special-meeting-of-shareholders/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-site-operations-expansion-at-asc-clarksville-facility/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-certified-as-a-great-place-to-work/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-executive-aaron-gwinner-wins-2021-cio-of-the-year-orbie-award/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-lauded-as-elite-8-top-category-winner-as-part-of-achievers-50-most-engaged-workplaces-in-north-america/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-named-as-one-of-the-best-workplaces-for-manufacturing-production-by-fortune-magazine/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-progresses-on-esg-journey-by-transitioning-to-hybrid-and-electric-vehicle-fleet/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-submits-premarket-tobacco-product-application-for-vuse-products/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-launch-of-3-2b-investment-in-future-ready-u-s-manufacturing-and-american-jobs-in-sponsored-content-from-semafor/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-named-a-2026-gold-employer-on-the-where-you-work-matters-list/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-organization-announces-appointment-of-dawn-marie-hutchinson-as-chief-information-officer/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-organization-collaborates-with-second-harvest-food-bank-and-happy-dirt-to-improve-food-insecurity-and-promote-farmer-livelihood/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-supports-expansion-of-fresh-food-access-and-farmer-livelihood-efforts-in-north-carolina/",
+        "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/",
+        "https://www.reynoldsamerican.com/news/reynolds-announces-key-senior-leadership-appointments/",
+        "https://www.reynoldsamerican.com/news/reynolds-announces-plans-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/",
+        "https://www.reynoldsamerican.com/news/reynolds-announces-senior-leadership-appointments/",
+        "https://www.reynoldsamerican.com/news/reynolds-announces-two-senior-leadership-appointments/",
+        "https://www.reynoldsamerican.com/news/reynolds-breaks-ground-on-waterhub-facility-in-tobaccoville-n-c/",
+        "https://www.reynoldsamerican.com/news/reynolds-completes-2020-pmta-submissions-with-vuse-alto-e-cigarette-applications/",
+        "https://www.reynoldsamerican.com/news/reynolds-executive-aaron-gwinner-named-consumer-goods-technology-cio-of-the-year/",
+        "https://www.reynoldsamerican.com/news/reynolds-executive-bernd-meyer-named-business-intelligence-group-sustainability-award-recipient/",
+        "https://www.reynoldsamerican.com/news/reynolds-executive-wade-huckabee-named-2025-visionary-by-consumer-goods-technology/",
+        "https://www.reynoldsamerican.com/news/reynolds-facilities-earn-alliance-for-water-stewardship-certification/",
+        "https://www.reynoldsamerican.com/news/reynolds-files-lawsuit-in-california-to-protect-its-lawful-non-menthol-products/",
+        "https://www.reynoldsamerican.com/news/reynolds-named-recipient-of-seal-business-sustainability-award-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/",
+        "https://www.reynoldsamerican.com/news/reynolds-opens-advanced-water-recycling-facility-tobaccoville/",
+        "https://www.reynoldsamerican.com/news/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/",
+        "https://www.reynoldsamerican.com/news/reynolds-partners-with-custom-content-from-wsj-to-spotlight-innovation-and-sustainability/",
+        "https://www.reynoldsamerican.com/news/reynolds-response-to-senator-wydens-request-for-comment/",
+        "https://www.reynoldsamerican.com/news/reynolds-response-to-senators-request-for-comment/",
+        "https://www.reynoldsamerican.com/news/reynolds-submits-comment-on-fda-draft-guidance-for-flavored-ends/",
+        "https://www.reynoldsamerican.com/news/reynolds-submits-first-velo-dissolvable-nicotine-lozenge-premarket-tobacco-product-applications/",
+        "https://www.reynoldsamerican.com/news/reynolds-submits-second-and-third-complete-premarket-tobacco-product-applications/",
+        "https://www.reynoldsamerican.com/news/reynolds-tobaccoville-facility-earns-alliance-for-water-stewardship-certification/",
+        "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-announces-major-recycling-milestone/",
+        "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-donation-supports-establishment-of-hurricane-relief-partnership-for-carolina-sustainable-farms/",
+        "https://www.reynoldsamerican.com/news/second-year-in-a-row-reynolds-american-certified-as-a-great-place-to-work/",
+        "https://www.reynoldsamerican.com/news/stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification/",
+        "https://www.reynoldsamerican.com/news/supporting-u-s-tobacco-farmers-to-thrive/",
+        "https://www.reynoldsamerican.com/news/sustainable-farming-for-u-s-tobacco-farmers/",
+        "https://www.reynoldsamerican.com/news/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/",
+        "https://www.reynoldsamerican.com/news/the-path-to-tobacco-harm-reduction/",
+        "https://www.reynoldsamerican.com/news/trade-marketing-team-helping-those-in-need/",
+        "https://www.reynoldsamerican.com/news/urgent-voluntary-product-recall-of-vuse-vibe-power-units/",
+        "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/",
+        "https://www.reynoldsamerican.com/news/velo-pouch-premarket-tobacco-applications-submitted-to-fda-for-review-by-reynolds/",
+        "https://www.reynoldsamerican.com/news/vuse-premarket-tobacco-product-application-filed-for-substantive-review-by-the-fda/",
+        "https://www.reynoldsamerican.com/our-unwavering-commitment-to-underage-access-prevention/",
+        "https://www.reynoldsamerican.com/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/",
+        "https://www.reynoldsamerican.com/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/",
+        "https://www.reynoldsamerican.com/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/",
+        "https://www.reynoldsamerican.com/the-path-to-tobacco-harm-reduction/"
+      ],
+      "description": "Article page with title, byline sidebar and rich text body, followed by a related news card list",
+      "blocks": [
+        {
+          "name": "columns-article",
+          "instances": [
+            "main > article > div.news-content-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/driving-progress-on-our-esg-goals/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-grows-clarksville-workforce/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-memphis-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement-2/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-taylor-brothers-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/bat-working-on-potential-covid-19-vaccine-through-us-bio-tech-subsidiary/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/big-brothers-big-sisters-bowl-for-kids-sake/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/ceo-david-waterfield-discusses-reynolds-next-chapter-in-custom-content-from-wsj/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/driving-progress-on-our-esg-goals/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/empowering-responsible-vapor-product-disposal/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/fda-accepts-and-files-modified-risk-tobacco-product-applications-for-camel-snus/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/forsyth-tech-reynolds-american-launch-future-ready-workforce-alliance/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/fortune-brand-studio-interview-the-global-bat-group-leads-the-charge-for-a-smokeless-world/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/fostering-transparent-collaboration-to-reduce-tobacco-harm/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/growing-tomorrow-reynolds-american-commits-to-invest-3-2-billion-by-2030-to-grow-u-s-manufacturing-and-innovation/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/growth-momentum-continues-reynolds-adds-200-manufacturing-positions-to-power-smokeless-transformation/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/how-reynolds-is-growing-the-triads-manufacturing-workforce/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/how-the-reynolds-american-organization-is-tackling-butt-litter/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/mayoral-proclamation-historic-marker-dedication-recognize-r-j-reynolds-tobacco-company-150th-anniversary/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/new-research-supports-the-role-of-smokeless-product-alternatives-in-tobacco-harm-reduction/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-named-in-dow-jones-sustainability-index-for-19th-consecutive-year/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-progresses-covid-19-candidate-vaccine-into-phase-i-human-clinical-trials/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-recognized-as-a-climate-leader-by-the-financial-times/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-unveils-ambitious-new-environmental-targets-in-2020-esg-report/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/our-unwavering-commitment-to-underage-access-prevention/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/planting-trees-for-a-better-tomorrow/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/podcast-collaborative-efforts-drive-decrease-in-underage-tobacco-use/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-clears-u-s-antitrust-hurdle/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-gains-japan-antitrust-approval/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-clarksville-tn-site/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-whitaker-park-site/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-finalizes-donation-of-whitaker-park-to-local-redevelopment-group/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-submits-modified-risk-tobacco-product-applications-for-camel-snus/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-makes-significant-step-on-tobacco-harm-reduction-fda-to-continue-its-evaluation-on-modified-risk-claims-for-camel-snus/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-announces-velo-expanding-emerging-modern-oral-portfolio-and-choice-for-adult-tobacco-consumers/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-completes-pmta-submission-for-age-gated-vuse-pro-e-cigarette-platform/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-expands-portfolio-with-introduction-of-sensa-a-zero-nicotine-option-for-adult-tobacco-and-vapor-consumers/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-board-declares-quarterly-cash-dividend-susan-cameron-elected-non-executive-chairman/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-continues-positive-business-momentum-in-the-first-quarter-of-2017/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-post-acquisition-leadership-team-announced/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-reports-strong-growth-in-fourth-quarter-and-full-year-2016-earnings/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-shareholders-approve-proposals-in-connection-with-proposed-acquisition-by-bat/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-to-release-1q17-results-on-may-3/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-to-release-4q16-results-on-feb-9/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reducing-emissions-in-operations/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-and-its-employees-donated-13-million-to-nonprofits-in-2016/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-announced-as-a-sponsor-of-truage/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-announces-entry-into-merger-agreement-with-british-american-tobacco/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-celebrates-families-with-announcement-of-new-parental-leave-policy/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-companies-file-complaint-challenging-pmta-rule/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-employees-commemorate-150th-anniversary-by-sealing-time-capsule-in-tobaccoville-nc/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-expands-manufacturing-workforce-at-american-snuff-company-in-clarksville/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-featured-in-politico-focus-when-tradition-meets-transformation/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-foundation-answers-call-to-support-american-red-cross-efforts-in-texas/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-appointment-of-wade-huckabee-as-svp-strategy-transformation/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-changes-in-u-s-manufacturing-operations/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-notice-of-special-meeting-of-shareholders/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-site-operations-expansion-at-asc-clarksville-facility/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-certified-as-a-great-place-to-work/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-executive-aaron-gwinner-wins-2021-cio-of-the-year-orbie-award/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-lauded-as-elite-8-top-category-winner-as-part-of-achievers-50-most-engaged-workplaces-in-north-america/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-named-as-one-of-the-best-workplaces-for-manufacturing-production-by-fortune-magazine/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-progresses-on-esg-journey-by-transitioning-to-hybrid-and-electric-vehicle-fleet/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-submits-premarket-tobacco-product-application-for-vuse-products/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-launch-of-3-2b-investment-in-future-ready-u-s-manufacturing-and-american-jobs-in-sponsored-content-from-semafor/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-named-a-2026-gold-employer-on-the-where-you-work-matters-list/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-organization-announces-appointment-of-dawn-marie-hutchinson-as-chief-information-officer/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-organization-collaborates-with-second-harvest-food-bank-and-happy-dirt-to-improve-food-insecurity-and-promote-farmer-livelihood/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-supports-expansion-of-fresh-food-access-and-farmer-livelihood-efforts-in-north-carolina/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-key-senior-leadership-appointments/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-plans-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-senior-leadership-appointments/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-two-senior-leadership-appointments/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-breaks-ground-on-waterhub-facility-in-tobaccoville-n-c/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-completes-2020-pmta-submissions-with-vuse-alto-e-cigarette-applications/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-aaron-gwinner-named-consumer-goods-technology-cio-of-the-year/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-bernd-meyer-named-business-intelligence-group-sustainability-award-recipient/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-wade-huckabee-named-2025-visionary-by-consumer-goods-technology/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-facilities-earn-alliance-for-water-stewardship-certification/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-files-lawsuit-in-california-to-protect-its-lawful-non-menthol-products/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-named-recipient-of-seal-business-sustainability-award-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-opens-advanced-water-recycling-facility-tobaccoville/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-partners-with-custom-content-from-wsj-to-spotlight-innovation-and-sustainability/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-response-to-senator-wydens-request-for-comment/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-response-to-senators-request-for-comment/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-comment-on-fda-draft-guidance-for-flavored-ends/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-first-velo-dissolvable-nicotine-lozenge-premarket-tobacco-product-applications/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-second-and-third-complete-premarket-tobacco-product-applications/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-tobaccoville-facility-earns-alliance-for-water-stewardship-certification/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-announces-major-recycling-milestone/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-donation-supports-establishment-of-hurricane-relief-partnership-for-carolina-sustainable-farms/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/second-year-in-a-row-reynolds-american-certified-as-a-great-place-to-work/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/supporting-u-s-tobacco-farmers-to-thrive/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/sustainable-farming-for-u-s-tobacco-farmers/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/the-path-to-tobacco-harm-reduction/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/trade-marketing-team-helping-those-in-need/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/urgent-voluntary-product-recall-of-vuse-vibe-power-units/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/velo-pouch-premarket-tobacco-applications-submitted-to-fda-for-review-by-reynolds/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/news/vuse-premarket-tobacco-product-application-filed-for-substantive-review-by-the-fda/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/our-unwavering-commitment-to-underage-access-prevention/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ],
+            "https://www.reynoldsamerican.com/the-path-to-tobacco-harm-reduction/": [
+              "body > div > main > article > div.news-content-wrapper"
+            ]
+          }
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "main > section.related-news > div"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/driving-progress-on-our-esg-goals/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-grows-clarksville-workforce/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-memphis-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement-2/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/american-snuff-company-taylor-brothers-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/bat-working-on-potential-covid-19-vaccine-through-us-bio-tech-subsidiary/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/big-brothers-big-sisters-bowl-for-kids-sake/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/ceo-david-waterfield-discusses-reynolds-next-chapter-in-custom-content-from-wsj/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/driving-progress-on-our-esg-goals/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/empowering-responsible-vapor-product-disposal/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/fda-accepts-and-files-modified-risk-tobacco-product-applications-for-camel-snus/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/forsyth-tech-reynolds-american-launch-future-ready-workforce-alliance/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/fortune-brand-studio-interview-the-global-bat-group-leads-the-charge-for-a-smokeless-world/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/fostering-transparent-collaboration-to-reduce-tobacco-harm/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/growing-tomorrow-reynolds-american-commits-to-invest-3-2-billion-by-2030-to-grow-u-s-manufacturing-and-innovation/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/growth-momentum-continues-reynolds-adds-200-manufacturing-positions-to-power-smokeless-transformation/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/how-reynolds-is-growing-the-triads-manufacturing-workforce/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/how-the-reynolds-american-organization-is-tackling-butt-litter/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/mayoral-proclamation-historic-marker-dedication-recognize-r-j-reynolds-tobacco-company-150th-anniversary/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/new-research-supports-the-role-of-smokeless-product-alternatives-in-tobacco-harm-reduction/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-named-in-dow-jones-sustainability-index-for-19th-consecutive-year/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-progresses-covid-19-candidate-vaccine-into-phase-i-human-clinical-trials/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-recognized-as-a-climate-leader-by-the-financial-times/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/news-brief-bat-unveils-ambitious-new-environmental-targets-in-2020-esg-report/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/our-unwavering-commitment-to-underage-access-prevention/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/planting-trees-for-a-better-tomorrow/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/podcast-collaborative-efforts-drive-decrease-in-underage-tobacco-use/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-clears-u-s-antitrust-hurdle/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-gains-japan-antitrust-approval/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-clarksville-tn-site/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-whitaker-park-site/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-finalizes-donation-of-whitaker-park-to-local-redevelopment-group/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-submits-modified-risk-tobacco-product-applications-for-camel-snus/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-makes-significant-step-on-tobacco-harm-reduction-fda-to-continue-its-evaluation-on-modified-risk-claims-for-camel-snus/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-announces-velo-expanding-emerging-modern-oral-portfolio-and-choice-for-adult-tobacco-consumers/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-completes-pmta-submission-for-age-gated-vuse-pro-e-cigarette-platform/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-expands-portfolio-with-introduction-of-sensa-a-zero-nicotine-option-for-adult-tobacco-and-vapor-consumers/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-board-declares-quarterly-cash-dividend-susan-cameron-elected-non-executive-chairman/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-continues-positive-business-momentum-in-the-first-quarter-of-2017/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-post-acquisition-leadership-team-announced/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-reports-strong-growth-in-fourth-quarter-and-full-year-2016-earnings/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-shareholders-approve-proposals-in-connection-with-proposed-acquisition-by-bat/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-to-release-1q17-results-on-may-3/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/rai-to-release-4q16-results-on-feb-9/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reducing-emissions-in-operations/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-and-its-employees-donated-13-million-to-nonprofits-in-2016/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-announced-as-a-sponsor-of-truage/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-announces-entry-into-merger-agreement-with-british-american-tobacco/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-celebrates-families-with-announcement-of-new-parental-leave-policy/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-companies-file-complaint-challenging-pmta-rule/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-employees-commemorate-150th-anniversary-by-sealing-time-capsule-in-tobaccoville-nc/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-expands-manufacturing-workforce-at-american-snuff-company-in-clarksville/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-featured-in-politico-focus-when-tradition-meets-transformation/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-foundation-answers-call-to-support-american-red-cross-efforts-in-texas/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-appointment-of-wade-huckabee-as-svp-strategy-transformation/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-changes-in-u-s-manufacturing-operations/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-notice-of-special-meeting-of-shareholders/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-site-operations-expansion-at-asc-clarksville-facility/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-certified-as-a-great-place-to-work/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-executive-aaron-gwinner-wins-2021-cio-of-the-year-orbie-award/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-lauded-as-elite-8-top-category-winner-as-part-of-achievers-50-most-engaged-workplaces-in-north-america/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-named-as-one-of-the-best-workplaces-for-manufacturing-production-by-fortune-magazine/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-progresses-on-esg-journey-by-transitioning-to-hybrid-and-electric-vehicle-fleet/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-inc-submits-premarket-tobacco-product-application-for-vuse-products/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-launch-of-3-2b-investment-in-future-ready-u-s-manufacturing-and-american-jobs-in-sponsored-content-from-semafor/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-named-a-2026-gold-employer-on-the-where-you-work-matters-list/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-organization-announces-appointment-of-dawn-marie-hutchinson-as-chief-information-officer/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-organization-collaborates-with-second-harvest-food-bank-and-happy-dirt-to-improve-food-insecurity-and-promote-farmer-livelihood/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-supports-expansion-of-fresh-food-access-and-farmer-livelihood-efforts-in-north-carolina/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-key-senior-leadership-appointments/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-plans-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-senior-leadership-appointments/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-announces-two-senior-leadership-appointments/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-breaks-ground-on-waterhub-facility-in-tobaccoville-n-c/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-completes-2020-pmta-submissions-with-vuse-alto-e-cigarette-applications/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-aaron-gwinner-named-consumer-goods-technology-cio-of-the-year/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-bernd-meyer-named-business-intelligence-group-sustainability-award-recipient/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-executive-wade-huckabee-named-2025-visionary-by-consumer-goods-technology/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-facilities-earn-alliance-for-water-stewardship-certification/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-files-lawsuit-in-california-to-protect-its-lawful-non-menthol-products/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-named-recipient-of-seal-business-sustainability-award-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-opens-advanced-water-recycling-facility-tobaccoville/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-partners-with-custom-content-from-wsj-to-spotlight-innovation-and-sustainability/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-response-to-senator-wydens-request-for-comment/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-response-to-senators-request-for-comment/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-comment-on-fda-draft-guidance-for-flavored-ends/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-first-velo-dissolvable-nicotine-lozenge-premarket-tobacco-product-applications/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-submits-second-and-third-complete-premarket-tobacco-product-applications/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/reynolds-tobaccoville-facility-earns-alliance-for-water-stewardship-certification/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-announces-major-recycling-milestone/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-donation-supports-establishment-of-hurricane-relief-partnership-for-carolina-sustainable-farms/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/second-year-in-a-row-reynolds-american-certified-as-a-great-place-to-work/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/supporting-u-s-tobacco-farmers-to-thrive/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/sustainable-farming-for-u-s-tobacco-farmers/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/the-path-to-tobacco-harm-reduction/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/trade-marketing-team-helping-those-in-need/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/urgent-voluntary-product-recall-of-vuse-vibe-power-units/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/velo-pouch-premarket-tobacco-applications-submitted-to-fda-for-review-by-reynolds/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/news/vuse-premarket-tobacco-product-application-filed-for-substantive-review-by-the-fda/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/our-unwavering-commitment-to-underage-access-prevention/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+              "body > div > main > section > div"
+            ],
+            "https://www.reynoldsamerican.com/the-path-to-tobacco-harm-reduction/": [
+              "body > div > main > section > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "article",
+          "name": "article",
+          "selector": [
+            "main > article.news-article"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "related-news",
+          "name": "related news",
+          "selector": [
+            "main > section.related-news"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            "main > section.related-news h2"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/driving-progress-on-our-esg-goals/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/american-snuff-company-grows-clarksville-workforce/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/american-snuff-company-memphis-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement-2/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/american-snuff-company-taylor-brothers-pas-2060-carbon-neutrality-declaration-of-achievement/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/bat-working-on-potential-covid-19-vaccine-through-us-bio-tech-subsidiary/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/big-brothers-big-sisters-bowl-for-kids-sake/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/ceo-david-waterfield-discusses-reynolds-next-chapter-in-custom-content-from-wsj/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/driving-progress-on-our-esg-goals/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/empowering-responsible-vapor-product-disposal/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/fda-accepts-and-files-modified-risk-tobacco-product-applications-for-camel-snus/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/forsyth-tech-reynolds-american-launch-future-ready-workforce-alliance/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/fortune-brand-studio-interview-the-global-bat-group-leads-the-charge-for-a-smokeless-world/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/fostering-transparent-collaboration-to-reduce-tobacco-harm/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/growing-tomorrow-reynolds-american-commits-to-invest-3-2-billion-by-2030-to-grow-u-s-manufacturing-and-innovation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/growth-momentum-continues-reynolds-adds-200-manufacturing-positions-to-power-smokeless-transformation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/how-reynolds-is-growing-the-triads-manufacturing-workforce/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/how-the-reynolds-american-organization-is-tackling-butt-litter/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/how-value-based-leaders-empower-teams-and-strengthen-businesses/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/mayoral-proclamation-historic-marker-dedication-recognize-r-j-reynolds-tobacco-company-150th-anniversary/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/new-research-supports-the-role-of-smokeless-product-alternatives-in-tobacco-harm-reduction/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/news-brief-bat-named-in-dow-jones-sustainability-index-for-19th-consecutive-year/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/news-brief-bat-progresses-covid-19-candidate-vaccine-into-phase-i-human-clinical-trials/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/news-brief-bat-recognized-as-a-climate-leader-by-the-financial-times/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/news-brief-bat-unveils-ambitious-new-environmental-targets-in-2020-esg-report/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/our-unwavering-commitment-to-underage-access-prevention/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/planting-trees-for-a-better-tomorrow/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/podcast-collaborative-efforts-drive-decrease-in-underage-tobacco-use/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-clears-u-s-antitrust-hurdle/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-gains-japan-antitrust-approval/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-clarksville-tn-site/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-whitaker-park-site/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-finalizes-donation-of-whitaker-park-to-local-redevelopment-group/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-submits-modified-risk-tobacco-product-applications-for-camel-snus/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-makes-significant-step-on-tobacco-harm-reduction-fda-to-continue-its-evaluation-on-modified-risk-claims-for-camel-snus/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-announces-velo-expanding-emerging-modern-oral-portfolio-and-choice-for-adult-tobacco-consumers/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-completes-pmta-submission-for-age-gated-vuse-pro-e-cigarette-platform/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-expands-portfolio-with-introduction-of-sensa-a-zero-nicotine-option-for-adult-tobacco-and-vapor-consumers/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-board-declares-quarterly-cash-dividend-susan-cameron-elected-non-executive-chairman/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-continues-positive-business-momentum-in-the-first-quarter-of-2017/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-post-acquisition-leadership-team-announced/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-reports-strong-growth-in-fourth-quarter-and-full-year-2016-earnings/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-shareholders-approve-proposals-in-connection-with-proposed-acquisition-by-bat/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-to-release-1q17-results-on-may-3/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/rai-to-release-4q16-results-on-feb-9/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reducing-emissions-in-operations/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-and-its-employees-donated-13-million-to-nonprofits-in-2016/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-announced-as-a-sponsor-of-truage/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-announces-entry-into-merger-agreement-with-british-american-tobacco/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-celebrates-families-with-announcement-of-new-parental-leave-policy/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-companies-file-complaint-challenging-pmta-rule/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-employees-commemorate-150th-anniversary-by-sealing-time-capsule-in-tobaccoville-nc/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-expands-manufacturing-workforce-at-american-snuff-company-in-clarksville/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-featured-in-politico-focus-when-tradition-meets-transformation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-foundation-answers-call-to-support-american-red-cross-efforts-in-texas/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-appointment-of-wade-huckabee-as-svp-strategy-transformation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-changes-in-u-s-manufacturing-operations/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-notice-of-special-meeting-of-shareholders/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-site-operations-expansion-at-asc-clarksville-facility/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-certified-as-a-great-place-to-work/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-executive-aaron-gwinner-wins-2021-cio-of-the-year-orbie-award/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-lauded-as-elite-8-top-category-winner-as-part-of-achievers-50-most-engaged-workplaces-in-north-america/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-named-as-one-of-the-best-workplaces-for-manufacturing-production-by-fortune-magazine/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-progresses-on-esg-journey-by-transitioning-to-hybrid-and-electric-vehicle-fleet/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-inc-submits-premarket-tobacco-product-application-for-vuse-products/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-launch-of-3-2b-investment-in-future-ready-u-s-manufacturing-and-american-jobs-in-sponsored-content-from-semafor/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-named-a-2026-gold-employer-on-the-where-you-work-matters-list/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-organization-announces-appointment-of-dawn-marie-hutchinson-as-chief-information-officer/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-organization-collaborates-with-second-harvest-food-bank-and-happy-dirt-to-improve-food-insecurity-and-promote-farmer-livelihood/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-supports-expansion-of-fresh-food-access-and-farmer-livelihood-efforts-in-north-carolina/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-announces-key-senior-leadership-appointments/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-announces-plans-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-announces-senior-leadership-appointments/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-announces-two-senior-leadership-appointments/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-breaks-ground-on-waterhub-facility-in-tobaccoville-n-c/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-completes-2020-pmta-submissions-with-vuse-alto-e-cigarette-applications/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-executive-aaron-gwinner-named-consumer-goods-technology-cio-of-the-year/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-executive-bernd-meyer-named-business-intelligence-group-sustainability-award-recipient/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-executive-wade-huckabee-named-2025-visionary-by-consumer-goods-technology/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-facilities-earn-alliance-for-water-stewardship-certification/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-files-lawsuit-in-california-to-protect-its-lawful-non-menthol-products/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-named-recipient-of-seal-business-sustainability-award-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-opens-advanced-water-recycling-facility-tobaccoville/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-partners-with-custom-content-from-wsj-to-spotlight-innovation-and-sustainability/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-response-to-senator-wydens-request-for-comment/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-response-to-senators-request-for-comment/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-submits-comment-on-fda-draft-guidance-for-flavored-ends/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-submits-first-velo-dissolvable-nicotine-lozenge-premarket-tobacco-product-applications/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-submits-second-and-third-complete-premarket-tobacco-product-applications/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/reynolds-tobaccoville-facility-earns-alliance-for-water-stewardship-certification/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-announces-major-recycling-milestone/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-donation-supports-establishment-of-hurricane-relief-partnership-for-carolina-sustainable-farms/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/second-year-in-a-row-reynolds-american-certified-as-a-great-place-to-work/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/supporting-u-s-tobacco-farmers-to-thrive/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/sustainable-farming-for-u-s-tobacco-farmers/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/the-path-to-tobacco-harm-reduction/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/trade-marketing-team-helping-those-in-need/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/urgent-voluntary-product-recall-of-vuse-vibe-power-units/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/velo-pouch-premarket-tobacco-applications-submitted-to-fda-for-review-by-reynolds/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/vuse-premarket-tobacco-product-application-filed-for-substantive-review-by-the-fda/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/our-unwavering-commitment-to-underage-access-prevention/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/the-path-to-tobacco-harm-reduction/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "news-release-listing",
+      "urls": [
+        "https://www.reynoldsamerican.com/media/",
+        "https://www.reynoldsamerican.com/our-stories/"
+      ],
+      "description": "Listing page with page title, intro text, a year filter sidebar and a dated list of release headlines",
+      "blocks": [
+        {
+          "name": "cards-topic",
+          "instances": [
+            "main > section.ra-section.ra-section--bg-gray-100"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/media/": [
+              "body > div > main > section.ra-section.ra-section--bg-gray-100.ra-section--pt-none.ra-section--pb-none.ra-section--contained"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "page-title",
+          "name": "page title",
+          "selector": [
+            "main > section.title-break"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "intro",
+          "name": "media inquiries",
+          "selector": [
+            "main > section.general-content.bg-white"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": []
+        },
+        {
+          "id": "releases",
+          "name": "release list",
+          "selector": [
+            "main > section.media-section"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main > section.media-section"
+          ]
+        },
+        {
+          "id": "ra-grey",
+          "name": "discover more",
+          "selector": [
+            "main > section.ra-section.ra-section--bg-gray-100"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-topic"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/media/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/our-stories/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "news-category",
+      "urls": [
+        "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/",
+        "https://www.reynoldsamerican.com/news-category/features/",
+        "https://www.reynoldsamerican.com/news-category/for-the-record/",
+        "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/",
+        "https://www.reynoldsamerican.com/news-category/growing-careers/",
+        "https://www.reynoldsamerican.com/news-category/growing-community/",
+        "https://www.reynoldsamerican.com/news-category/growing-innovation/",
+        "https://www.reynoldsamerican.com/news-category/growing-performance/",
+        "https://www.reynoldsamerican.com/news-category/growing-responsibly/",
+        "https://www.reynoldsamerican.com/news-category/people-culture/",
+        "https://www.reynoldsamerican.com/news-category/press-releases/",
+        "https://www.reynoldsamerican.com/news-category/sustainability/",
+        "https://www.reynoldsamerican.com/news/"
+      ],
+      "description": "Category listing with a filter bar, a grid of news cards and pagination",
+      "blocks": [
+        {
+          "name": "news-filter",
+          "instances": [
+            "main > div.news-filter-form"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/features/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/for-the-record/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-careers/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-community/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-innovation/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-performance/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-responsibly/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/people-culture/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/press-releases/": [
+              "body > div > main > div.news-filter-form.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/sustainability/": [
+              "body > div > main > div.news-filter-form.container"
+            ]
+          }
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            "main > div.news-articles-grid"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/features/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/for-the-record/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-careers/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-community/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-innovation/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-performance/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-responsibly/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/people-culture/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/press-releases/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/sustainability/": [
+              "body > div > main > div.news-articles-grid.container"
+            ],
+            "https://www.reynoldsamerican.com/news/": [
+              "body > div > main > div.news-articles-grid.container"
+            ]
+          }
+        },
+        {
+          "name": "pagination",
+          "instances": [
+            "main > div.pagination-container"
+          ],
+          "pageInstances": {
+            "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/features/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-careers/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-community/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-innovation/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-performance/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/growing-responsibly/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/people-culture/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/press-releases/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news-category/sustainability/": [
+              "body > div > main > div.pagination-container.container"
+            ],
+            "https://www.reynoldsamerican.com/news/": [
+              "body > div > main > div.pagination-container.container"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "header",
+          "name": "category header",
+          "selector": [
+            "main > header.news-category-header"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main > header.news-category-header"
+          ]
+        },
+        {
+          "id": "listing",
+          "name": "listing",
+          "selector": [
+            "main > header.news-category-header + div"
+          ],
+          "style": null,
+          "blocks": [
+            "news-filter",
+            "cards-news",
+            "pagination"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/features/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/for-the-record/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-careers/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-community/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-innovation/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-performance/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/growing-responsibly/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/people-culture/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/press-releases/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news-category/sustainability/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/news/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "person-profile",
+      "urls": [
+        "https://www.reynoldsamerican.com/people/borgia-walker/",
+        "https://www.reynoldsamerican.com/people/david-waterfield/",
+        "https://www.reynoldsamerican.com/people/dawn-marie-hutchinson/",
+        "https://www.reynoldsamerican.com/people/jeff-raborn/",
+        "https://www.reynoldsamerican.com/people/juan-palacios/",
+        "https://www.reynoldsamerican.com/people/leonardo-senra/",
+        "https://www.reynoldsamerican.com/people/luciano-kirst/",
+        "https://www.reynoldsamerican.com/people/shay-mustafa/",
+        "https://www.reynoldsamerican.com/people/tim-nestor/",
+        "https://www.reynoldsamerican.com/people/vincent-duhem/"
+      ],
+      "description": "Profile page with portrait, name, role and rich text biography",
+      "blocks": [],
+      "sections": [
+        {
+          "id": "profile",
+          "name": "profile",
+          "selector": [
+            "main > article.people"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main article header.post-header > img",
+            "main article header.post-header > h1",
+            "main article div.entry-content"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/people/borgia-walker/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/david-waterfield/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/dawn-marie-hutchinson/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/jeff-raborn/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/juan-palacios/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/leonardo-senra/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/luciano-kirst/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/shay-mustafa/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/tim-nestor/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ],
+        "https://www.reynoldsamerican.com/people/vincent-duhem/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    },
+    {
+      "name": "tag-listing",
+      "urls": [
+        "https://www.reynoldsamerican.com/tag/tobacco-nicotine-science/"
+      ],
+      "description": "Tag archive page with a title and a plain list of tagged articles",
+      "blocks": [],
+      "sections": [
+        {
+          "id": "archive",
+          "name": "archive list",
+          "selector": [
+            "main > div.archive-list"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main > div.archive-list"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.reynoldsamerican.com/tag/tobacco-nicotine-science/": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk",
+          "div.video-modal"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}
