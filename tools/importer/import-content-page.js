@@ -23,6 +23,7 @@ import tableLegalParser from './parsers/table-legal.js';
 import cardsImageOverlayParser from './parsers/cards-image-overlay.js';
 import cleanupTransformer from './transformers/reynoldsamerican-cleanup.js';
 import sectionsTransformer from './transformers/reynoldsamerican-sections.js';
+import pageCorrectionsTransformer from './transformers/reynoldsamerican-page-corrections.js';
 
 const PAGE_TEMPLATE = {
   "name": "content-page",
@@ -1123,7 +1124,7 @@ const sectionTransformers = [sectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
-const correctionTransformers = [];
+const correctionTransformers = [pageCorrectionsTransformer];
 const transformers = [cleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
