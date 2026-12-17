@@ -16,14 +16,20 @@
  * (otherwise the block would treat the first numbered link, page 2, as current).
  * Prev/next arrows are kept: the block renders them as prev/next controls in links mode.
  */
-export default function parse(element, { document }) {
+export default function parse(element, { document, url, params }) {
   const root = element.querySelector('.nav-links') || element.querySelector('nav') || element;
   // single selector list -> each node matched once, document order
   const nodes = [...root.querySelectorAll('a, span.page-numbers, span.current')];
 
-  // derive a page URL from any numbered link: .../page/N/ -> page N (1 = base path)
+  // derive the listing's base URL: from any numbered link (.../page/N/), otherwise from the
+  // page's own URL (a last page whose only other link is page 1, e.g. ".../page/2/").
   const sample = nodes.find((n) => n.tagName === 'A' && /\/page\/\d+\/?$/.test(n.getAttribute('href') || ''));
-  const base = sample ? sample.getAttribute('href').replace(/page\/\d+\/?$/, '') : '';
+  let base = sample ? sample.getAttribute('href').replace(/page\/\d+\/?$/, '') : '';
+  if (!base) {
+    const pageUrl = (params && params.originalURL) || url || '';
+    const m = pageUrl.match(/^(.*\/)page\/\d+\/?$/);
+    if (m) base = m[1];
+  }
   const hrefFor = (n) => (n === 1 ? base : `${base}page/${n}/`);
 
   const cells = [];

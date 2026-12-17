@@ -138,8 +138,10 @@ export default function transform(hookName, element, payload) {
       if (matches.length === 1) matches[0].remove();
     });
 
-    // 2. Catalog cleanup rules, only outside <main>.
-    const rules = CATALOG_CLEANUP_RULES[path] || [];
+    // 2. Catalog cleanup rules, only outside <main>. Pages the catalog never saw (e.g. the
+    //    news archive's /page/N/ listings) get the rules every catalog page has: OneTrust
+    //    consent banner and modals.
+    const rules = CATALOG_CLEANUP_RULES[path] || DEFAULT_RULES;
     rules.forEach((rule) => {
       safeQueryAll(document, rule).forEach((el) => {
         if (!el.isConnected) return;
