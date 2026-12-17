@@ -429,3 +429,176 @@ main > .section.rule {
   border-bottom: 1px solid #eee;
   overflow: hidden;
 }
+
+/*
+ * default content (text authored outside blocks), measured on reynoldsamerican.com.
+ * Scoped to default-content wrappers so blocks keep inheriting the body values.
+ * Excluded: the home page bands that own their typography (.explore, .news) and, on the
+ * local content preview only, sections still holding an undecorated section-metadata table
+ * (.section-metadata-container never exists on EDS, where the table becomes a class).
+ */
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: 40px 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* text that leads into a block, or follows one, sits tight against it (the block owns that gap) */
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper:not(:last-child) {
+  padding-bottom: 0;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper:not(:first-child) {
+  padding-top: 0;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper > * + * {
+  margin-top: 16px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 8px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper > * + :is(h2, h3, h4, h5, h6) {
+  margin-top: 32px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--dark-color);
+  font-weight: 700;
+}
+
+/* page title: 37px at 375 rising 1.4056vw to 54px at 1920 (51.75px/56.32px at 1440) */
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper h1 {
+  font-size: clamp(37px, 31.52px + 1.4056vw, 54px);
+  line-height: 1.0882;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper h2 {
+  font-size: 24px;
+  line-height: 36px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper h3 {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper :is(h4, h5, h6) {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper :is(p, li, blockquote) {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper blockquote {
+  margin-inline: 0;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper a:any-link:not(.button) {
+  color: var(--dark-color);
+  text-decoration: underline;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper :is(h1, h2, h3, h4, h5, h6) a:any-link:not(.button) {
+  text-decoration: none;
+}
+
+main > .section:not(.section-metadata-container, .explore, .news) > .default-content-wrapper :is(h1, h2, h3, h4, h5, h6) a:hover:not(.button) {
+  text-decoration: underline;
+}
+
+/* heading + intro over a news slider / news card row: aligned to the block (source news-category-block, related-news) */
+main > .section.carousel-news-container:not(.section-metadata-container) > .default-content-wrapper {
+  width: min(1160px, 90% - 40px);
+  padding-top: 50px;
+  color: var(--dark-color);
+}
+
+main > .section.cards-news-container:not(.section-metadata-container) > .default-content-wrapper {
+  width: 100%;
+  max-width: 1260px;
+}
+
+/* section styles (section-metadata "Style") */
+
+/* light-grey: source ra-section--bg-gray-100 / general-content.bg-gray */
+main > .section.light-grey {
+  background-color: var(--light-color);
+}
+
+/* grey: source image-with-general-content.growing-tomorrow, #gt-content-video */
+main > .section.grey {
+  background-color: #eaebec;
+}
+
+/* light-blue: source tc-hero-slider band, a 5% brand-blue layer; carousel-stats paints that layer itself */
+main > .section.light-blue {
+  background-color: rgb(0 79 159 / 5%);
+}
+
+main > .section.light-blue > .carousel-stats-wrapper {
+  background-color: transparent;
+}
+
+/* dark: navy band with white text (source smallhero, ra-section--bg-brand, ei-footer-slideshow) */
+main > .section.dark,
+main > .section.brand-blue {
+  background-color: var(--dark-color);
+  color: #fff;
+}
+
+/* brand-blue: source ra-section--bg-brand-light, esg-highlighted-text */
+main > .section.brand-blue {
+  background-color: #004f9f;
+}
+
+main > .section:is(.dark, .brand-blue) > .default-content-wrapper,
+main > .section:is(.dark, .brand-blue) > .default-content-wrapper :is(h1, h2, h3, h4, h5, h6, p, li, blockquote),
+main > .section:is(.dark, .brand-blue) > .default-content-wrapper a:any-link:not(.button) {
+  color: #fff;
+}
+
+/* links inside blocks on the navy/blue bands: base-specificity default only, block rules still win */
+:where(main > .section.dark, main > .section.brand-blue) a:any-link {
+  color: #fff;
+}
+
+/* page-title band (source section.smallhero): 38px padding, white h1, rainbow rule along the bottom edge */
+main > .section.dark:has(> .default-content-wrapper:only-child > h1:only-child) {
+  position: relative;
+}
+
+main > .section.dark > .default-content-wrapper:only-child:has(> h1:only-child) {
+  padding: 38px 0;
+}
+
+main > .section.dark:has(> .default-content-wrapper:only-child > h1:only-child)::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background-image:
+    linear-gradient(90deg, #0e2b63 42%, transparent 42%),
+    linear-gradient(90deg, #004f9f 58%, transparent 58%),
+    linear-gradient(90deg, #10b0e6 72%, transparent 72%),
+    linear-gradient(90deg, #c6c8ca 81%, transparent 81%),
+    linear-gradient(90deg, #ec230e 90%, transparent 90%),
+    linear-gradient(90deg, #ae1e23 100%, transparent);
+  content: '';
+}
