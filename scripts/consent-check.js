@@ -1,29 +1,12 @@
+import { onConsent } from './integrations.js';
+
 let consentedLoaded = false;
 
 /**
- * Dummy consent implementation.
- *
- * By default consent is declined, so consented scripts (analytics, martech, etc.)
- * are not loaded. This stands in for a real CMP (OneTrust, etc.) and can be
- * swapped out later.
- *
- * The default can be overridden with a query parameter for testing:
- *   ?consent=accept   grant consent (loads consented.js)
- *   ?consent=decline  decline consent (default behavior)
- *
- * @returns {boolean} true if the user has consented
- */
-function hasConsent() {
-  const consent = new URLSearchParams(window.location.search).get('consent');
-  if (consent !== null) {
-    return ['accept', 'true', '1', 'yes'].includes(consent.toLowerCase());
-  }
-  // default: decline
-  return false;
-}
-
-/**
- * Loads consented scripts once consent is available.
+ * Loads consented scripts (analytics, martech, etc.) once the visitor grants
+ * performance/analytics consent in OneTrust. The consent state comes from the
+ * integrations module (scripts/integrations.js), which only runs on the live hosts
+ * (or with ?integrations=check on localhost), so nothing loads on preview.
  */
 function loadConsented() {
   if (consentedLoaded) return;
@@ -32,15 +15,11 @@ function loadConsented() {
 }
 
 /**
- * Notifies listeners of the current consent state and loads consented
- * scripts if consent has been granted.
+ * Notifies listeners of the consent state and loads consented scripts.
+ * Listeners receive a `consent.update` event on window with `detail.consented`.
  */
-function onConsentUpdate() {
-  const consented = hasConsent();
-  window.dispatchEvent(new CustomEvent('consent.update', { detail: { consented } }));
-  if (consented) {
-    loadConsented();
-  }
-}
-
-onConsentUpdate();
+window.dispatchEvent(new CustomEvent('consent.update', { detail: { consented: false } }));
+onConsent('analytics', () => {
+  window.dispatchEvent(new CustomEvent('consent.update', { detail: { consented: true } }));
+  loadConsented();
+});
