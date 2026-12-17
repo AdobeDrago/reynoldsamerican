@@ -1,0 +1,180 @@
+/*
+ * carousel-stewardship: product stewardship slideshow.
+ * Source: a 1296px slide column (5% / 18.5px side inset) with a 47px counter + arrows bar above it,
+ * image | navy text panel slides, neighbouring slides peeking into the gutters on a navy band.
+ * The wrapper selector beats the global `main > .section > div { padding: 0 }`.
+ */
+main .section > .carousel-stewardship-wrapper {
+  position: relative;
+  padding-top: 47px;
+  overflow-x: clip;
+}
+
+.carousel-stewardship {
+  margin-inline: max(18.5px, calc((100% - 1296px) / 2));
+  color: rgb(255 255 255);
+}
+
+/* counter + arrows bar, laid over the wrapper's top 47px */
+.carousel-stewardship .carousel-stewardship-bar {
+  position: absolute;
+  inset: 0 max(18.5px, calc((100% - 1296px) / 2)) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 47px;
+}
+
+.carousel-stewardship .carousel-stewardship-counter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 32px 0 28px;
+  background-color: var(--dark-color);
+  color: rgb(255 255 255);
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* the navy tab runs out to the page edge */
+.carousel-stewardship .carousel-stewardship-counter::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: 100vmax;
+  background-color: inherit;
+}
+
+.carousel-stewardship .carousel-stewardship-arrows {
+  display: flex;
+  gap: 50px;
+  height: 100%;
+}
+
+.carousel-stewardship .carousel-stewardship-prev,
+.carousel-stewardship .carousel-stewardship-next {
+  position: relative;
+  width: 40px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dark-color);
+  cursor: pointer;
+}
+
+/* thin line arrows (source: arrow_left_blue.png / arrow_right_blue.png) */
+.carousel-stewardship .carousel-stewardship-prev::before,
+.carousel-stewardship .carousel-stewardship-next::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  right: 1px;
+  height: 2px;
+  margin-top: -1px;
+  background-color: currentcolor;
+}
+
+.carousel-stewardship .carousel-stewardship-prev::after,
+.carousel-stewardship .carousel-stewardship-next::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -6.5px;
+  border: solid currentcolor;
+  border-width: 0 0 2px 2px;
+  box-sizing: border-box;
+}
+
+.carousel-stewardship .carousel-stewardship-prev::after {
+  left: 2px;
+  transform: rotate(45deg);
+}
+
+.carousel-stewardship .carousel-stewardship-next::after {
+  right: 2px;
+  transform: rotate(-135deg);
+}
+
+/* slides: overflow shows the neighbours on a full-bleed navy band */
+.carousel-stewardship .carousel-stewardship-viewport {
+  overflow: visible;
+  background-color: var(--dark-color);
+  box-shadow: 0 0 0 100vmax var(--dark-color);
+  clip-path: inset(0 -100vmax);
+}
+
+.carousel-stewardship .carousel-stewardship-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-stewardship .carousel-stewardship-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.carousel-stewardship .carousel-stewardship-slide:focus-visible {
+  outline-offset: -1px;
+}
+
+.carousel-stewardship .carousel-stewardship-image picture,
+.carousel-stewardship .carousel-stewardship-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.carousel-stewardship .carousel-stewardship-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  background-color: var(--dark-color);
+  color: rgb(255 255 255);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.carousel-stewardship .carousel-stewardship-text p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-stewardship .carousel-stewardship-track {
+    transition: transform 0.4s ease;
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-stewardship .carousel-stewardship-slide {
+    flex-direction: row;
+  }
+
+  .carousel-stewardship .carousel-stewardship-image {
+    flex: 0 0 50%;
+    min-width: 0;
+  }
+
+  .carousel-stewardship .carousel-stewardship-text {
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 0 50px;
+    font-size: 22px;
+    line-height: 1.5;
+  }
+}

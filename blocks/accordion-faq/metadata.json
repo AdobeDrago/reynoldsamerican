@@ -1,0 +1,46 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading",
+    "purpose": "Expandable FAQ question bars with a plus/minus toggle"
+  },
+  "contentPattern": {
+    "structure": "cell 1 = question (text or heading); cell 2 = answer (rich text, links, lists)",
+    "rows": "one row per question; a page may also place one block per question",
+    "cells": [
+      "question",
+      "answer"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_0486d47cceb3"
+  ],
+  "variants": [
+    {
+      "variantId": "v_0486d47cceb3",
+      "option": null,
+      "description": "heading"
+    }
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/careers/",
+        "variantId": "v_0486d47cceb3"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/media-center/",
+        "variantId": "v_0486d47cceb3"
+      }
+    ],
+    "reuseCount": 2
+  },
+  "reuseGuidance": "Use for any FAQ or expandable Q&A list. Each row becomes a native details/summary item; several consecutive single-row blocks behave the same as one multi-row block."
+}

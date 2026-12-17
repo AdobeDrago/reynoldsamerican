@@ -1,0 +1,54 @@
+{
+  "variantName": "cards-foundation",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "Foundation/trust cards: a logo panel above a coloured description panel"
+  },
+  "contentPattern": {
+    "structure": "cell 1 = logo image (optionally linked to the foundation page); cell 2 = short description text",
+    "rows": "one row per foundation (typically 3)",
+    "cells": [
+      "logo image",
+      "description"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_29973832c38c"
+  ],
+  "variants": [
+    {
+      "variantId": "v_29973832c38c",
+      "option": null,
+      "description": "link + image + text"
+    }
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/american-snuff-trust/",
+        "variantId": "v_29973832c38c"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/reynolds-foundation/",
+        "variantId": "v_29973832c38c"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/santa-fe-foundation/",
+        "variantId": "v_29973832c38c"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/thriving-communities/",
+        "variantId": "v_29973832c38c"
+      }
+    ],
+    "reuseCount": 4
+  },
+  "reuseGuidance": "Use for logo-led organisation/partner cards with a short description beneath. Each card gets an index class (cards-foundation-card-1, -2, ...) so the design pass can apply per-card panel colours."
+}

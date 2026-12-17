@@ -1,0 +1,420 @@
+/* cards-highlight: values from the captured source looks (base + options) */
+.cards-highlight {
+  color: #000;
+}
+
+.cards-highlight ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-highlight .cards-highlight-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.cards-highlight .cards-highlight-card-icon img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cards-highlight .cards-highlight-card-body p,
+.cards-highlight .cards-highlight-card-body h3,
+.cards-highlight .cards-highlight-card-body h4,
+.cards-highlight .cards-highlight-card-body blockquote {
+  margin: 0;
+}
+
+/* title-only link: the whole tile is the hit area */
+.cards-highlight .cards-highlight-card-linked .cards-highlight-card-body a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* ---------- default: navy tiles, 192px icon badge overlapping the top edge ---------- */
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) {
+  background-color: #fff;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) ul {
+  gap: 30px;
+  padding: 50px 36px 80px;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card {
+  margin-top: 100px;
+  background-color: var(--dark-color);
+  color: #c7c9ca;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-icon {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 192px;
+  transform: translateX(-50%);
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-icon img {
+  width: 192px;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-body {
+  flex: 1;
+  padding: 100px 50px 50px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-body a:any-link,
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-body a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-2 {
+  color: #e03d23;
+}
+
+.cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) .cards-highlight-card-3 {
+  color: #3eafe1;
+}
+
+/* ---------- contact: grey boxes with a navy email button ---------- */
+.cards-highlight.contact {
+  width: calc(100% - 40px);
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.cards-highlight.contact ul {
+  gap: 20px;
+}
+
+.cards-highlight.contact .cards-highlight-card {
+  justify-content: center;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #e6e6e6;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-highlight.contact .cards-highlight-cta:any-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: var(--dark-color);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.cards-highlight.contact .cards-highlight-cta:hover {
+  background-color: #081836;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- contact-2: grey office address boxes, navy title, plain blue links ---------- */
+.cards-highlight.contact-2 ul {
+  gap: 20px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.cards-highlight.contact-2 .cards-highlight-card {
+  padding: 60px 40px 70px;
+  background-color: #eaebec;
+  color: var(--dark-color);
+}
+
+.cards-highlight.contact-2 .cards-highlight-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.cards-highlight.contact-2 .cards-highlight-card-body h2 {
+  margin: 0;
+  color: var(--dark-color);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 46px;
+  letter-spacing: normal;
+}
+
+.cards-highlight.contact-2 .cards-highlight-card-body p {
+  margin: 0;
+  color: var(--dark-color);
+}
+
+.cards-highlight.contact-2 .cards-highlight-card-body a:any-link,
+.cards-highlight.contact-2 .cards-highlight-card-body a:hover {
+  color: #00e;
+  font-size: 20px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* ---------- no-box: short coloured title over a line of text ---------- */
+.cards-highlight.no-box {
+  padding-bottom: 24px;
+}
+
+.cards-highlight.no-box ul {
+  gap: 24px;
+  padding: 0 5%;
+}
+
+.cards-highlight.no-box .cards-highlight-card-icon {
+  align-self: center;
+}
+
+.cards-highlight.no-box .cards-highlight-card-icon img {
+  width: 40px;
+}
+
+.cards-highlight.no-box .cards-highlight-card-body {
+  color: var(--dark-color);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.cards-highlight.no-box .cards-highlight-card-body strong {
+  font-weight: 700;
+}
+
+.cards-highlight.no-box .cards-highlight-card-1 strong {
+  color: #00b1eb;
+}
+
+.cards-highlight.no-box .cards-highlight-card-2 strong {
+  color: #ef7d00;
+}
+
+.cards-highlight.no-box .cards-highlight-card-3 strong {
+  color: #5a328a;
+}
+
+.cards-highlight.no-box .cards-highlight-card-4 strong {
+  color: #e72582;
+}
+
+/* ---------- quote: coloured italic testimonial tiles, natural height ---------- */
+.cards-highlight.quote {
+  margin: 0 5%;
+}
+
+.cards-highlight.quote ul {
+  align-items: start;
+  gap: 48px;
+}
+
+.cards-highlight.quote .cards-highlight-card {
+  background-color: #ef7d00;
+}
+
+.cards-highlight.quote .cards-highlight-card-2 {
+  background-color: #50af47;
+}
+
+.cards-highlight.quote .cards-highlight-card-3 {
+  background-color: #00b1eb;
+}
+
+.cards-highlight.quote .cards-highlight-card-body {
+  padding: 20px 7px;
+  color: #fff;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 100;
+  line-height: 24px;
+}
+
+/* source quotes end in a blank line before the attribution */
+.cards-highlight.quote blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards-highlight.quote .cards-highlight-card-body em,
+.cards-highlight.quote .cards-highlight-card-body strong {
+  font-weight: 100;
+}
+
+/* ---------- quote-2 / cyan-orange-yellow: equal-height coloured pillar panels ---------- */
+.cards-highlight.quote-2,
+.cards-highlight.cyan-orange-yellow {
+  background-color: var(--light-color);
+}
+
+.cards-highlight.quote-2 ul {
+  gap: 60px;
+  padding: 30px 5%;
+}
+
+.cards-highlight.quote-2 .cards-highlight-card {
+  background-color: #00b1eb;
+}
+
+.cards-highlight.quote-2 .cards-highlight-card-2 {
+  background-color: #50af47;
+}
+
+.cards-highlight.quote-2 .cards-highlight-card-3 {
+  background-color: #ef7d00;
+}
+
+.cards-highlight.quote-2 .cards-highlight-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px;
+  color: #fff;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+}
+
+.cards-highlight.quote-2 .cards-highlight-card-body h3 {
+  color: var(--dark-color);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 66px;
+  letter-spacing: -1.76px;
+}
+
+.cards-highlight.cyan-orange-yellow ul {
+  padding: 0 5%;
+}
+
+.cards-highlight.cyan-orange-yellow .cards-highlight-card {
+  background-color: #d4eef8;
+}
+
+.cards-highlight.cyan-orange-yellow .cards-highlight-card-2 {
+  background-color: #e9f1dc;
+}
+
+.cards-highlight.cyan-orange-yellow .cards-highlight-card-3 {
+  background-color: #f1e7db;
+}
+
+.cards-highlight.cyan-orange-yellow .cards-highlight-card-body {
+  flex: 1;
+  padding: 40px 30px;
+  color: #777589;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: -0.55px;
+}
+
+.cards-highlight.cyan-orange-yellow .cards-highlight-card-body h4 {
+  margin-bottom: 30px;
+  color: var(--dark-color);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -1px;
+}
+
+/* ---------- icon-left: icon beside text, two-column list on desktop ---------- */
+.cards-highlight.icon-left ul {
+  gap: 50px 20px;
+  padding: 0 5%;
+}
+
+.cards-highlight.icon-left .cards-highlight-card {
+  align-items: center;
+  gap: 20px;
+}
+
+.cards-highlight.icon-left .cards-highlight-card-icon {
+  flex: 0 0 auto;
+}
+
+.cards-highlight.icon-left .cards-highlight-card-body {
+  color: #777589;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+@media (width >= 900px) {
+  .cards-highlight:not(.no-box, .icon-left, .contact, .contact-2, .quote, .quote-2, .cyan-orange-yellow) ul {
+    --cards-highlight-inset: max(36px, (100% - 1165.5px) / 2);
+
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 13.5px;
+    padding: 25px calc(var(--cards-highlight-inset) + 13.5px) 74px var(--cards-highlight-inset);
+  }
+
+  .cards-highlight.contact ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-highlight.contact-2 ul {
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 48px;
+  }
+
+  .cards-highlight.contact-2 .cards-highlight-card {
+    padding-top: 12px;
+  }
+
+  .cards-highlight.contact-2 .cards-highlight-card-body {
+    gap: 40px;
+  }
+
+  .cards-highlight.no-box {
+    padding-bottom: 40px;
+  }
+
+  .cards-highlight.no-box ul {
+    padding: 0 max(5%, (100% - 960px) / 2);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .cards-highlight.quote ul {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(48px + (100% - 96px) * 0.05);
+  }
+
+  .cards-highlight.quote-2 ul,
+  .cards-highlight.cyan-orange-yellow ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 21px;
+  }
+
+  .cards-highlight.icon-left ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-highlight.icon-left .cards-highlight-card {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: start;
+  }
+}

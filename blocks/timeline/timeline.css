@@ -1,0 +1,389 @@
+/* timeline: values measured on reynoldsamerican.com/our-history (1440 / 375) */
+.timeline {
+  --timeline-inset: max(5%, calc((100% - 1296px) / 2));
+  --timeline-navy: rgb(15 43 100);
+  --timeline-muted: rgb(203 214 226);
+  --timeline-row: 465px;
+
+  color: rgb(0 0 0);
+  font-family: Aeroport, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* era-legend: sticky jump links, one colour per era */
+.timeline .timeline-legend {
+  position: sticky;
+  top: var(--nav-height, 0);
+  z-index: 2;
+  background-color: rgb(255 255 255);
+  box-shadow: rgb(217 217 217 / 25%) 0 4px 4px 0;
+}
+
+.timeline .timeline-legend ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  padding: 24px var(--timeline-inset);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.timeline .timeline-legend ul::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline .timeline-legend li {
+  flex: none;
+}
+
+.timeline .timeline-legend a:any-link {
+  display: flex;
+  gap: 12px;
+  color: var(--timeline-era-color, var(--timeline-navy));
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.64px;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.timeline .timeline-legend a::before {
+  content: '';
+  flex: none;
+  align-self: flex-start;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background-color: currentcolor;
+  opacity: 0.7;
+}
+
+.timeline .timeline-legend a[aria-current='true'],
+.timeline .timeline-legend a:hover,
+.timeline .timeline-legend a[aria-current='true']::before,
+.timeline .timeline-legend a:hover::before {
+  opacity: 1;
+}
+
+.timeline .timeline-legend li:nth-child(4n + 1) {
+  --timeline-era-color: rgb(231 36 129);
+}
+
+.timeline .timeline-legend li:nth-child(4n + 2) {
+  --timeline-era-color: rgb(239 125 0);
+}
+
+.timeline .timeline-legend li:nth-child(4n + 3) {
+  --timeline-era-color: rgb(15 43 100);
+}
+
+.timeline .timeline-legend li:nth-child(4n + 4) {
+  --timeline-era-color: rgb(79 175 70);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline .timeline-legend a:any-link,
+  .timeline .timeline-legend a::before {
+    transition: opacity 0.3s ease-in-out;
+  }
+}
+
+/* era */
+.timeline .timeline-era {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 12px;
+  padding: 128px var(--timeline-inset);
+  scroll-margin-top: calc(var(--nav-height, 0px) + 72px);
+}
+
+.timeline .timeline-era:nth-of-type(even) {
+  background-color: var(--light-color);
+}
+
+.timeline .timeline-era-header {
+  display: flex;
+  grid-area: 1 / 1 / 2 / -1;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  border-bottom: 2px solid var(--timeline-navy);
+}
+
+.timeline.pager .timeline-era:has(.timeline-pager) .timeline-era-header {
+  padding-right: 108px;
+}
+
+.timeline .timeline-era-header h1,
+.timeline .timeline-era-header h2,
+.timeline .timeline-era-header h3 {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--timeline-navy);
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 52.5px;
+}
+
+.timeline .timeline-era-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.timeline .timeline-era-label * {
+  margin: 0;
+  color: rgb(0 0 0);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* track */
+.timeline .timeline-track {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 20px;
+  min-width: 0;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.timeline .timeline-track::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline .timeline-item {
+  display: flex;
+  flex: 0 0 100%;
+  height: var(--timeline-row);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.timeline .timeline-item > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* image item */
+.timeline .timeline-figure {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.timeline .timeline-figure picture {
+  display: block;
+}
+
+.timeline .timeline-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.timeline .timeline-figure figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* quote: colour band (teal on the source; brand blue stand-in) */
+.timeline .timeline-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 0 96px 0 64px;
+  background-color: rgb(0 79 159);
+}
+
+.timeline .timeline-quote blockquote {
+  max-width: 660px;
+  margin: 0;
+}
+
+.timeline .timeline-quote p {
+  margin: 0;
+  color: rgb(255 255 255);
+  font-size: 24px;
+  line-height: 36px;
+}
+
+/* dated entry */
+.timeline .timeline-entry {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding-right: 33px;
+  border-right: 1px solid currentcolor;
+}
+
+.timeline .timeline-entry h4,
+.timeline .timeline-entry h5,
+.timeline .timeline-entry h6 {
+  margin: 0;
+  color: rgb(14 43 99);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 75px;
+}
+
+.timeline .timeline-entry p {
+  margin: 0 0 27px;
+  color: rgb(119 117 137);
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.timeline .timeline-entry p:last-child,
+.timeline .timeline-entry .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+.timeline .timeline-entry a:any-link {
+  color: rgb(14 43 99);
+}
+
+/* pager: prev / next arrows in the era header, dots below the track */
+.timeline .timeline-pager {
+  display: contents;
+}
+
+.timeline .timeline-prev,
+.timeline .timeline-next {
+  grid-row: 1;
+  align-self: center;
+  width: 40px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgb(14 43 99);
+  cursor: pointer;
+  mask: var(--timeline-arrow) center / contain no-repeat;
+}
+
+.timeline .timeline-prev {
+  --timeline-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 17.9'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='41' y1='8.88' x2='1' y2='8.88'/%3E%3Cpath d='M10.67,16.9L1,8.88,10.51,1'/%3E%3C/g%3E%3C/svg%3E");
+
+  grid-column: 2;
+}
+
+.timeline .timeline-next {
+  --timeline-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 17.9'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='1' y1='9.01' x2='41' y2='9.01'/%3E%3Cpath d='M31.33,1l9.67,8.01-9.51,7.88'/%3E%3C/g%3E%3C/svg%3E");
+
+  grid-column: 3;
+}
+
+.timeline .timeline-prev:disabled,
+.timeline .timeline-next:disabled {
+  background-color: var(--timeline-muted);
+  cursor: default;
+}
+
+.timeline .timeline-prev:focus-visible,
+.timeline .timeline-next:focus-visible {
+  outline: 1px auto rgb(16 16 16);
+}
+
+.timeline .timeline-dots {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  justify-self: center;
+  margin-top: 32px;
+  padding: 0 30px;
+}
+
+.timeline .timeline-dots button {
+  display: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--timeline-muted);
+  font-size: 0;
+  cursor: pointer;
+}
+
+.timeline .timeline-dots button[aria-current='true'] {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background-color: rgb(14 43 99);
+}
+
+/* slick-style window: the current dot and up to two either side */
+.timeline .timeline-dots button:is(
+  [aria-current='true'],
+  [aria-current='true'] + button,
+  [aria-current='true'] + button + button,
+  :has(+ [aria-current='true']),
+  :has(+ button + [aria-current='true'])
+) {
+  display: block;
+}
+
+@media (width >= 900px) {
+  .timeline {
+    --timeline-row: 455px;
+  }
+
+  .timeline .timeline-legend a:any-link {
+    gap: 20px;
+  }
+
+  .timeline .timeline-era {
+    column-gap: 20px;
+  }
+
+  .timeline .timeline-era-header {
+    gap: 32px;
+  }
+
+  .timeline.pager .timeline-era:has(.timeline-pager) .timeline-era-header {
+    padding-right: 172px;
+  }
+
+  .timeline .timeline-prev,
+  .timeline .timeline-next {
+    width: 60px;
+  }
+
+  .timeline .timeline-track {
+    margin-top: 50px;
+  }
+
+  .timeline .timeline-item {
+    flex-basis: 550px;
+  }
+
+  .timeline .timeline-item:has(.timeline-quote) {
+    flex-basis: 820px;
+  }
+
+}

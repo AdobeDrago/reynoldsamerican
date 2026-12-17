@@ -1,0 +1,126 @@
+.table-legal .table-legal-scroll {
+  overflow-x: auto;
+}
+
+.table-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.table-legal th,
+.table-legal td {
+  padding: 0.5em;
+  border: 1px solid currentcolor;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table-legal th {
+  font-weight: bold;
+}
+
+.table-legal :is(td, th) > :first-child,
+.table-legal :is(td, th) > .prosemirror-editor:first-child > [contenteditable] > * {
+  margin-top: 0;
+}
+
+.table-legal :is(td, th) > :last-child,
+.table-legal :is(td, th) > .prosemirror-editor:last-child > [contenteditable] > * {
+  margin-bottom: 0;
+}
+
+/* legal look (privacy/CA notice tables): black text and borders on an inset, fixed-layout table */
+.table-legal:not(:has(td h2)) {
+  margin: 0 16px;
+  padding: 16px 24px;
+  color: rgb(0 0 0);
+}
+
+/* set on the table itself: tables do not inherit colour/font from the block in quirks mode */
+.table-legal:not(:has(td h2)) table {
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+  table-layout: fixed;
+}
+
+/* links keep the global --link-color (#00e) and UA focus ring; only the underline differs */
+main .table-legal:not(:has(td h2)) a:any-link {
+  text-decoration: underline;
+}
+
+/* stat look: a table whose cell holds a heading (e.g. "99%+") sits on a blue-to-navy band;
+   cells stack on mobile and sit side by side (40% / 60%) on desktop */
+.table-legal-wrapper:has(.table-legal td h2) {
+  box-sizing: border-box;
+  width: 90%;
+  margin: 60px auto 0;
+  padding: 28px 0;
+  background-image: linear-gradient(180deg, #004f9f, #0e2b63);
+}
+
+.table-legal:has(td h2) {
+  width: 90%;
+  margin: 0 auto;
+  color: rgb(0 0 0);
+}
+
+.table-legal:has(td h2) tr,
+.table-legal:has(td h2) td {
+  display: block;
+}
+
+.table-legal:has(td h2) td {
+  border: 0;
+  padding: 0 16px 16px;
+  text-align: center;
+}
+
+.table-legal:has(td h2) td:has(h2) {
+  padding: 16px 0;
+}
+
+.table-legal:has(td h2) h2 {
+  display: inline;
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 70px;
+  font-weight: 700;
+  line-height: 70px;
+  color: rgb(255 255 255);
+}
+
+.table-legal:has(td h2) p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 19px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: rgb(255 255 255);
+}
+
+@media (width >= 900px) {
+  .table-legal table {
+    table-layout: fixed;
+  }
+
+  .table-legal:has(td h2) tr {
+    display: table-row;
+  }
+
+  .table-legal:has(td h2) td {
+    display: table-cell;
+    padding: 16px;
+  }
+
+  .table-legal:has(td h2) td:has(h2) {
+    width: 40%;
+    padding: 16px 0;
+  }
+
+  .table-legal:has(td h2) p {
+    line-height: 28px;
+    letter-spacing: normal;
+  }
+}

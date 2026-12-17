@@ -1,0 +1,77 @@
+{
+  "variantName": "carousel-news",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading",
+    "purpose": "Latest news slider: article cards (image, date, read time, linked title) with arrows and dot pagination"
+  },
+  "contentPattern": {
+    "structure": "one row per article: image | date | read time | title with link to the article; an optional last row with only a link becomes a View all slide",
+    "rows": [
+      {
+        "name": "article",
+        "repeat": true,
+        "cells": [
+          "image",
+          "date",
+          "read time",
+          "title with link"
+        ]
+      },
+      {
+        "name": "view-all",
+        "optional": true,
+        "cells": [
+          "link"
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "class": "white-cards",
+      "label": "White Cards"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0d526a438283",
+    "v_0d526a438283-1",
+    "v_0d526a438283-2"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/",
+      "https://www.reynoldsamerican.com/besupplier-partnership-platform/",
+      "https://www.reynoldsamerican.com/building-brands/",
+      "https://www.reynoldsamerican.com/growing-a-smokeless-america/",
+      "https://www.reynoldsamerican.com/media-center/",
+      "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/",
+      "https://www.reynoldsamerican.com/our-responsibility/",
+      "https://www.reynoldsamerican.com/product-stewardship/",
+      "https://www.reynoldsamerican.com/reducing-harm/",
+      "https://www.reynoldsamerican.com/responsible-nicotine-regulation/",
+      "https://www.reynoldsamerican.com/retailer-compliance/",
+      "https://www.reynoldsamerican.com/the-latest-facts/",
+      "https://www.reynoldsamerican.com/world-class-science/",
+      "https://www.reynoldsamerican.com/beyond-nicotine/",
+      "https://www.reynoldsamerican.com/environment/",
+      "https://www.reynoldsamerican.com/esg-reports/",
+      "https://www.reynoldsamerican.com/leadership/",
+      "https://www.reynoldsamerican.com/our-values/",
+      "https://www.reynoldsamerican.com/responsible-marketing/",
+      "https://www.reynoldsamerican.com/societal-impact/",
+      "https://www.reynoldsamerican.com/thriving-communities/",
+      "https://www.reynoldsamerican.com/who-we-are/",
+      "https://www.reynoldsamerican.com/american-snuff-trust/",
+      "https://www.reynoldsamerican.com/reynolds-foundation/",
+      "https://www.reynoldsamerican.com/santa-fe-foundation/"
+    ],
+    "reuseCount": 25
+  },
+  "reuseGuidance": "Use for horizontally sliding lists of news or article teasers (3 visible on desktop). Add (white-cards) when the cards sit in boxes on a tinted section. For a static grid of news use cards-news."
+}

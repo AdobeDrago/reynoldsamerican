@@ -1,0 +1,125 @@
+/*
+ * embed-video: source is a narrow content section (.ra-section--narrow) holding one
+ * 16:9 <video> at 960px max, centred, with a 5% side inset and 24px / 40px vertical
+ * padding (mobile / desktop). Section spacing is owned by each block in this template.
+ */
+.embed-video {
+  width: 100%;
+  padding: 24px 0;
+  color: rgb(0 0 0);
+}
+
+.embed-video .embed-video-frame,
+.embed-video .embed-video-caption {
+  width: min(90%, 960px);
+  margin-inline: auto;
+}
+
+.embed-video .embed-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.embed-video .embed-video-frame iframe,
+.embed-video .embed-video-frame video,
+.embed-video .embed-video-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-video .embed-video-frame video {
+  object-fit: contain;
+}
+
+.embed-video .embed-video-poster {
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.embed-video .embed-video-poster picture,
+.embed-video .embed-video-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.embed-video .embed-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 60%);
+  transform: translate(-50%, -50%);
+}
+
+.embed-video .embed-video-play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  border-style: solid;
+  border-width: 0.75rem 0 0.75rem 1.25rem;
+  border-color: transparent transparent transparent currentcolor;
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.embed-video .embed-video-poster:focus-visible {
+  outline: 2px solid #004f9f;
+  outline-offset: 2px;
+}
+
+.embed-video .embed-video-caption {
+  margin-top: 0.75rem;
+}
+
+/*
+ * Hosted-player look (growing-tomorrow Vimeo): source keeps the 16:9 player in the
+ * section's content column, 90% wide up to 912px, centred, with no padding of its own.
+ */
+.embed-video.embed-video-embed {
+  width: min(90%, 912px);
+  margin-inline: auto;
+  padding: 0;
+}
+
+.embed-video.embed-video-embed .embed-video-frame,
+.embed-video.embed-video-embed .embed-video-caption {
+  width: 100%;
+}
+
+/* source reserves the 16:9 height as padding on the player box (56.25% of its width) */
+.embed-video.embed-video-embed:not(:has(.embed-video-caption)) {
+  position: relative;
+  padding-top: calc(min(90%, 912px) * 9 / 16);
+}
+
+.embed-video.embed-video-embed:not(:has(.embed-video-caption)) .embed-video-frame {
+  position: absolute;
+  inset: 0;
+}
+
+@media (width >= 900px) {
+  .embed-video {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .embed-video.embed-video-embed {
+    padding: 0;
+  }
+
+  .embed-video.embed-video-embed:not(:has(.embed-video-caption)) {
+    padding-top: calc(min(90%, 912px) * 9 / 16);
+  }
+}

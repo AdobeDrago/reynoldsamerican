@@ -1,0 +1,39 @@
+{
+  "variantName": "carousel-stats",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "text + list + button",
+    "purpose": "Rotating statistic highlights: one large figure with a supporting line, prev/next arrows and dots"
+  },
+  "contentPattern": {
+    "structure": "one row per slide: statistic (e.g. 172 organizations) | description; a single cell with two paragraphs also works",
+    "rows": [
+      {
+        "name": "slide",
+        "repeat": true,
+        "cells": [
+          "statistic",
+          "description"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ea41374135c7"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/american-snuff-trust/",
+      "https://www.reynoldsamerican.com/reynolds-foundation/",
+      "https://www.reynoldsamerican.com/santa-fe-foundation/"
+    ],
+    "reuseCount": 3
+  },
+  "reuseGuidance": "Use for 2-6 short, centred key figures shown one at a time (foundation and trust pages). Not for image slides or article teasers (use carousel-news)."
+}

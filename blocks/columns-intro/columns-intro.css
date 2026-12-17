@@ -1,0 +1,93 @@
+/* columns-intro: values measured from the source capture
+   (section.general-content.thr-special-second-column, product-stewardship) */
+
+.columns-intro {
+  padding: 50px 0;
+  background-color: var(--background-color);
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-intro .columns-intro-row {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 90%;
+  margin-inline: auto;
+}
+
+.columns-intro .columns-intro-row + .columns-intro-row {
+  margin-top: 40px;
+}
+
+.columns-intro .columns-intro-statement,
+.columns-intro .columns-intro-panel {
+  min-width: 0;
+}
+
+.columns-intro .columns-intro-statement h2,
+.columns-intro .columns-intro-statement h3,
+.columns-intro .columns-intro-statement p,
+.columns-intro .columns-intro-panel h2,
+.columns-intro .columns-intro-panel h3,
+.columns-intro .columns-intro-panel p {
+  margin: 0;
+}
+
+.columns-intro .columns-intro-statement img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* summary panel: tinted box, text vertically centred */
+.columns-intro .columns-intro-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  text-align: left;
+}
+
+.columns-intro .columns-intro-panel h2,
+.columns-intro .columns-intro-panel h3,
+.columns-intro .columns-intro-statement h2,
+.columns-intro .columns-intro-statement h3 {
+  color: var(--text-color);
+}
+
+@media (width >= 900px) {
+  .columns-intro {
+    padding: 86px 0;
+  }
+
+  .columns-intro .columns-intro-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  /* basis 0 keeps the statement and the panel's content box the same width (578px at 1440) */
+  .columns-intro .columns-intro-statement,
+  .columns-intro .columns-intro-panel {
+    flex: 1 1 0;
+  }
+
+  .columns-intro .columns-intro-statement {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .columns-intro .columns-intro-panel {
+    font-size: 19px;
+    line-height: 28px;
+    letter-spacing: normal;
+  }
+}

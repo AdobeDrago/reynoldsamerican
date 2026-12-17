@@ -1,0 +1,65 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "description": "Page-opening banner: headline (optionally text + CTA) over a full-bleed background photo or muted looping video; variants for a centred logo, centred homepage hero, short slogan strip and a solid quote banner.",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "heading",
+    "purpose": "open a page or section with a headline over imagery"
+  },
+  "contentPattern": {
+    "structure": "Row 1: media — background picture (with logo: a second picture as the centred logo; with video-background: a link to an .mp4/.webm file, the picture becomes the poster). Row 2: content — heading, optional text and CTA link(s). With quote: no media; quote paragraph(s) then a final attribution paragraph",
+    "rows": [
+      "background image | logo image | video link",
+      "heading + text + CTA"
+    ]
+  },
+  "options": [
+    {
+      "class": "logo",
+      "label": "Logo"
+    },
+    {
+      "class": "centred",
+      "label": "Centred"
+    },
+    {
+      "class": "quote",
+      "label": "Quote"
+    },
+    {
+      "class": "short-centred",
+      "label": "Short Centred"
+    },
+    {
+      "class": "video-background",
+      "label": "Video Background"
+    }
+  ],
+  "memberVariantIds": [
+    "v_d702641c6ce2",
+    "v_0c3b46352747",
+    "v_3311746d8d19",
+    "v_801cdcab7537",
+    "v_d55920f4ede8",
+    "v_f29ded05f683"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/contact/",
+      "https://www.reynoldsamerican.com/growing-tomorrow/",
+      "https://www.reynoldsamerican.com/american-snuff-trust/",
+      "https://www.reynoldsamerican.com/reynolds-foundation/",
+      "https://www.reynoldsamerican.com/santa-fe-foundation/",
+      "https://www.reynoldsamerican.com/",
+      "https://www.reynoldsamerican.com/careers/",
+      "https://www.reynoldsamerican.com/growing-a-smokeless-america/"
+    ],
+    "reuseCount": 8
+  },
+  "reuseGuidance": "Default for page title banners over a photo. centred for the homepage hero with CTA, short-centred for a slogan strip, logo when the banner shows a brand logo instead of a headline, quote for a solid-colour testimonial banner, video-background for a title over background video. Leave the existing hero block for its legacy content."
+}

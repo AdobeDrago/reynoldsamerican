@@ -1,0 +1,75 @@
+{
+  "variantName": "pagination",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + link",
+    "purpose": "Numbered page controls for a news listing"
+  },
+  "contentPattern": {
+    "description": "Numbered page controls for a news listing.",
+    "rows": [
+      "Links mode: one row/cell holding page links (1, 2, 3 ...) and optional previous/next links (←/→, Previous/Next). The link matching the current URL is marked current.",
+      "Config mode: key/value rows `Pages | <total>` and optional `Param | <name>` (default `page`); links are generated as ?page=n on the current path."
+    ],
+    "structure": "Links mode: one row/cell holding page links (1, 2, 3 ...) and optional previous/next links (←/→, Previous/Next). The link matching the current URL is marked current. Config mode: key/value rows `Pages | <total>` and optional `Param | <name>` (default `page`); links are generated as ?page=n on the current path"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_94b95b4b9f7f"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/features/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-careers/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-community/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-innovation/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-performance/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-responsibly/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/people-culture/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/press-releases/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/sustainability/",
+        "variantId": "v_94b95b4b9f7f"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/",
+        "variantId": "v_94b95b4b9f7f"
+      }
+    ],
+    "reuseCount": 11
+  },
+  "reuseGuidance": "Place below a news listing. Prefer links mode for static listings imported from the source site."
+}

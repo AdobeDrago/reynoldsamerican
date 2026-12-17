@@ -1,0 +1,74 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "description": "Columns mixing heading, image, text and CTA: text beside a photo, stacked image cards, captioned photo with a statistic, narrow image left of a statement, or an edge-to-edge image + text panel.",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image + text + link",
+    "purpose": "pair text and calls to action with photos in a fixed column layout"
+  },
+  "contentPattern": {
+    "structure": "Each row is a set of columns; each cell holds any of heading, image, text and a link (rendered as a button). An image-only cell becomes a media column. With captioned-image, the paragraph right after an image is its caption",
+    "rows": [
+      "column | column (| column ...)"
+    ]
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "captioned-image",
+      "label": "Captioned Image"
+    },
+    {
+      "class": "image-left-narrow",
+      "label": "Image Left Narrow"
+    },
+    {
+      "class": "text-panel",
+      "label": "Text Panel"
+    },
+    {
+      "class": "media-split",
+      "label": "Media Split"
+    }
+  ],
+  "memberVariantIds": [
+    "v_3ec449357d8a",
+    "v_25edc5bacec6",
+    "v_85a2d9cb4344",
+    "v_8fdf23fbd197",
+    "v_f3ff0250769d"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/careers/",
+      "https://www.reynoldsamerican.com/environment/",
+      "https://www.reynoldsamerican.com/esg-reports/",
+      "https://www.reynoldsamerican.com/growing-a-smokeless-america/",
+      "https://www.reynoldsamerican.com/growing-tomorrow/",
+      "https://www.reynoldsamerican.com/our-commitment-to-underage-access-prevention/",
+      "https://www.reynoldsamerican.com/our-history/",
+      "https://www.reynoldsamerican.com/responsible-marketing/",
+      "https://www.reynoldsamerican.com/responsible-nicotine-regulation/",
+      "https://www.reynoldsamerican.com/retailer-compliance/",
+      "https://www.reynoldsamerican.com/reynolds-foundation/",
+      "https://www.reynoldsamerican.com/santa-fe-foundation/",
+      "https://www.reynoldsamerican.com/societal-impact/",
+      "https://www.reynoldsamerican.com/the-latest-facts/",
+      "https://www.reynoldsamerican.com/world-class-science/",
+      "https://www.reynoldsamerican.com/",
+      "https://www.reynoldsamerican.com/contact/",
+      "https://www.reynoldsamerican.com/media-center/",
+      "https://www.reynoldsamerican.com/product-stewardship/"
+    ],
+    "reuseCount": 19
+  },
+  "reuseGuidance": "Default for text + image + CTA columns. Use text-panel for a 50/50 photo and solid text panel, image-left-narrow for a narrow photo beside a statement, captioned-image when a photo carries a source caption, dark for centred text tiles. For a statement beside a text panel without imagery use columns-intro."
+}

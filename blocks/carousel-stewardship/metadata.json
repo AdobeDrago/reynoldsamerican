@@ -1,0 +1,38 @@
+{
+  "variantName": "carousel-stewardship",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text",
+    "purpose": "Product stewardship slideshow: image beside a text panel, one slide at a time, with a slide counter (1 - 3) and arrow controls"
+  },
+  "contentPattern": {
+    "structure": "one row per slide: image | text",
+    "rows": [
+      {
+        "name": "slide",
+        "repeat": true,
+        "cells": [
+          "image",
+          "text"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_5010bbed2004",
+    "v_f3ff0250769d"
+  ],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/product-stewardship/"
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for a small set (2-5) of image + statement slides navigated with a counter bar and arrows. The source page renders the counter bar and the slides as two DOM regions; author them together in this one block (the slides should not also be authored as columns-media)."
+}

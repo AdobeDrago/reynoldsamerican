@@ -1,0 +1,42 @@
+{
+  "variantName": "cards-image-overlay",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + image",
+    "purpose": "Photo tiles with the title overlaid at the bottom of the image"
+  },
+  "contentPattern": {
+    "structure": "cell 1 = image; cell 2 = title (text or heading, optionally a single link that makes the whole tile clickable)",
+    "rows": "one row per tile (3 per desktop row)",
+    "cells": [
+      "image",
+      "title"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_54a75dd8798e"
+  ],
+  "variants": [
+    {
+      "variantId": "v_54a75dd8798e",
+      "option": null,
+      "description": "text + image"
+    }
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/santa-fe-foundation/",
+        "variantId": "v_54a75dd8798e"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for image-led grids where only a short title sits over the photo. For tiles with body text below the image use the base cards block; for people with name and role use cards-leadership."
+}

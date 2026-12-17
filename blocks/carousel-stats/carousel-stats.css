@@ -1,0 +1,137 @@
+/* carousel-stats: centred stat slider on a light-blue band (source: .tc-hero-slider) */
+
+/* the visible band is two 5% brand-blue layers: the source section plus the slider itself */
+.carousel-stats-wrapper {
+  background-color: rgb(0 79 159 / 5%);
+}
+
+.carousel-stats {
+  background-color: rgb(0 79 159 / 5%);
+  color: rgb(0 0 0);
+  font-family: Aeroport, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* source .container: 1296px content column, 18.5px side inset on mobile */
+.carousel-stats .carousel-stats-viewport,
+.carousel-stats .carousel-stats-controls {
+  margin-inline: max(18.5px, calc((100% - 1296px) / 2));
+}
+
+.carousel-stats .carousel-stats-viewport {
+  overflow: hidden;
+  padding-top: 50px;
+}
+
+.carousel-stats .carousel-stats-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-stats .carousel-stats-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.carousel-stats .carousel-stats-value,
+.carousel-stats .carousel-stats-text {
+  margin: 0;
+  text-align: center;
+}
+
+.carousel-stats .carousel-stats-value {
+  color: rgb(0 177 235);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 68px;
+  letter-spacing: -2px;
+}
+
+.carousel-stats .carousel-stats-text {
+  color: rgb(14 43 99);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 51px;
+  letter-spacing: -1.36px;
+}
+
+.carousel-stats .carousel-stats-value *,
+.carousel-stats .carousel-stats-text * {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.carousel-stats .carousel-stats-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  height: 16px; /* dot row; the 19px arrows overhang it as on the source */
+  margin-top: 50px;
+  padding-bottom: 45px;
+}
+
+.carousel-stats .carousel-stats-dots {
+  display: flex;
+  gap: 20px;
+}
+
+.carousel-stats .carousel-stats-prev,
+.carousel-stats .carousel-stats-next {
+  display: block;
+  width: 12px;
+  height: 19px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-stats .carousel-stats-prev::before,
+.carousel-stats .carousel-stats-next::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: no-repeat center / 12px 19px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 19'%3E%3Cpath d='M10.5 1.5 2.5 9.5l8 8' fill='none' stroke='%23729eca' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+.carousel-stats .carousel-stats-next::before {
+  transform: scaleX(-1);
+}
+
+.carousel-stats .carousel-stats-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(203 214 226);
+  color: rgb(0 0 0 / 0%);
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.carousel-stats .carousel-stats-dot[aria-current="true"] {
+  background-color: rgb(0 79 159);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-stats .carousel-stats-track {
+    transition: transform 0.5s ease;
+  }
+}

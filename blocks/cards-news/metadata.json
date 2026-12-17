@@ -1,0 +1,601 @@
+{
+  "variantName": "cards-news",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading",
+    "purpose": "News teaser grid (image, date, read time, linked headline) linking to article pages"
+  },
+  "contentPattern": {
+    "structure": "cell 1 = image; cell 2 = date; cell 3 = read time; cell 4 = headline linked to the article (plain link or heading). Image and meta cells are optional",
+    "rows": "one row per article (4 per desktop row)",
+    "cells": [
+      "image",
+      "date",
+      "read time",
+      "linked title"
+    ]
+  },
+  "options": [
+    {
+      "class": "text-list",
+      "label": "Text List"
+    },
+    {
+      "class": "featured-first",
+      "label": "Featured First"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0843861854c6",
+    "v_f6a53cb10511",
+    "v_a072605e7bd9"
+  ],
+  "variants": [
+    {
+      "variantId": "v_0843861854c6",
+      "option": null,
+      "description": "link + image + heading"
+    },
+    {
+      "variantId": "v_f6a53cb10511",
+      "option": "text-list",
+      "description": "text + link"
+    },
+    {
+      "variantId": "v_a072605e7bd9",
+      "option": "featured-first",
+      "description": "link + image + heading"
+    }
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/driving-progress-on-our-esg-goals/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/how-value-based-leaders-empower-teams-and-strengthen-businesses/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/building-a-smokeless-world/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/features/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/for-the-record/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-a-smokeless-america/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-careers/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-community/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-innovation/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-performance/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/growing-responsibly/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/people-culture/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/press-releases/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news-category/sustainability/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/american-snuff-company-grows-clarksville-workforce/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/american-snuff-company-memphis-pas-2060-carbon-neutrality-declaration-of-achievement/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement-2/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/american-snuff-company-pas-qualifying-explanation-statement-declaration-of-achievement/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/american-snuff-company-taylor-brothers-pas-2060-carbon-neutrality-declaration-of-achievement/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/bat-working-on-potential-covid-19-vaccine-through-us-bio-tech-subsidiary/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/big-brothers-big-sisters-bowl-for-kids-sake/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/ceo-david-waterfield-discusses-reynolds-next-chapter-in-custom-content-from-wsj/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/driving-progress-on-our-esg-goals/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/empowering-responsible-vapor-product-disposal/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/fda-accepts-and-files-modified-risk-tobacco-product-applications-for-camel-snus/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/forsyth-tech-reynolds-american-launch-future-ready-workforce-alliance/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/fortune-brand-studio-interview-the-global-bat-group-leads-the-charge-for-a-smokeless-world/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/fostering-transparent-collaboration-to-reduce-tobacco-harm/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/growing-tomorrow-reynolds-american-commits-to-invest-3-2-billion-by-2030-to-grow-u-s-manufacturing-and-innovation/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/growth-momentum-continues-reynolds-adds-200-manufacturing-positions-to-power-smokeless-transformation/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/how-reynolds-is-growing-the-triads-manufacturing-workforce/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/how-the-reynolds-american-organization-is-tackling-butt-litter/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/how-value-based-leaders-empower-teams-and-strengthen-businesses/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/leading-side-by-side-a-modern-approach-to-leadership-in-changing-times/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/mayoral-proclamation-historic-marker-dedication-recognize-r-j-reynolds-tobacco-company-150th-anniversary/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/new-research-supports-the-role-of-smokeless-product-alternatives-in-tobacco-harm-reduction/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/news-brief-bat-named-in-dow-jones-sustainability-index-for-19th-consecutive-year/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/news-brief-bat-progresses-covid-19-candidate-vaccine-into-phase-i-human-clinical-trials/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/news-brief-bat-recognized-as-a-climate-leader-by-the-financial-times/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/news-brief-bat-unveils-ambitious-new-environmental-targets-in-2020-esg-report/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/our-unwavering-commitment-to-underage-access-prevention/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/planting-trees-for-a-better-tomorrow/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/podcast-collaborative-efforts-drive-decrease-in-underage-tobacco-use/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-clears-u-s-antitrust-hurdle/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/proposed-bat-acquisition-of-rai-gains-japan-antitrust-approval/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-clarksville-tn-site/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/public-stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification-at-whitaker-park-site/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-finalizes-donation-of-whitaker-park-to-local-redevelopment-group/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-company-submits-modified-risk-tobacco-product-applications-for-camel-snus/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-tobacco-makes-significant-step-on-tobacco-harm-reduction-fda-to-continue-its-evaluation-on-modified-risk-claims-for-camel-snus/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-announces-velo-expanding-emerging-modern-oral-portfolio-and-choice-for-adult-tobacco-consumers/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-completes-pmta-submission-for-age-gated-vuse-pro-e-cigarette-platform/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/r-j-reynolds-vapor-company-expands-portfolio-with-introduction-of-sensa-a-zero-nicotine-option-for-adult-tobacco-and-vapor-consumers/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-board-declares-quarterly-cash-dividend-susan-cameron-elected-non-executive-chairman/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-continues-positive-business-momentum-in-the-first-quarter-of-2017/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-post-acquisition-leadership-team-announced/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-reports-strong-growth-in-fourth-quarter-and-full-year-2016-earnings/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-shareholders-approve-proposals-in-connection-with-proposed-acquisition-by-bat/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-to-release-1q17-results-on-may-3/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/rai-to-release-4q16-results-on-feb-9/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reducing-emissions-in-operations/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-and-its-employees-donated-13-million-to-nonprofits-in-2016/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-announced-as-a-sponsor-of-truage/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-announces-entry-into-merger-agreement-with-british-american-tobacco/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-celebrates-families-with-announcement-of-new-parental-leave-policy/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-companies-file-complaint-challenging-pmta-rule/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-employees-commemorate-150th-anniversary-by-sealing-time-capsule-in-tobaccoville-nc/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-expands-manufacturing-workforce-at-american-snuff-company-in-clarksville/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-featured-in-politico-focus-when-tradition-meets-transformation/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-foundation-answers-call-to-support-american-red-cross-efforts-in-texas/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-appointment-of-wade-huckabee-as-svp-strategy-transformation/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-changes-in-u-s-manufacturing-operations/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-notice-of-special-meeting-of-shareholders/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-announces-site-operations-expansion-at-asc-clarksville-facility/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-certified-as-a-great-place-to-work/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-executive-aaron-gwinner-wins-2021-cio-of-the-year-orbie-award/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-lauded-as-elite-8-top-category-winner-as-part-of-achievers-50-most-engaged-workplaces-in-north-america/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-named-as-one-of-the-best-workplaces-for-manufacturing-production-by-fortune-magazine/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-progresses-on-esg-journey-by-transitioning-to-hybrid-and-electric-vehicle-fleet/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-inc-submits-premarket-tobacco-product-application-for-vuse-products/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-launch-of-3-2b-investment-in-future-ready-u-s-manufacturing-and-american-jobs-in-sponsored-content-from-semafor/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-named-a-2026-gold-employer-on-the-where-you-work-matters-list/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-organization-announces-appointment-of-dawn-marie-hutchinson-as-chief-information-officer/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-organization-collaborates-with-second-harvest-food-bank-and-happy-dirt-to-improve-food-insecurity-and-promote-farmer-livelihood/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-supports-expansion-of-fresh-food-access-and-farmer-livelihood-efforts-in-north-carolina/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-announces-key-senior-leadership-appointments/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-announces-plans-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-announces-senior-leadership-appointments/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-announces-two-senior-leadership-appointments/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-breaks-ground-on-waterhub-facility-in-tobaccoville-n-c/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-completes-2020-pmta-submissions-with-vuse-alto-e-cigarette-applications/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-executive-aaron-gwinner-named-consumer-goods-technology-cio-of-the-year/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-executive-bernd-meyer-named-business-intelligence-group-sustainability-award-recipient/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-executive-wade-huckabee-named-2025-visionary-by-consumer-goods-technology/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-facilities-earn-alliance-for-water-stewardship-certification/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-files-lawsuit-in-california-to-protect-its-lawful-non-menthol-products/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-named-recipient-of-seal-business-sustainability-award-for-advanced-water-recycling-facility-at-tobaccoville-n-c-plant/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-opens-advanced-water-recycling-facility-tobaccoville/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-partners-with-custom-content-from-wsj-to-spotlight-innovation-and-sustainability/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-response-to-senator-wydens-request-for-comment/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-response-to-senators-request-for-comment/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-submits-comment-on-fda-draft-guidance-for-flavored-ends/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-submits-first-velo-dissolvable-nicotine-lozenge-premarket-tobacco-product-applications/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-submits-second-and-third-complete-premarket-tobacco-product-applications/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/reynolds-tobaccoville-facility-earns-alliance-for-water-stewardship-certification/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-announces-major-recycling-milestone/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/santa-fe-natural-tobacco-company-donation-supports-establishment-of-hurricane-relief-partnership-for-carolina-sustainable-farms/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/second-year-in-a-row-reynolds-american-certified-as-a-great-place-to-work/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/stakeholder-announcement-reynolds-pursuing-alliance-for-water-stewardship-certification/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/supporting-u-s-tobacco-farmers-to-thrive/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/sustainable-farming-for-u-s-tobacco-farmers/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/the-path-to-tobacco-harm-reduction/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/trade-marketing-team-helping-those-in-need/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/urgent-voluntary-product-recall-of-vuse-vibe-power-units/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/velo-pouch-premarket-tobacco-applications-submitted-to-fda-for-review-by-reynolds/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/news/vuse-premarket-tobacco-product-application-filed-for-substantive-review-by-the-fda/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/our-unwavering-commitment-to-underage-access-prevention/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/reynolds-american-inc-publishes-opinion-piece-in-washington-post-on-solutions-to-building-a-smokeless-world/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/reynolds-packaging-team-featured-for-sustainable-innovation-in-packaging-digest/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/sustained-and-lasting-changes-to-adult-consumer-behavior-offer-the-greatest-hope-for-making-cigarettes-obsolete/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/the-path-to-tobacco-harm-reduction/",
+        "variantId": "v_0843861854c6"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/building-brands/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/careers/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/media/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/our-stories/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/reducing-harm/",
+        "variantId": "v_f6a53cb10511"
+      },
+      {
+        "url": "https://www.reynoldsamerican.com/media-center/",
+        "variantId": "v_a072605e7bd9"
+      }
+    ],
+    "reuseCount": 135
+  },
+  "reuseGuidance": "Use for static news teaser lists. Add text-list for a compact date + headline list (images hidden), featured-first to show the first article large beside a 2x2 grid. For a sliding news strip use carousel-news."
+}
