@@ -37,7 +37,13 @@ function decorateNews(block) {
     return el('li', { class: 'news-slide' }, el('article', {}, media, meta, h3));
   });
 
-  const track = el('ul', { class: 'news-track' }, ...slides);
+  const clones = slides.map((s) => {
+    const c = s.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    return c;
+  });
+  const track = el('ul', { class: 'news-track' }, ...slides, ...clones);
   const viewport = el('div', { class: 'news-viewport' }, track);
   const prev = el('button', { type: 'button', class: 'news-prev', 'aria-label': 'Previous slide' });
   const next = el('button', { type: 'button', class: 'news-next', 'aria-label': 'Next slide' });
@@ -45,22 +51,91 @@ function decorateNews(block) {
   slides.forEach((_, i) => dots.append(el('button', { type: 'button', 'aria-label': `Go to slide ${i + 1}` })));
   viewport.append(dots);
 
+  const count = slides.length;
   let index = 0;
-  const go = (i) => {
-    index = Math.max(0, Math.min(slides.length - 1, i));
+  const setPos = (pos, animate = true) => {
     const step = slides[0].getBoundingClientRect().width + 20;
-    track.style.transform = index ? `translateX(${-index * step}px)` : '';
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = pos ? `translateX(${-pos * step}px)` : '';
+    const active = ((pos % count) + count) % count;
     [...dots.children].forEach((d, n) => {
-      if (n === index) d.setAttribute('aria-current', 'true');
+      if (n === active) d.setAttribute('aria-current', 'true');
       else d.removeAttribute('aria-current');
     });
   };
+  const go = (i, animate = true) => {
+    if (i < 0) {
+      setPos(count, false);
+      // force layout so the transition back to count - 1 animates smoothly
+      track.getBoundingClientRect();
+      index = count - 1;
+      setPos(index, animate);
+      return;
+    }
+    if (i > count) {
+      setPos(0, false);
+      track.getBoundingClientRect();
+      index = 1;
+      setPos(index, animate);
+      return;
+    }
+    index = i;
+    setPos(index, animate);
+  };
+  track.addEventListener('transitionend', () => {
+    if (index >= count) {
+      index = 0;
+      setPos(0, false);
+    }
+  });
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
   [...dots.children].forEach((d, n) => d.addEventListener('click', () => go(n)));
-  go(0);
+  let startX = null;
+  let baseX = 0;
+  let dx = 0;
+  let swiped = false;
+  viewport.addEventListener('dragstart', (e) => e.preventDefault());
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.news-dots')) return;
+    startX = e.clientX;
+    dx = 0;
+    swiped = false;
+    baseX = index * (slides[0].getBoundingClientRect().width + 20);
+    track.style.transition = 'none';
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove', (e) => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) swiped = true;
+    track.style.transform = `translateX(${-baseX + dx}px)`;
+  });
+  const endDrag = (e) => {
+    if (startX === null) return;
+    startX = null;
+    viewport.classList.remove('dragging');
+    if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+    if (Math.abs(dx) >= 40) {
+      go(dx < 0 ? index + 1 : index - 1);
+    } else {
+      setPos(index, true);
+    }
+    dx = 0;
+  };
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('click', (e) => {
+    if (swiped) {
+      e.preventDefault();
+      swiped = false;
+    }
+  }, true);
+  window.addEventListener('resize', () => setPos(index % count, false));
+  go(0, false);
   // freeze hook for the parity harness (carousels: ["hook"])
-  window.freezeCarousels = () => go(0);
+  window.freezeCarousels = () => go(0, false);
 
   block.replaceChildren(el('div', { class: 'news-slider' }, prev, next, viewport));
 }

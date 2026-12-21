@@ -12,6 +12,15 @@
  * governing permissions and limitations under the License.
  */
 
+/*
+ * Breakpoints (documentation only; CSS custom properties cannot hold media query values,
+ * so blocks repeat these values in their own @media rules)
+ * Mobile:  < 600px
+ * Tablet:  600px to 899px
+ * Desktop: >= 900px
+ * Header:  < 1150px uses the hamburger nav (header only, see blocks/header/header.css)
+ */
+
 :root {
   /* colors */
   --background-color: #fff;
@@ -415,6 +424,12 @@ main .section.news h2 {
 }
 
 main .section.news h2 a:any-link {
+  color: #0e2b63;
+}
+
+main .section.news p {
+  margin: 0.5rem 0 0;
+  font: 400 16px/1.5 var(--body-font-family);
   color: #0e2b63;
 }
 
