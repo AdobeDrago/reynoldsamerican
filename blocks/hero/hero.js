@@ -5,6 +5,7 @@
  *   Height   | 575px     (min-height)
  *   Overlay  | 0.6       (dim layer opacity; omitted = no dim layer)
  *   Link     | /path     (the whole hero becomes one link)
+ *   Video    | /clip.mp4 (autoplaying background video; image row becomes poster)
  * Variants: `cover` (background image, centred text), `banner` (see hero.css).
  * @param {Element} block The hero block element
  */
@@ -12,23 +13,40 @@ export default function decorate(block) {
   const rows = [...block.children];
   const options = {};
   let picture;
+  let videoUrl;
   let content;
   rows.forEach((row) => {
     const cells = [...row.children];
     const key = cells.length === 2 ? cells[0].textContent.trim().toLowerCase() : '';
-    if (['position', 'height', 'overlay', 'link'].includes(key)) {
-      options[key] = key === 'link' ? (cells[1].querySelector('a')?.getAttribute('href') || cells[1].textContent.trim()) : cells[1].textContent.trim();
+    if (['position', 'height', 'overlay', 'link', 'video'].includes(key)) {
+      options[key] = ['link', 'video'].includes(key)
+        ? (cells[1].querySelector('a')?.getAttribute('href') || cells[1].textContent.trim())
+        : cells[1].textContent.trim();
+    } else if (!videoUrl && !row.querySelector('h1, h2, h3') && row.querySelector('a[href$=".mp4"], a[href$=".webm"]')) {
+      videoUrl = row.querySelector('a[href$=".mp4"], a[href$=".webm"]').getAttribute('href');
     } else if (!picture && row.querySelector('img') && !row.querySelector('h1, h2, h3')) {
       picture = row;
     } else if (!content) {
       content = cells.length === 1 ? cells[0] : row;
     }
   });
+  videoUrl = options.video || videoUrl;
 
   const media = document.createElement('div');
   media.className = 'hero-media';
-  if (picture) {
-    const img = picture.querySelector('img');
+  const img = picture?.querySelector('img');
+  if (videoUrl) {
+    const video = document.createElement('video');
+    video.src = videoUrl;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    if (img) video.poster = img.currentSrc || img.src;
+    if (options.position) video.style.objectPosition = options.position;
+    media.append(video);
+  } else if (img) {
     // background-image on a layer, as on the source (no <img> element in the painted output)
     media.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     media.setAttribute('role', 'img');

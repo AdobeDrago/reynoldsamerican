@@ -1,7 +1,7 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 1150px)');
 const IMG = `${window.hlx.codeBasePath}/images`;
 
 function el(tag, attrs = {}, ...children) {
@@ -94,14 +94,25 @@ export default async function decorate(block) {
     hamburger.setAttribute('aria-expanded', open ? 'false' : 'true');
     hamburger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     block.classList.toggle('header-menu-open', !open);
+    if (open) closeAll(nav);
   });
 
+  document.addEventListener('click', (e) => {
+    if (!block.contains(e.target)) closeAll(nav);
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.code === 'Escape') closeAll(nav);
+    if (e.code === 'Escape') {
+      closeAll(nav);
+      block.classList.remove('header-menu-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+    }
   });
   isDesktop.addEventListener('change', () => {
+    closeAll(nav);
     block.classList.remove('header-menu-open');
     hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open menu');
   });
 
   const main = el(

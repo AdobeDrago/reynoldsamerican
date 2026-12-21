@@ -30,7 +30,7 @@
 
 /* pillars: icon, heading and short text in a centred row (values measured on reynoldsamerican.com) */
 .cards.pillars {
-  padding: 70px 5% 60px;
+  padding: 70px 0 60px;
   background-color: #eaebec;
 }
 
@@ -38,6 +38,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  width: min(1550px, 90%);
+  margin: 0 auto;
   gap: 32px 64px;
 }
 
@@ -45,7 +47,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: calc(20% - 51.2px);
+  width: calc((100% - 16rem) / 5);
   max-width: 289px;
   border: 0;
   background: none;
@@ -63,8 +65,9 @@
 
 .cards.pillars > ul > li img {
   display: block;
-  width: 170px;
-  max-width: 100%;
+  width: auto;
+  max-width: 170px;
+  max-height: 136px;
   aspect-ratio: auto;
   margin: 0 0 10px;
 }
@@ -87,6 +90,18 @@
   text-decoration: underline;
 }
 
+@media (width <= 1150px) {
+  .cards.pillars > ul > li {
+    width: calc((100% - 8rem) / 3);
+  }
+}
+
+@media (width < 768px) {
+  .cards.pillars > ul > li {
+    width: 100%;
+  }
+}
+
 /* news: article carousel (values measured on reynoldsamerican.com) */
 .cards.news .news-slider {
   position: relative;
@@ -97,6 +112,13 @@
   z-index: 1;
   padding: 20px 0;
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.cards.news .news-viewport.dragging {
+  cursor: grabbing;
 }
 
 .cards.news .news-track {
@@ -193,6 +215,11 @@
   color: #fff;
 }
 
+.cards.news .news-more a:hover {
+  color: #0a7aff;
+  text-decoration: none;
+}
+
 .cards.news .news-icon-arrow {
   display: inline-block;
   width: 12.5px;
@@ -243,20 +270,42 @@
   border: 0;
   border-radius: 50%;
   background-color: rgb(0 0 0 / 50%);
-  transform: translateY(-25px);
+  background-position: 50% 50%;
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  transform: translateY(-50%);
+  transition: background-color 0.3s ease;
   cursor: pointer;
+}
+
+.cards.news .news-prev:hover,
+.cards.news .news-next:hover {
+  background-color: rgb(0 0 0 / 80%);
 }
 
 .cards.news .news-prev {
   left: -50px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M10.5 3 5.5 8l5 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 }
 
 .cards.news .news-next {
   right: -50px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5.5 3 10.5 8l-5 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 }
 
-/* arrows measured at 1440, not rendered at 1280; the switch point between them is not measured */
-@media (width >= 1440px) {
+@media (width < 900px) {
+  .cards.news .news-slide {
+    width: calc((100% - 20px) / 2);
+  }
+}
+
+@media (width < 600px) {
+  .cards.news .news-slide {
+    width: 100%;
+  }
+}
+
+@media (width >= 1320px) {
   .cards.news .news-prev,
   .cards.news .news-next {
     display: flex;
