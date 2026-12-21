@@ -440,6 +440,10 @@ main .section.dark p {
   color: #fff;
 }
 
+main .section.dark:has(+ .columns-intro-container) {
+  margin-bottom: 0;
+}
+
 /* general content: inner-page body sections (.general-content on live) */
 main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper {
   width: min(1550px, 90%);
@@ -493,6 +497,50 @@ main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-cont
   display: block;
   width: 100%;
   height: auto;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper h6 {
+  margin: 0 0 24px;
+  font: 700 10.72px/1.5 var(--body-font-family);
+  color: #000;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper h6:last-child {
+  margin-bottom: 0;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper:has(> h6) {
+  padding: 50px 0;
+}
+
+main > .section.light-grey > .default-content-wrapper {
+  padding: 50px 0;
+}
+
+main > .section.light-grey:has(+ .section.light-grey) {
+  margin-bottom: 20px;
+}
+
+main > .section.light-grey > .default-content-wrapper:has(> h2 + p > picture) h2 {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+main > .section.light-grey > .default-content-wrapper p:has(> picture) {
+  margin: 0;
+}
+
+main > .section.light-grey > .default-content-wrapper p:has(> picture) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 900px) {
+  main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper:has(> h6),
+  main > .section.light-grey > .default-content-wrapper {
+    padding: 86px 0;
+  }
 }
 
 @media (width <= 1500px) {
@@ -560,4 +608,43 @@ main > .section.rule {
   border-top: 1px solid #9a9a9a;
   border-bottom: 1px solid #eee;
   overflow: hidden;
+}
+
+/* media-center: contact CTA, featured news, category dividers, FAQ on white */
+main > .section.cards-highlight-container:has(.cards-highlight.contact),
+main > .section.cards-news-container:has(.cards-news.featured-first) {
+  padding: 50px 0;
+}
+
+main > .section.cards-highlight-container:has(.cards-highlight.contact) > .default-content-wrapper,
+main > .section.cards-news-container:has(.cards-news.featured-first) > .default-content-wrapper {
+  box-sizing: border-box;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main > .section.cards-highlight-container:has(.cards-highlight.contact) > .default-content-wrapper h2,
+main > .section.cards-news-container:has(.cards-news.featured-first) > .default-content-wrapper h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #0e2b63;
+}
+
+main > .section.carousel-news-container:not(.news)::after {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  max-width: 1260px;
+  height: 1px;
+  margin: 10px auto 0;
+  border: 0;
+  border-top: 1px solid #0e2b63;
+}
+
+main > .section.light-grey.accordion-faq-container {
+  margin-bottom: 0;
+  padding: 50px 0;
+  background-color: var(--background-color);
 }

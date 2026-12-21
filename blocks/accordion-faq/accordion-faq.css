@@ -1,7 +1,7 @@
 /* accordion-faq: one question bar per block; consecutive blocks stack into one accordion */
 .accordion-faq {
   box-sizing: border-box;
-  width: 81%;
+  width: min(1550px, 90%);
   margin: 0 auto 2px;
   padding: 10px 20px;
   background-color: var(--light-color);
@@ -65,7 +65,7 @@
   width: 24px;
   height: 24px;
   box-sizing: border-box;
-  border: 1.5px solid var(--dark-color);
+  border: 2px solid var(--dark-color);
   border-radius: 50%;
   opacity: 0.7;
 }
@@ -76,30 +76,50 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 70%;
-  height: 1.5px;
   background-color: var(--dark-color);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.accordion-faq .accordion-faq-item-icon::before {
+  width: 70%;
+  height: 2px;
+  opacity: 1;
 }
 
 .accordion-faq .accordion-faq-item-icon::after {
+  width: 2px;
+  height: 70%;
+}
+
+.accordion-faq details[open] .accordion-faq-item-icon {
+  opacity: 1;
+}
+
+.accordion-faq details[open] .accordion-faq-item-icon::before,
+.accordion-faq details[open] .accordion-faq-item-icon::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.accordion-faq details[open] .accordion-faq-item-icon::after {
-  transform: translate(-50%, -50%) rotate(0);
+.accordion-faq details[open] .accordion-faq-item-icon::before {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .accordion-faq .accordion-faq-item-icon,
+  .accordion-faq .accordion-faq-item-icon::before,
   .accordion-faq .accordion-faq-item-icon::after {
-    transition: transform 0.2s;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
   }
 }
 
 /* answer */
 .accordion-faq .accordion-faq-item-body {
-  font-size: 20px;
-  line-height: 32px;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 0 20px 20px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.15px;
   color: rgb(119 117 137);
 }
 
@@ -111,14 +131,15 @@
 .accordion-faq .accordion-faq-item-body ul,
 .accordion-faq .accordion-faq-item-body ol {
   font-family: var(--body-font-family);
-  font-size: 20px;
-  line-height: 32px;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   color: rgb(119 117 137);
 }
 
 .accordion-faq .accordion-faq-item-body a:any-link {
   color: var(--link-color);
-  font-size: 20px;
+  font-size: inherit;
   font-weight: 400;
   text-decoration: underline;
 }
@@ -149,5 +170,31 @@
     flex-basis: 32px;
     width: 32px;
     height: 32px;
+  }
+
+  .accordion-faq .accordion-faq-item-body {
+    padding: 0 30px 30px;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+  }
+}
+
+@media (width >= 1500px) {
+  .accordion-faq .accordion-faq-item-title h1,
+  .accordion-faq .accordion-faq-item-title h2,
+  .accordion-faq .accordion-faq-item-title h3,
+  .accordion-faq .accordion-faq-item-title h4,
+  .accordion-faq .accordion-faq-item-title h5,
+  .accordion-faq .accordion-faq-item-title h6,
+  .accordion-faq .accordion-faq-item-title p {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .accordion-faq .accordion-faq-item-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
   }
 }

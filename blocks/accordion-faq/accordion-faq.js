@@ -1,3 +1,52 @@
+function animateToggle(details, body) {
+  let anim = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  return (e) => {
+    if (reducedMotion.matches) return;
+    e.preventDefault();
+    if (anim) anim.cancel();
+
+    if (details.open) {
+      const startHeight = `${body.offsetHeight}px`;
+      anim = body.animate(
+        [
+          { height: startHeight, opacity: 1, marginTop: '20px' },
+          {
+            height: '0px',
+            opacity: 0,
+            marginTop: '0px',
+            paddingBottom: '0px',
+          },
+        ],
+        { duration: 350, easing: 'ease-in-out' },
+      );
+      anim.onfinish = () => {
+        details.open = false;
+        anim = null;
+      };
+    } else {
+      details.open = true;
+      const endHeight = `${body.offsetHeight}px`;
+      anim = body.animate(
+        [
+          {
+            height: '0px',
+            opacity: 0,
+            marginTop: '0px',
+            paddingBottom: '0px',
+          },
+          { height: endHeight, opacity: 1, marginTop: '20px' },
+        ],
+        { duration: 350, easing: 'ease-in-out' },
+      );
+      anim.onfinish = () => {
+        anim = null;
+      };
+    }
+  };
+}
+
 /**
  * accordion-faq: expandable question/answer bars.
  * Each row: question | answer. A row with only one cell becomes a question with no body.
@@ -23,6 +72,7 @@ export default function decorate(block) {
     body.className = 'accordion-faq-item-body';
     if (bodyCell) body.append(...bodyCell.childNodes);
 
+    summary.addEventListener('click', animateToggle(details, body));
     details.append(summary, body);
     return details;
   });
