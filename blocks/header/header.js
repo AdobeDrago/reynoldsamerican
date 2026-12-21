@@ -40,12 +40,34 @@ export default async function decorate(block) {
     else stock.textContent = quote.textContent.trim();
   }
   const search = el(
-    'div',
-    { class: 'header-search', 'aria-label': 'Click to Display Search' },
+    'button',
+    {
+      class: 'header-search', type: 'button', 'aria-expanded': 'false', 'aria-label': 'Open Search Bar',
+    },
     el('img', {
-      src: `${IMG}/SearchIcon.png`, alt: 'Open Search Bar', width: '22', height: '27',
+      src: `${IMG}/SearchIcon.png`, alt: '', width: '22', height: '27',
     }),
   );
+  const searchInput = el('input', {
+    type: 'search', name: 's', placeholder: 'Search...', 'aria-label': 'Search for',
+  });
+  const searchBar = el(
+    'div',
+    { class: 'header-search-bar' },
+    el(
+      'form',
+      {
+        class: 'header-search-form', action: '/search', method: 'get', role: 'search',
+      },
+      searchInput,
+      el('button', { type: 'submit' }, 'Search'),
+    ),
+  );
+  const closeSearch = () => {
+    block.classList.remove('header-search-open');
+    search.setAttribute('aria-expanded', 'false');
+    search.setAttribute('aria-label', 'Open Search Bar');
+  };
   const utility = el(
     'div',
     { class: 'header-utility' },
@@ -91,18 +113,35 @@ export default async function decorate(block) {
   }, el('span'));
   hamburger.addEventListener('click', () => {
     const open = hamburger.getAttribute('aria-expanded') === 'true';
+    closeSearch();
     hamburger.setAttribute('aria-expanded', open ? 'false' : 'true');
     hamburger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     block.classList.toggle('header-menu-open', !open);
     if (open) closeAll(nav);
   });
 
+  search.addEventListener('click', () => {
+    const open = search.getAttribute('aria-expanded') === 'true';
+    if (open) {
+      closeSearch();
+    } else {
+      block.classList.add('header-search-open');
+      search.setAttribute('aria-expanded', 'true');
+      search.setAttribute('aria-label', 'Close Search Bar');
+      searchInput.focus();
+    }
+  });
+
   document.addEventListener('click', (e) => {
-    if (!block.contains(e.target)) closeAll(nav);
+    if (!block.contains(e.target)) {
+      closeAll(nav);
+      closeSearch();
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Escape') {
       closeAll(nav);
+      closeSearch();
       block.classList.remove('header-menu-open');
       hamburger.setAttribute('aria-expanded', 'false');
       hamburger.setAttribute('aria-label', 'Open menu');
@@ -110,6 +149,7 @@ export default async function decorate(block) {
   });
   isDesktop.addEventListener('change', () => {
     closeAll(nav);
+    closeSearch();
     block.classList.remove('header-menu-open');
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.setAttribute('aria-label', 'Open menu');
@@ -122,5 +162,5 @@ export default async function decorate(block) {
   );
 
   block.textContent = '';
-  block.append(utility, main);
+  block.append(utility, main, searchBar);
 }

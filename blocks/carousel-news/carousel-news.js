@@ -76,7 +76,14 @@ export default function decorate(block) {
   const slides = [...block.children].map(buildSlide);
   if (!slides.length) return;
 
-  const track = el('ul', 'carousel-news-track', ...slides);
+  const clones = slides.map((s) => {
+    const c = s.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    return c;
+  });
+
+  const track = el('ul', 'carousel-news-track', ...slides, ...clones);
   track.setAttribute('tabindex', '0');
   track.setAttribute('aria-label', 'News articles');
   const viewport = el('div', 'carousel-news-viewport', track);
@@ -101,22 +108,43 @@ export default function decorate(block) {
     dots.append(dot);
   });
 
+  const count = slides.length;
   let index = 0;
-  const update = () => {
+  const setPos = (pos, animate = true) => {
+    const step = slides[0].getBoundingClientRect().width + 20;
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = pos ? `translateX(${-pos * step}px)` : '';
+    const active = ((pos % count) + count) % count;
     [...dots.children].forEach((d, n) => {
-      if (n === index) d.setAttribute('aria-current', 'true');
+      if (n === active) d.setAttribute('aria-current', 'true');
       else d.removeAttribute('aria-current');
     });
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    prev.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= maxScroll - 1;
   };
-  const go = (i) => {
-    index = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
-    update();
+  const go = (i, animate = true) => {
+    if (i < 0) {
+      setPos(count, false);
+      track.getBoundingClientRect();
+      index = count - 1;
+      setPos(index, animate);
+      return;
+    }
+    if (i > count) {
+      setPos(0, false);
+      track.getBoundingClientRect();
+      index = 1;
+      setPos(index, animate);
+      return;
+    }
+    index = i;
+    setPos(index, animate);
   };
 
+  track.addEventListener('transitionend', () => {
+    if (index >= count) {
+      index = 0;
+      setPos(0, false);
+    }
+  });
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
   [...dots.children].forEach((d, n) => d.addEventListener('click', () => go(n)));
@@ -124,20 +152,48 @@ export default function decorate(block) {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
   });
-  let raf;
-  track.addEventListener('scroll', () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const left = track.scrollLeft + slides[0].offsetLeft;
-      let nearest = 0;
-      slides.forEach((s, n) => {
-        const d = Math.abs(s.offsetLeft - left);
-        if (d < Math.abs(slides[nearest].offsetLeft - left)) nearest = n;
-      });
-      index = nearest;
-      update();
-    });
-  }, { passive: true });
+
+  let startX = null;
+  let baseX = 0;
+  let dx = 0;
+  let swiped = false;
+  viewport.addEventListener('dragstart', (e) => e.preventDefault());
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.carousel-news-dots')) return;
+    startX = e.clientX;
+    dx = 0;
+    swiped = false;
+    baseX = index * (slides[0].getBoundingClientRect().width + 20);
+    track.style.transition = 'none';
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove', (e) => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) swiped = true;
+    track.style.transform = `translateX(${-baseX + dx}px)`;
+  });
+  const endDrag = (e) => {
+    if (startX === null) return;
+    startX = null;
+    viewport.classList.remove('dragging');
+    if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+    if (Math.abs(dx) >= 40) {
+      go(dx < 0 ? index + 1 : index - 1);
+    } else {
+      setPos(index, true);
+    }
+    dx = 0;
+  };
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('click', (e) => {
+    if (swiped) {
+      e.preventDefault();
+      swiped = false;
+    }
+  }, true);
 
   optimizeImages(track);
   block.setAttribute('role', 'region');
@@ -147,7 +203,7 @@ export default function decorate(block) {
     nav.hidden = true;
     dots.hidden = true;
   }
-  update();
-  // the section is hidden while it loads: recompute arrow state once the track has a size
-  if (window.ResizeObserver) new ResizeObserver(update).observe(track);
+  window.addEventListener('resize', () => setPos(index % count, false));
+  go(0, false);
+  window.freezeCarousels = () => go(0, false);
 }
