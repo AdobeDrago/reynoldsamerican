@@ -321,6 +321,10 @@ main > .section:first-of-type {
   }
 }
 
+main .section.light-grey {
+  background-color: #f2f6fa;
+}
+
 /* section metadata */
 main .section.light,
 main .section.highlight {
@@ -367,7 +371,8 @@ main .section.explore {
 }
 
 main .section.explore::after,
-main .section.rainbow-bottom::after {
+main .section.rainbow-bottom::after,
+main .section.dark::after {
   position: absolute;
   left: 0;
   right: 0;
@@ -409,8 +414,117 @@ main .section.rainbow-bottom {
   padding-bottom: 10px;
 }
 
+/* dark: inner-page title banner (.smallhero on live) */
+main .section.dark {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 38px 0;
+  background-color: #0e2b63;
+  color: #fff;
+}
+
+main .section.dark > .default-content-wrapper {
+  width: min(1550px, 90%);
+  margin: 0 auto;
+}
+
+main .section.dark h1 {
+  margin: 0;
+  font: 700 clamp(2.3125rem, 1.97rem + 1.405vw, 3.375rem) / 1.088 var(--heading-font-family);
+  color: #fff;
+}
+
+main .section.dark p {
+  margin: 0.75rem 0 0;
+  font: 500 22px/24px var(--body-font-family);
+  color: #fff;
+}
+
+/* general content: inner-page body sections (.general-content on live) */
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper {
+  width: min(1550px, 90%);
+  margin: 0 auto;
+  padding: 0 0 50px;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper::after {
+  display: table;
+  clear: both;
+  content: '';
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper h2 {
+  margin: 0 0 0.75rem;
+  font: 700 clamp(1.5rem, 0.9429rem + 2.2857vw, 3rem) / 1 var(--heading-font-family);
+  color: #152c60;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper h3 {
+  margin: 20px 0;
+  font: 700 22px/1 var(--heading-font-family);
+  color: #0e2b63;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p {
+  margin: 0 0 1.5em;
+  font: 400 clamp(1rem, 0.8607rem + 0.5714vw, 1.375rem) / 1.5 var(--body-font-family);
+  color: #777589;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p strong {
+  font-weight: 600;
+  color: #0e2b63;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper ul {
+  padding: 0 0 0 17px;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper ul li {
+  font: 400 17px/28px var(--body-font-family);
+  color: #777589;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p:first-child:has(> picture) {
+  margin: 0 0 20px;
+}
+
+main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p:first-child:has(> picture) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width <= 1500px) {
+  main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p {
+    font-size: 19px;
+    line-height: 28px;
+  }
+}
+
+@media (width >= 600px) {
+  main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p:first-child:has(> picture) {
+    float: left;
+    width: min(500px, 100%);
+    margin: 0 20px 10px 0;
+  }
+}
+
+@media (width < 900px) {
+  main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper p {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.28px;
+  }
+
+  main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper ul {
+    margin-bottom: 25px;
+  }
+}
+
 /* news: centred 1200px band holding the article carousel */
-main > .section.news {
+main > .section.news,
+main > .section.carousel-news-container {
   position: relative;
   box-sizing: border-box;
   width: min(1200px, 90%);
@@ -418,16 +532,19 @@ main > .section.news {
   padding: 50px 20px;
 }
 
-main .section.news h2 {
+main .section.news h2,
+main .section.carousel-news-container > .default-content-wrapper h2 {
   margin: 0;
   font: 700 24px/36px var(--heading-font-family);
 }
 
-main .section.news h2 a:any-link {
+main .section.news h2 a:any-link,
+main .section.carousel-news-container > .default-content-wrapper h2 a:any-link {
   color: #0e2b63;
 }
 
-main .section.news p {
+main .section.news p,
+main .section.carousel-news-container > .default-content-wrapper p {
   margin: 0.5rem 0 0;
   font: 400 16px/1.5 var(--body-font-family);
   color: #0e2b63;

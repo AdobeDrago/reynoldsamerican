@@ -2,7 +2,7 @@
 .carousel-news {
   position: relative;
   box-sizing: border-box;
-  width: min(1160px, 90% - 40px);
+  width: 100%;
   margin: 0 auto;
   font: 400 16px/24px var(--body-font-family);
   color: #000;
@@ -13,28 +13,28 @@
   z-index: 1;
   padding: 20px 0;
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.carousel-news .carousel-news-viewport.dragging {
+  cursor: grabbing;
 }
 
 .carousel-news .carousel-news-track {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.carousel-news .carousel-news-track::-webkit-scrollbar {
-  display: none;
+  transition: transform 0.3s ease;
 }
 
 .carousel-news .carousel-news-slide {
   flex: 0 0 100%;
   min-width: 0;
-  scroll-snap-align: start;
 }
 
 /* card */
@@ -61,7 +61,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -119,7 +119,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 196px;
+  min-height: 196px;
   background-color: #0e2b63;
   text-align: center;
 }
@@ -154,8 +154,6 @@
   position: absolute;
   top: 50%;
   z-index: 10;
-  align-items: center;
-  justify-content: center;
   width: 50px;
   height: 50px;
   margin: 0;
@@ -163,48 +161,27 @@
   border: 0;
   border-radius: 50%;
   background-color: rgb(0 0 0 / 50%);
-  color: #fff;
-  transform: translateY(-25px);
+  background-position: 50% 50%;
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  transform: translateY(-50%);
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 
 .carousel-news .carousel-news-prev {
   left: -50px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'/></svg>");
 }
 
 .carousel-news .carousel-news-next {
   right: -50px;
-}
-
-.carousel-news .carousel-news-prev::before,
-.carousel-news .carousel-news-next::before {
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid currentcolor;
-  border-right: 2px solid currentcolor;
-  content: "";
-}
-
-.carousel-news .carousel-news-prev::before {
-  margin-left: 4px;
-  transform: rotate(-135deg);
-}
-
-.carousel-news .carousel-news-next::before {
-  margin-right: 4px;
-  transform: rotate(45deg);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'/></svg>");
 }
 
 .carousel-news .carousel-news-prev:hover,
 .carousel-news .carousel-news-next:hover {
   background-color: rgb(0 0 0 / 80%);
-}
-
-.carousel-news .carousel-news-prev:disabled,
-.carousel-news .carousel-news-next:disabled {
-  opacity: 0.35;
-  cursor: default;
 }
 
 /* pagination dots, overlaid on the slider's bottom padding */
@@ -247,14 +224,20 @@
   }
 }
 
+@media (width >= 600px) and (width < 900px) {
+  .carousel-news .carousel-news-slide {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
 @media (width >= 900px) {
   .carousel-news .carousel-news-slide {
     flex-basis: calc((100% - 40px) / 3);
   }
 }
 
-/* arrows measured at 1440 only; they sit outside the 1160px slider and need the side room */
-@media (width >= 1440px) {
+/* arrows sit outside the 1160px slider and need side room */
+@media (width >= 1320px) {
   .carousel-news .carousel-news-prev,
   .carousel-news .carousel-news-next {
     display: flex;
