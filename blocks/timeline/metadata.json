@@ -18,7 +18,7 @@
       "Entry row: one cell with a date heading (h4) and body paragraphs.",
       "Quote row: one cell holding a blockquote.",
       "Optional last cell on image, entry and quote rows: small | medium | large (item width).",
-      "Anchor row: one cell with only a #anchor link; becomes an intro jump link in the era legend."
+      "Each era gets an id from its name (e.g. #growth-expansion-progression) for the era-legend block."
     ],
     "structure": "Era row: one cell starting with a heading (h2/h3) such as \"1850 – 1918\", optionally followed by a paragraph with the era name (\"Growing America\"). Starts a new era. Image row: image | caption. Entry row: one cell with a date heading (h4) and body paragraphs. Quote row: one cell holding a blockquote"
   },
@@ -26,10 +26,6 @@
     {
       "class": "pager",
       "label": "Pager"
-    },
-    {
-      "class": "era-legend",
-      "label": "Era Legend"
     }
   ],
   "memberVariantIds": [
@@ -46,5 +42,5 @@
     ],
     "reuseCount": 1
   },
-  "reuseGuidance": "Use on the history page. Add `pager` for a per-era slider with prev/next arrows, and `era-legend` for the sticky era jump links; the source page uses both (merged pager and legend variants)."
+  "reuseGuidance": "Use on the history page. Add `pager` for a per-era slider with prev/next arrows. For the sticky era jump links, add an `era-legend` block in its own section under the title band."
 }

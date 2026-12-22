@@ -8,14 +8,14 @@ export function videoEmbedUrl(href) {
   } catch {
     return null;
   }
-  const host = url.hostname.replace(/^www\./, '');
-  if (host.endsWith('vimeo.com')) {
+  const host = url.hostname;
+  if (/(^|\.)vimeo\.com$/.test(host)) {
     const m = url.pathname.match(/(?:\/video)?\/(\d+)(?:\/([0-9a-f]+))?/);
     if (!m) return null;
     const hash = m[2] || url.searchParams.get('h');
     return `https://player.vimeo.com/video/${m[1]}?${hash ? `h=${hash}&` : ''}dnt=1&autoplay=1`;
   }
-  if (host === 'youtu.be' || host.endsWith('youtube.com')) {
+  if (host === 'youtu.be' || /(^|\.)youtube\.com$/.test(host)) {
     const id = url.searchParams.get('v') || (host === 'youtu.be' ? url.pathname.slice(1) : url.pathname.split('/').pop());
     return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1` : null;
   }
@@ -23,10 +23,10 @@ export function videoEmbedUrl(href) {
 }
 
 let dialog;
+let styles;
 
 function getDialog() {
   if (dialog) return dialog;
-  loadCSS(`${window.hlx.codeBasePath}/styles/media-modal.css`);
   dialog = document.createElement('dialog');
   dialog.className = 'media-modal';
   const close = document.createElement('button');
@@ -47,7 +47,10 @@ function getDialog() {
 }
 
 /** Opens a video (Vimeo/YouTube link) or an image (URL, picture or img) in a modal. */
-export function openMediaModal({ video, image, title = '' }) {
+export async function openMediaModal({ video, image, title = '' }) {
+  // styles first, so the first open never shows an unstyled dialog
+  styles = styles || loadCSS(`${window.hlx.codeBasePath}/styles/media-modal.css`);
+  await styles;
   const modal = getDialog();
   const body = modal.querySelector('.media-modal-body');
   const src = video && videoEmbedUrl(video);

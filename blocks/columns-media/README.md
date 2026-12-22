@@ -16,7 +16,7 @@ Single block table. Content: Each row is a set of columns; each cell holds any o
 | Captioned Image | `captioned-image` |
 | Image Left Narrow | `image-left-narrow` |
 | Text Panel | `text-panel` |
-| Media Text | `media-text` (50/50 image or video + text rows; media stacks above the text on mobile) |
+| Media Text | `media-text` (50/50 image or video + text rows; media stacks above the text on mobile). Top space: 40px (80px desktop) by default; Section Metadata style `space-top-s` gives 64px, `space-top-none` none |
 | Media Split | `media-split` (added automatically by the block JS to a one-row image + heading/CTA text block in a section styled `grey`) |
 
 Links that wrap only an image (social icons) are laid out as one evenly spaced row.

@@ -423,11 +423,6 @@ main .section.dark {
   color: #fff;
 }
 
-/* timeline era-legend: room for the era bar the block places under the title band (no shift) */
-main:has(.timeline.era-legend):not(:has(> .timeline-legend-bar)) > .section:first-child:has(h1) {
-  margin-bottom: 87px;
-}
-
 main .section.dark > .default-content-wrapper {
   width: min(1550px, 90%);
   margin: 0 auto;
@@ -449,23 +444,30 @@ main .section.dark:has(+ .columns-intro-container) {
   margin-bottom: 0;
 }
 
-/* dark h2 band (section heading, e.g. Our History "Timeline"): no rainbow, flush on the next block */
-main .section.dark h2 {
-  margin: 0;
-  font: 700 44px/48px var(--heading-font-family);
-  color: #fff;
-}
-
-main .section.dark:has(h2):not(:has(h1)) {
+/* section style "no-rainbow": a dark band without the colour strip and bottom gap
+   (e.g. the Our History title band, whose strip is drawn by the era-legend bar below it) */
+main .section.dark.no-rainbow {
   margin-bottom: 0;
 }
 
-main .section.dark:has(h2):not(:has(h1))::after {
+main .section.dark.no-rainbow::after {
   display: none;
 }
 
-main > .section:has(.columns-media.media-text) + .section.dark {
-  margin-top: 64px;
+/* section style "heading-band": dark band holding a section heading (Our History "Timeline");
+   64px above, flush on the next section, no colour strip. The source keeps 44px at every width. */
+main .section.dark.heading-band {
+  margin: 64px 0 0;
+}
+
+main .section.dark.heading-band::after {
+  display: none;
+}
+
+main .section.dark.heading-band h2 {
+  margin: 0;
+  font: 700 44px/48px var(--heading-font-family);
+  color: #fff;
 }
 
 /* general content: inner-page body sections (.general-content on live) */

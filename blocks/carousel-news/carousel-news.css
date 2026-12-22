@@ -348,6 +348,11 @@ main > .section.carousel-news-container:has(.carousel-news.video) > div {
   height: auto;
 }
 
+/* one slide: no arrows or dots (these rules set display, so [hidden] needs restating) */
+.carousel-news.video .carousel-news-controls [hidden] {
+  display: none;
+}
+
 .carousel-news.video .carousel-news-dot {
   width: 16px;
   height: 16px;

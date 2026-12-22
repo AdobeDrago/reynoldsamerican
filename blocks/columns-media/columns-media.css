@@ -574,12 +574,14 @@ main > .section:has(> .columns-media-wrapper > .columns-media.media-text) {
   padding: 40px 0 0;
 }
 
-.section:has(.carousel-news.video) + .section .columns-media.media-text {
-  padding-top: 0;
+/* top space comes from the section style: default 40px (80px desktop), space-top-s 64px,
+   space-top-none 0 (e.g. a row right under the video carousel) */
+.section.space-top-s .columns-media.media-text {
+  padding-top: 64px;
 }
 
-.timeline-legend-bar + .section .columns-media.media-text {
-  padding-top: 64px;
+.section.space-top-none .columns-media.media-text {
+  padding-top: 0;
 }
 
 /* mobile: media always stacks above the text, as on the source */
@@ -605,6 +607,8 @@ main > .section:has(> .columns-media-wrapper > .columns-media.media-text) {
   color: rgb(119 117 137);
 }
 
+/* the .prosemirror-editor branch only matches in the DA quick-edit canvas (each paragraph is
+   wrapped there); it is inert on the published page */
 .columns-media.media-text .columns-media-text-col p:last-child,
 .columns-media.media-text .columns-media-text-col .prosemirror-editor:last-child p {
   margin-bottom: 0;
@@ -616,12 +620,8 @@ main > .section:has(> .columns-media-wrapper > .columns-media.media-text) {
 }
 
 @media (width >= 900px) {
-  .columns-media.media-text {
+  .section:not(.space-top-s, .space-top-none) .columns-media.media-text {
     padding-top: 80px;
-  }
-
-  .timeline-legend-bar + .section .columns-media.media-text {
-    padding-top: 64px;
   }
 
   .columns-media.media-text .columns-media-row {

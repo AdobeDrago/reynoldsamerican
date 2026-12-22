@@ -230,8 +230,7 @@ export default function decorate(block) {
     block.replaceChildren(viewport, nav, dots);
   }
   if (slides.length < 2) {
-    nav.hidden = true;
-    dots.hidden = true;
+    [nav, prev, next, dots].forEach((control) => { control.hidden = true; });
   }
   window.addEventListener('resize', () => setPos(index % count, false));
   go(0, false);

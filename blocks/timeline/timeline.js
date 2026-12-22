@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
 
 /**
  * timeline: history timeline grouped into eras with dated entries.
@@ -9,15 +9,13 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
  *   - Image row: image | caption.
  *   - Entry row: one cell with a date heading (h4) and body paragraphs.
  *   - Quote row: one cell holding a blockquote.
- *   - Any item row may end with a cell reading small, medium or large (item width on desktop).
- *   - Legend row (era-legend only, before the first era): one cell holding only a link to an
- *     anchor (e.g. "Growing America" -> #growing-america). It becomes the first legend item;
- *     when no element has that id, it targets the section right below the legend.
- * Rows before the first era row form an untitled era. Images get a zoom button (modal).
+ *   - Any item row may end with a cell reading small, medium or large (item width on desktop);
+ *     such a cell is always read as the size, never as a caption.
+ * Rows before the first era row form an untitled era. Each era gets an id from its name
+ * ("Growth, Expansion & Progression" -> #growth-expansion-progression), so the era-legend block
+ * can link to it. Images get a zoom button (modal).
  *
- * Options: `pager` (each era becomes a horizontal slider with prev/next arrows),
- * `era-legend` (jump links to every era, active one tracked on scroll; placed under the page
- * title band and kept below the header while scrolling).
+ * Option: `pager` (each era becomes a horizontal slider with prev/next arrows).
  */
 let instance = 0;
 
@@ -34,10 +32,6 @@ const SIZES = ['small', 'medium', 'large'];
 function classifyCells(row, cells) {
   const first = cells[0];
   if (!first) return null;
-  const onlyLink = first.querySelector(':scope > p > a[href^="#"], :scope > a[href^="#"]');
-  if (cells.length === 1 && onlyLink && first.textContent.trim() === onlyLink.textContent.trim()) {
-    return { type: 'anchor', link: onlyLink };
-  }
   const img = row.querySelector('picture, img');
   if (img) {
     const figure = document.createElement('figure');
@@ -50,17 +44,19 @@ function classifyCells(row, cells) {
       caption.append(...captionCell.childNodes);
       figure.append(caption);
     }
+    const description = (figure.querySelector('img')?.alt
+      || figure.querySelector('figcaption')?.textContent || '').replace(/\s+/g, ' ').trim();
     const zoom = document.createElement('button');
     zoom.type = 'button';
     zoom.className = 'timeline-zoom';
-    zoom.setAttribute('aria-label', 'Enlarge image');
+    zoom.setAttribute('aria-label', description ? `Enlarge image: ${description}` : 'Enlarge image');
     zoom.addEventListener('click', async () => {
       const image = figure.querySelector('img');
       const url = new URL(image.currentSrc || image.src, window.location.href);
       const src = url.origin === window.location.origin
         ? `${url.pathname}?width=2000&format=webply&optimize=medium` : url.href;
       const { openMediaModal } = await import('../../scripts/media-modal.js');
-      openMediaModal({ image: src, title: image.alt });
+      openMediaModal({ image: src, title: description });
     });
     figure.append(zoom);
     return { type: 'figure', node: figure };
@@ -136,84 +132,15 @@ function buildPager(track, items, label) {
   return controls;
 }
 
-function buildLegend(anchors, eras, sections) {
-  const nav = document.createElement('nav');
-  nav.className = 'timeline-legend';
-  nav.setAttribute('aria-label', 'Timeline eras');
-  const ul = document.createElement('ul');
-  const item = (text, href, className) => {
-    const li = document.createElement('li');
-    if (className) li.className = className;
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = text;
-    li.append(a);
-    ul.append(li);
-    return a;
-  };
-  const anchorLinks = anchors.map((link) => item(link.textContent.trim(), link.getAttribute('href'), 'timeline-legend-intro'));
-  const eraLinks = eras.map((e, i) => item(
-    e.label?.textContent.trim() || e.heading?.textContent.trim() || `Era ${i + 1}`,
-    `#${sections[i].id}`,
-  ));
-  nav.append(ul);
-  const links = [...anchorLinks, ...eraLinks];
-  const targets = () => links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const n = targets().indexOf(entry.target);
-        if (n < 0) return;
-        links.forEach((a, m) => {
-          if (m === n) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    // anchor targets outside the block may only exist once the legend is placed
-    requestAnimationFrame(() => targets().forEach((t) => t && io.observe(t)));
-  }
-  return nav;
-}
-
-/* era-legend: put the legend under the page title band (first section, holding the h1) so it
-   stays below the sticky header while the whole page scrolls; elsewhere it stays in the block */
-function placeLegend(block, nav, anchors) {
-  const main = block.closest('main');
-  const first = main?.querySelector(':scope > .section');
-  if (!first || !first.querySelector('h1') || first.contains(block)) return false;
-  const bar = document.createElement('div');
-  bar.className = 'timeline-legend-bar';
-  bar.append(nav);
-  first.after(bar);
-  const below = bar.nextElementSibling;
-  anchors.forEach((link) => {
-    const id = link.getAttribute('href').slice(1);
-    if (id && !document.getElementById(id) && below) below.id = id;
-  });
-  const header = document.querySelector('body > header');
-  const setTop = () => document.documentElement.style.setProperty('--timeline-legend-top', `${header ? header.offsetHeight : 0}px`);
-  setTop();
-  if (header && 'ResizeObserver' in window) new ResizeObserver(setTop).observe(header);
-  return true;
-}
-
 export default function decorate(block) {
   instance += 1;
   const pager = block.classList.contains('pager');
-  const legend = block.classList.contains('era-legend');
   const eras = [];
-  const anchors = [];
   let era = null;
 
   [...block.children].forEach((row) => {
     const parsed = classify(row);
     if (!parsed) return;
-    if (parsed.type === 'anchor') {
-      if (!era) anchors.push(parsed.link);
-      return;
-    }
     if (parsed.type === 'era' || !era) {
       era = { heading: null, label: null, items: [] };
       eras.push(era);
@@ -234,7 +161,9 @@ export default function decorate(block) {
   const sections = eras.map((e, i) => {
     const section = document.createElement('section');
     section.className = 'timeline-era';
-    section.id = e.heading?.id ? `era-${e.heading.id}` : `timeline-${instance}-era-${i + 1}`;
+    const name = toClassName(e.label?.textContent || '');
+    section.id = (name && !document.getElementById(name) && name)
+      || (e.heading?.id ? `era-${e.heading.id}` : `timeline-${instance}-era-${i + 1}`);
     if (e.heading) {
       const header = document.createElement('div');
       header.className = 'timeline-era-header';
@@ -259,9 +188,5 @@ export default function decorate(block) {
   });
 
   block.replaceChildren(...sections);
-  if (legend && eras.length) {
-    const nav = buildLegend(anchors, eras, sections);
-    if (!placeLegend(block, nav, anchors)) block.prepend(nav);
-  }
   optimize(block);
 }
