@@ -26,6 +26,11 @@
   color: #333;
 }
 
+.columns-article .columns-article-body li {
+  line-height: 25.6px;
+  color: #333;
+}
+
 /*
  * Body rhythm: most source articles separate every paragraph, heading and list with an empty
  * <p>&nbsp;</p> (one 25.6px line) that the import drops, so each body element after the title
@@ -186,6 +191,15 @@
   border-radius: 50%;
   background-color: #ccc;
   object-fit: cover;
+}
+
+/* italicized lead / subhead immediately following the article title */
+.columns-article .columns-article-body h1 + p:has(> em:only-child) {
+  padding: 0.67rem 1rem;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #0e2b63;
+  text-align: center;
 }
 
 @media (width >= 900px) {

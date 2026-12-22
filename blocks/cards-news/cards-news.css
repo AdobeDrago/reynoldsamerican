@@ -183,13 +183,22 @@
 /* listing grid (news-category, news index: cards titled with h2, no section heading):
    source .news-articles-grid.container is max 1440px with 40px 5% margins, image at card top */
 .cards-news:not(.featured-first, .text-list):has(h2.cards-news-card-title) {
+  width: min(1440px, 90%);
   max-width: 1440px;
-  margin: 40px 5%;
-  width: auto;
+  margin: 40px auto;
 }
 
 .cards-news:not(.featured-first, .text-list):has(h2.cards-news-card-title) .cards-news-card {
   padding: 0 5px;
+}
+
+.cards-news:not(.featured-first, .text-list):has(h2.cards-news-card-title) .cards-news-card-meta {
+  margin-top: 10px;
+  color: #777;
+}
+
+.cards-news:not(.featured-first, .text-list):has(h2.cards-news-card-title) .cards-news-card-title {
+  margin: 10px 15px;
 }
 
 @media (width >= 600px) {
