@@ -151,10 +151,6 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
-  // Section Metadata "id" (data-id on the section) sets the section's anchor id
-  main.querySelectorAll(':scope > .section[data-id]').forEach((section) => {
-    if (!document.getElementById(section.dataset.id)) section.id = section.dataset.id;
-  });
   decorateBlocks(main);
   decorateButtons(main);
 }
