@@ -152,8 +152,14 @@ header .header-search-form button:hover {
 
 /* main row */
 header .header-main {
-  padding: 24px 0;
+  padding: 8px 0;
   background-color: #fff;
+}
+
+@media (width >= 900px) {
+  header .header-main {
+    padding: 24px 0;
+  }
 }
 
 header .header-container {
