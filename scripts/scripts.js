@@ -158,7 +158,7 @@ export function decorateMain(main) {
 /**
  * Loads the third-party scripts listed for a phase in the /configs/site-config workbook
  * (see loader.js). Never awaited, so it can't hold up the page.
- * @param {'eager'|'lazy'|'delayed'} phase loading phase
+ * @param {'lazy'|'delayed'} phase loading phase
  */
 function loadMartech(phase) {
   import('./loader.js')
@@ -175,7 +175,6 @@ function loadMartech(phase) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
-  loadMartech('eager');
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

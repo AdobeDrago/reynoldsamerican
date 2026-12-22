@@ -1,17 +1,19 @@
 /*
  * Third-party script loader, driven by the DA workbook /configs/site-config (served as
- * /configs/site-config.json). One loader for the three phases that may add third-party scripts:
+ * /configs/site-config.json). One loader for the two phases that may add third-party scripts:
  *
- *   eager    start of loadEager() in scripts.js, before the first section renders. Scripts
- *            here compete with the LCP; use it only for a tool that must run before the page
- *            renders (the live site loads all its tags in <head>).
- *   lazy     end of loadLazy(), after the page has rendered
+ *   lazy     end of loadLazy() in scripts.js, after the page has rendered
  *   delayed  loadDelayed(), 3 seconds after the page has loaded
  *
- * Moving a tool between phases is a workbook change only: cut its row from one tab, paste it
- * into another, then preview/publish the workbook. No code change is needed.
+ * Nothing is added in the eager phase, so third-party scripts never compete with the LCP; an
+ * eager tab in the workbook is ignored with a warning. Moving a tool between lazy and delayed is
+ * a workbook change only: move its row to the other tab and preview/publish the workbook.
  *
- * Workbook: one sheet (tab) per phase, named eager, lazy and delayed, each with the columns
+ * The workbook is content: it must be PUBLISHED (not only previewed) for *.aem.live and
+ * production to load anything. Without it the page logs a warning and adds no OneTrust banner,
+ * GTM or Clarity. Keep "publish /configs/site-config" on the go-live checklist.
+ *
+ * Workbook: one sheet (tab) per phase, named lazy and delayed, each with the columns
  *   key                   script.<name>, e.g. script.gtm (other keys are ignored)
  *   value                 https script URL; rows without a value are skipped. Only URLs of
  *                         the tools known to this loader (TOOLS: OneTrust, Google Tag Manager,
@@ -27,36 +29,47 @@
  *   https://cdn.cookielaw.org/scripttemplates/otSDKStub.js#data-domain-script=<id>
  * becomes <script src=".../otSDKStub.js" data-domain-script="<id>">.
  *
+ * Hosts: the workbook is shared by every branch and host, so tags (everything except the
+ * consent platform) load only on PRODUCTION_HOSTS. Elsewhere (*.aem.page, *.aem.live, PR and
+ * author previews, PageSpeed) only the OneTrust banner loads, so no visit reaches the
+ * production GA4 property or Clarity project. To test the tags on *.aem.page or localhost, add
+ * ?martech=on (for that page view only). Edit PRODUCTION_HOSTS when the production hostname
+ * changes.
+ *
  * Consent: the phase is the earliest moment a script may load. A script with categories waits
  * until the visitor allows one of them and loads as soon as they do. The consent platform
  * (OneTrust, cdn.cookielaw.org) always loads in its phase. OneTrust categories: C0001 strictly
  * necessary, C0002 performance, C0003 functional, C0004 interest, C0005 social media.
- * GTM and Clarity load for every visitor by default, as on the live site (OneTrustConsentGroup
- * empty). GTM starts with Google Consent Mode denied (analytics and ads) and is updated from the
- * visitor's OneTrust choice: C0002 performance -> analytics_storage; C0004 interest -> ad_storage,
- * ad_user_data, ad_personalization. Tags inside the container follow that choice; OneTrust's
- * own OneTrustLoaded / OneTrustGroupsUpdated dataLayer events are pushed as well. To keep a tool
- * from loading at all until consent, put its categories in OneTrustConsentGroup (e.g. C0002).
+ * Google Consent Mode: the default (analytics and ads denied) is pushed to the dataLayer when
+ * this module starts, before OneTrust's OneTrustLoaded / OneTrustGroupsUpdated events and
+ * before GTM. Every OneTrust choice is then sent as an update: C0002 performance ->
+ * analytics_storage; C0004 interest -> ad_storage, ad_user_data, ad_personalization.
+ * Withdrawal: a loaded script can't be unloaded. When the visitor withdraws, in the banner, a
+ * category that a running consent-gated row depends on, the page reloads, so it starts again
+ * without that script. Ungated rows (all rows today) keep running and only receive the Consent
+ * Mode / Clarity update.
  *
  * Saved choice: OneTrust's own cookies, as on the live site: OptanonConsent (categories, e.g.
  * groups=C0001:1,C0002:1,C0003:0,C0004:1) and OptanonAlertBoxClosed (when the visitor chose),
  * 1 year, SameSite=Lax. OneTrust writes them for the cookie domain configured in OneTrust
- * (.reynoldsamerican.com), which the browser rejects on the Edge Delivery hosts (*.aem.page,
- * *.aem.live) and localhost. On those hosts only, the domain is dropped so they are stored for
- * the current host instead; on any other host (production) document.cookie is not touched.
- * This only stores the choice the visitor made in the banner, so it is not a consent bypass.
- * A saved choice lets scripts start before OneTrust has loaded. A `consent.update` event
- * ({ consented, groups }) is dispatched on every change.
+ * (.reynoldsamerican.com), which the browser rejects on *.aem.page and localhost. On those test
+ * hosts only, the domain is dropped so they are stored for the current host instead; on any
+ * other host document.cookie is not touched. This only stores the choice the visitor made in
+ * the banner, so it is not a consent bypass. A saved choice lets scripts start before OneTrust
+ * has loaded.
  *
  * Testing (*.aem.page and localhost only): ?consent=accept (all categories) or ?consent=decline
- * skips the consent platform and forces the decision without saving it. Ignored on *.aem.live
- * (public) and on production.
+ * skips the consent platform and forces the decision without saving it; combine it with
+ * ?martech=on to load the tags. Both are ignored on *.aem.live (public) and on production.
  */
 
 const CONFIG_PATH = '/configs/site-config.json';
-const PHASES = ['eager', 'lazy', 'delayed'];
+const PHASES = ['lazy', 'delayed'];
 const KEY_PREFIX = 'script.';
 const GROUP_COLUMN = 'OneTrustConsentGroup';
+
+// hosts where tags load for every visitor; everywhere else they need ?martech=on on a test host
+const PRODUCTION_HOSTS = ['www.reynoldsamerican.com', 'reynoldsamerican.com'];
 
 const STRICTLY_NECESSARY = 'C0001';
 const DEBUG_ALL_GROUPS = ['C0001', 'C0002', 'C0003', 'C0004', 'C0005'];
@@ -68,24 +81,20 @@ const ONETRUST_COOKIES = /^\s*(Optanon[A-Za-z]*|OTAdditionalConsentString|eupubc
 
 const HOST = window.location.hostname.toLowerCase();
 const IS_LOCAL = HOST === 'localhost' || HOST === '127.0.0.1';
+const PARAMS = new URLSearchParams(window.location.search);
 
 /**
- * Edge Delivery hosts (preview and live) and localhost, where OneTrust's cookie domain
- * (.reynoldsamerican.com) doesn't apply.
- * @returns {boolean}
- */
-function isEdgeDeliveryHost() {
-  return IS_LOCAL || HOST.endsWith('.aem.page') || HOST.endsWith('.aem.live');
-}
-
-/**
- * Hosts where the ?consent= test mode is allowed: the non-public preview (*.aem.page) and
- * localhost.
+ * Test hosts: the non-public preview (*.aem.page) and localhost. The ?consent= and ?martech=
+ * switches work here only, and OneTrust's cookies are kept on the current host.
  * @returns {boolean}
  */
 function isTestHost() {
   return IS_LOCAL || HOST.endsWith('.aem.page');
 }
+
+// tags (GTM, Clarity) may load: production, or a test host with ?martech=on
+const TAGS_ENABLED = PRODUCTION_HOSTS.includes(HOST)
+  || (isTestHost() && `${PARAMS.get('martech') || ''}`.toLowerCase() === 'on');
 
 let configPromise;
 const started = []; // entries already added to the page
@@ -135,14 +144,14 @@ function readSavedGroups() {
 }
 
 /**
- * Edge Delivery hosts and localhost only: lets OneTrust's cookies be stored where its
- * configured cookie domain doesn't cover the current host (.modoralbrands.com on *.aem.page).
+ * Test hosts only (*.aem.page, localhost): lets OneTrust's cookies be stored where its
+ * configured cookie domain (.reynoldsamerican.com) doesn't cover the current host.
  * The browser would reject those writes, so their domain attribute is dropped and the cookie is
  * stored for the current host. Every other cookie write, and every OneTrust write the browser
  * accepts, is passed on unchanged.
  */
 function keepOneTrustCookiesOnThisHost() {
-  if (!isEdgeDeliveryHost()) return; // production: OneTrust's cookie domain covers the host
+  if (!isTestHost()) return; // production and *.aem.live: document.cookie is not touched
   const native = Object.getOwnPropertyDescriptor(document, 'cookie')
     || Object.getOwnPropertyDescriptor(Document.prototype, 'cookie');
   if (!native || !native.get || !native.set || !native.configurable) return;
@@ -178,7 +187,7 @@ function isAllowed(entry) {
   return consent.known && needed.some((g) => consent.groups.includes(g));
 }
 
-/* ---------- known tools: setup they need before their script runs ---------- */
+/* ---------- Google Consent Mode ---------- */
 
 // Google Consent Mode types driven by each OneTrust category
 const CONSENT_MODE = {
@@ -206,19 +215,20 @@ function consentModeState() {
   }));
 }
 
-function setupGtm() {
-  window.dataLayer = window.dataLayer || [];
-  // everything denied until the visitor's OneTrust choice is known, then follow that choice
-  gtag('consent', 'default', Object.fromEntries(Object.keys(consentModeState()).map((t) => [t, 'denied'])));
-  if (consent.known) gtag('consent', 'update', consentModeState());
-  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+/**
+ * Pushes the Consent Mode default (everything denied) once, before anything else this loader or
+ * OneTrust adds to the dataLayer.
+ */
+function pushConsentDefault() {
+  const denied = Object.fromEntries(Object.values(CONSENT_MODE).flat().map((t) => [t, 'denied']));
+  gtag('consent', 'default', denied);
 }
 
-/**
- * Passes a OneTrust consent change on to Google Consent Mode.
- */
-function gtmConsent() {
-  gtag('consent', 'update', consentModeState());
+/* ---------- known tools: setup they need before their script runs ---------- */
+
+function setupGtm() {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 }
 
 /**
@@ -250,11 +260,15 @@ function setupOneTrust() {
   window.dataLayer = window.dataLayer || [];
   keepOneTrustCookiesOnThisHost();
   // called by OneTrust when it has loaded and after every consent change
+  // The first call reports the state OneTrust loaded with; later calls are the visitor's
+  // changes, the only ones that may reload the page (so a mismatch can't cause a reload loop).
   const previousWrapper = window.OptanonWrapper;
+  let calls = 0;
   window.OptanonWrapper = () => {
     if (typeof previousWrapper === 'function') previousWrapper();
+    calls += 1;
     // eslint-disable-next-line no-use-before-define
-    setConsent(toGroups(window.OnetrustActiveGroups));
+    setConsent(toGroups(window.OnetrustActiveGroups), calls > 1);
   };
 }
 
@@ -269,7 +283,6 @@ const TOOLS = [
     name: 'gtm',
     match: (url) => url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtm.js',
     before: setupGtm,
-    onConsent: gtmConsent,
   },
   {
     name: 'clarity',
@@ -299,28 +312,37 @@ function addScript(entry) {
 }
 
 /**
- * Loads a script now if consent allows it, otherwise keeps it waiting.
+ * Loads a script now if host and consent allow it, otherwise keeps it waiting for consent.
  * @param {object} entry script entry
  */
 function request(entry) {
   if (entry.tool.cmp && consent.override !== null) return; // test override: no banner
+  if (!entry.tool.cmp && !TAGS_ENABLED) return; // not production and no ?martech=on
   if (isAllowed(entry)) addScript(entry);
   else if (!waiting.includes(entry)) waiting.push(entry);
 }
 
 /**
  * Updates the consent state, loads scripts that are now allowed and informs loaded tools.
+ * When the visitor withdraws consent a running consent-gated script depends on, reloads the page.
  * @param {string[]} groups active category IDs
+ * @param {boolean} [byVisitor] the change comes from the visitor, in the banner
  */
-function setConsent(groups) {
+function setConsent(groups, byVisitor = false) {
+  const gated = started.filter((entry) => !entry.tool.cmp && entry.groups.length);
+  const allowedBefore = gated.filter(isAllowed);
   consent.known = true;
   consent.groups = groups.includes(STRICTLY_NECESSARY) ? groups : [STRICTLY_NECESSARY, ...groups];
-  const consented = consent.groups.some((g) => g !== STRICTLY_NECESSARY);
-  window.dispatchEvent(new CustomEvent('consent.update', { detail: { consented, groups: consent.groups } }));
-  waiting.splice(0).forEach(request);
+  gtag('consent', 'update', consentModeState());
   started.forEach((entry) => {
     if (entry.tool.onConsent) entry.tool.onConsent(isAllowed(entry), entry);
   });
+  if (byVisitor && allowedBefore.some((entry) => !isAllowed(entry))) {
+    // a loaded script can't be unloaded: start again without it
+    window.location.reload();
+    return;
+  }
+  waiting.splice(0).forEach(request);
 }
 
 /**
@@ -377,7 +399,12 @@ function getConfig() {
       .then((json) => {
         if (!json) {
           // eslint-disable-next-line no-console
-          console.warn(`${CONFIG_PATH} could not be loaded; no third-party scripts are added`);
+          console.warn(`${CONFIG_PATH} could not be loaded (is it published?); no third-party scripts are added`);
+        }
+        const eager = json && json.eager && Array.isArray(json.eager.data) ? json.eager.data : [];
+        if (eager.some((row) => `${row.value || row.Value || ''}`.trim())) {
+          // eslint-disable-next-line no-console
+          console.warn(`the eager tab in ${CONFIG_PATH} is ignored; use lazy or delayed`);
         }
         return Object.fromEntries(PHASES.map((phase) => {
           const sheet = json && json[phase];
@@ -394,12 +421,12 @@ function getConfig() {
  * consent platform has loaded). Otherwise consent stays unknown until the platform reports it.
  */
 function initConsent() {
-  const value = isTestHost() ? new URLSearchParams(window.location.search).get('consent') : null;
+  const value = isTestHost() ? PARAMS.get('consent') : null;
   if (value !== null) {
     consent.override = ['accept', 'true', '1', 'yes'].includes(value.toLowerCase());
     window.OnetrustActiveGroups = `,${(consent.override ? DEBUG_ALL_GROUPS : [STRICTLY_NECESSARY]).join(',')},`;
-    // OneTrust isn't loaded in test mode: send the event it would send, so GTM's Consent Mode
-    // update runs as it does after a real choice in the banner
+    // OneTrust isn't loaded in test mode: send the event it would send, so GTM sees the same
+    // dataLayer as after a real choice in the banner
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: 'OneTrustGroupsUpdated',
@@ -415,11 +442,13 @@ function initConsent() {
   }
 }
 
+// Consent Mode default first, then the initial consent; both before any script is added
+pushConsentDefault();
 initConsent();
 
 /**
  * Loads the scripts listed for a phase.
- * @param {'eager'|'lazy'|'delayed'} phase loading phase
+ * @param {'lazy'|'delayed'} phase loading phase
  * @returns {Promise<void>}
  */
 export default async function loadPhase(phase) {
