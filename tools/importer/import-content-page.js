@@ -213,6 +213,9 @@ const PAGE_TEMPLATE = {
         "main > section > div.news-slider-wrapper"
       ],
       "pageInstances": {
+        "https://www.reynoldsamerican.com/our-history/": [
+          "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > div.video-carousel"
+        ],
         "https://www.reynoldsamerican.com/american-snuff-trust/": [
           "body > div > main > section.news-category-block.container > div.news-slider-wrapper"
         ],
@@ -344,7 +347,7 @@ const PAGE_TEMPLATE = {
           "body > div > main > section.ra-section.ra-section--pt-none.ra-section--pb-none.ra-section--contained > div > div > div.wp-block-columns.is-layout-flex.wp-container-core-columns-is-layout-8f4f1671.wp-block-columns-is-layout-flex"
         ],
         "https://www.reynoldsamerican.com/our-history/": [
-          "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > div > div > div.video-stories-slideshow.slick-initialized.slick-slider.slick-dotted",
+          "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(1)",
           "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(3)",
           "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(4)",
           "body > div > main > div > div.wp-block-group.anniversary__intro.is-layout-flow.wp-block-group-is-layout-flow > section:nth-child(5)"
@@ -954,7 +957,6 @@ const PAGE_TEMPLATE = {
       "div.video-modal",
       "#image-modal",
       "#text-modal",
-      "#growing-america > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)",
       "#tns1-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > a:nth-child(1)",
       "#tns1-item3 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > div:nth-child(1)",
       "#tns1-item8 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > a:nth-child(1)",

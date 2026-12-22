@@ -3,6 +3,8 @@
 /**
  * columns-media parser (content-page + landing-page shapes). One row of columns per source layout:
  *  - div.wp-block-media-text: figure.__media | .__content          => image-left-narrow
+ *  - section.media-text: .media-text__column--media | --text (order from media-align-*);
+ *    a video-modal-trigger keeps its thumbnail + a link to data-video
  *  - .content-row: .content-column-one | .content-column-two (wp-caption figure => captioned-image)
  *  - div.wp-block-columns: one cell per non-empty .wp-block-column
  *  - div.video-stories-slideshow (slick): one cell per non-cloned slide
@@ -78,7 +80,31 @@ export default function parse(element, { document }) {
     return p;
   });
 
-  if (imageWithContent) {
+  const wpMediaText = element.matches('section.media-text') ? element : null;
+  if (wpMediaText) {
+    variant = 'media-text';
+    // section.media-text (Our History): media column | text column, in the source's order
+    // (media-align-right puts the text first). A video-modal-trigger media column keeps its
+    // thumbnail plus a link to the video, which the block turns into a play-in-modal poster.
+    const columns = wpMediaText.querySelector('.media-text__columns');
+    const mediaCol = wpMediaText.querySelector('.media-text__column--media');
+    const textCol = wpMediaText.querySelector('.media-text__column--text');
+    const mediaCell = [];
+    const img = mediaCol && mediaCol.querySelector('figure img, figure picture');
+    if (img) mediaCell.push(img);
+    const video = mediaCol && mediaCol.getAttribute('data-video');
+    if (video) {
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = video;
+      a.textContent = video;
+      p.append(a);
+      mediaCell.push(p);
+    }
+    const textCell = cleanCell(textCol, document);
+    if (columns && columns.classList.contains('media-align-right')) cells.push([textCell, mediaCell]);
+    else cells.push([mediaCell, textCell]);
+  } else if (imageWithContent) {
     const text = wrapLinks(cleanCell(element.querySelector('.content-side .inner') || element.querySelector('.content-side'), document));
     const imgs = [...element.querySelectorAll('.image-side img, .image-side picture')]
       .filter((n) => !(n.matches('img') && n.closest('picture')));

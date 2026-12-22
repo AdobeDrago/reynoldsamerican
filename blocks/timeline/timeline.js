@@ -9,10 +9,15 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
  *   - Image row: image | caption.
  *   - Entry row: one cell with a date heading (h4) and body paragraphs.
  *   - Quote row: one cell holding a blockquote.
- * Rows before the first era row form an untitled era.
+ *   - Any item row may end with a cell reading small, medium or large (item width on desktop).
+ *   - Legend row (era-legend only, before the first era): one cell holding only a link to an
+ *     anchor (e.g. "Growing America" -> #growing-america). It becomes the first legend item;
+ *     when no element has that id, it targets the section right below the legend.
+ * Rows before the first era row form an untitled era. Images get a zoom button (modal).
  *
- * Options: `pager` (each era becomes a horizontal slider with prev/next and dots),
- * `era-legend` (jump links to every era, active one tracked on scroll).
+ * Options: `pager` (each era becomes a horizontal slider with prev/next arrows),
+ * `era-legend` (jump links to every era, active one tracked on scroll; placed under the page
+ * title band and kept below the header while scrolling).
  */
 let instance = 0;
 
@@ -24,10 +29,15 @@ function optimize(scope) {
   });
 }
 
-function classify(row) {
-  const cells = [...row.children];
+const SIZES = ['small', 'medium', 'large'];
+
+function classifyCells(row, cells) {
   const first = cells[0];
   if (!first) return null;
+  const onlyLink = first.querySelector(':scope > p > a[href^="#"], :scope > a[href^="#"]');
+  if (cells.length === 1 && onlyLink && first.textContent.trim() === onlyLink.textContent.trim()) {
+    return { type: 'anchor', link: onlyLink };
+  }
   const img = row.querySelector('picture, img');
   if (img) {
     const figure = document.createElement('figure');
@@ -40,6 +50,19 @@ function classify(row) {
       caption.append(...captionCell.childNodes);
       figure.append(caption);
     }
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'timeline-zoom';
+    zoom.setAttribute('aria-label', 'Enlarge image');
+    zoom.addEventListener('click', async () => {
+      const image = figure.querySelector('img');
+      const url = new URL(image.currentSrc || image.src, window.location.href);
+      const src = url.origin === window.location.origin
+        ? `${url.pathname}?width=2000&format=webply&optimize=medium` : url.href;
+      const { openMediaModal } = await import('../../scripts/media-modal.js');
+      openMediaModal({ image: src, title: image.alt });
+    });
+    figure.append(zoom);
     return { type: 'figure', node: figure };
   }
   if (cells.length === 1 && first.querySelector(':scope > blockquote')) {
@@ -59,6 +82,20 @@ function classify(row) {
   return { type: 'entry', node: div };
 }
 
+function classify(row) {
+  let cells = [...row.children];
+  let size = null;
+  const last = cells[cells.length - 1];
+  if (cells.length > 1 && SIZES.includes(last.textContent.trim().toLowerCase())) {
+    size = last.textContent.trim().toLowerCase();
+    last.remove();
+    cells = cells.slice(0, -1);
+  }
+  const parsed = classifyCells(row, cells);
+  if (parsed && size) parsed.size = size;
+  return parsed;
+}
+
 function buildPager(track, items, label) {
   const controls = document.createElement('div');
   controls.className = 'timeline-pager';
@@ -70,15 +107,9 @@ function buildPager(track, items, label) {
   next.type = 'button';
   next.className = 'timeline-next';
   next.setAttribute('aria-label', `Next ${label} item`);
-  const dots = document.createElement('div');
-  dots.className = 'timeline-dots';
   let index = 0;
   const offset = (n) => items[n].offsetLeft - items[0].offsetLeft;
   const mark = () => {
-    [...dots.children].forEach((d, n) => {
-      if (n === index) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-    });
     prev.disabled = index === 0;
     next.disabled = index === items.length - 1;
   };
@@ -87,13 +118,6 @@ function buildPager(track, items, label) {
     track.scrollTo({ left: offset(index), behavior: 'smooth' });
     mark();
   };
-  items.forEach((_, n) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Go to item ${n + 1}`);
-    dot.addEventListener('click', () => go(n));
-    dots.append(dot);
-  });
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
   track.addEventListener('scroll', () => {
@@ -108,39 +132,71 @@ function buildPager(track, items, label) {
     }
   }, { passive: true });
   mark();
-  controls.append(prev, dots, next);
+  controls.append(prev, next);
   return controls;
 }
 
-function buildLegend(eras, sections) {
+function buildLegend(anchors, eras, sections) {
   const nav = document.createElement('nav');
   nav.className = 'timeline-legend';
   nav.setAttribute('aria-label', 'Timeline eras');
   const ul = document.createElement('ul');
-  const links = eras.map((e, i) => {
+  const item = (text, href, className) => {
     const li = document.createElement('li');
+    if (className) li.className = className;
     const a = document.createElement('a');
-    a.href = `#${sections[i].id}`;
-    a.textContent = e.label?.textContent.trim() || e.heading?.textContent.trim() || `Era ${i + 1}`;
+    a.href = href;
+    a.textContent = text;
     li.append(a);
     ul.append(li);
     return a;
-  });
+  };
+  const anchorLinks = anchors.map((link) => item(link.textContent.trim(), link.getAttribute('href'), 'timeline-legend-intro'));
+  const eraLinks = eras.map((e, i) => item(
+    e.label?.textContent.trim() || e.heading?.textContent.trim() || `Era ${i + 1}`,
+    `#${sections[i].id}`,
+  ));
   nav.append(ul);
+  const links = [...anchorLinks, ...eraLinks];
+  const targets = () => links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const n = sections.indexOf(entry.target);
+        const n = targets().indexOf(entry.target);
+        if (n < 0) return;
         links.forEach((a, m) => {
           if (m === n) a.setAttribute('aria-current', 'true');
           else a.removeAttribute('aria-current');
         });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach((s) => io.observe(s));
+    // anchor targets outside the block may only exist once the legend is placed
+    requestAnimationFrame(() => targets().forEach((t) => t && io.observe(t)));
   }
   return nav;
+}
+
+/* era-legend: put the legend under the page title band (first section, holding the h1) so it
+   stays below the sticky header while the whole page scrolls; elsewhere it stays in the block */
+function placeLegend(block, nav, anchors) {
+  const main = block.closest('main');
+  const first = main?.querySelector(':scope > .section');
+  if (!first || !first.querySelector('h1') || first.contains(block)) return false;
+  const bar = document.createElement('div');
+  bar.className = 'timeline-legend-bar';
+  bar.append(nav);
+  first.after(bar);
+  const below = bar.nextElementSibling;
+  anchors.forEach((link) => {
+    const id = link.getAttribute('href').slice(1);
+    if (id && !document.getElementById(id) && below) below.id = id;
+  });
+  const header = document.querySelector('body > header');
+  const setTop = () => document.documentElement.style.setProperty('--timeline-legend-top', `${header ? header.offsetHeight : 0}px`);
+  setTop();
+  if (header && 'ResizeObserver' in window) new ResizeObserver(setTop).observe(header);
+  return true;
 }
 
 export default function decorate(block) {
@@ -148,11 +204,16 @@ export default function decorate(block) {
   const pager = block.classList.contains('pager');
   const legend = block.classList.contains('era-legend');
   const eras = [];
+  const anchors = [];
   let era = null;
 
   [...block.children].forEach((row) => {
     const parsed = classify(row);
     if (!parsed) return;
+    if (parsed.type === 'anchor') {
+      if (!era) anchors.push(parsed.link);
+      return;
+    }
     if (parsed.type === 'era' || !era) {
       era = { heading: null, label: null, items: [] };
       eras.push(era);
@@ -166,7 +227,7 @@ export default function decorate(block) {
         era.label.append(...rest);
       }
     } else {
-      era.items.push(parsed.node);
+      era.items.push(parsed);
     }
   });
 
@@ -183,9 +244,9 @@ export default function decorate(block) {
     }
     const track = document.createElement('ol');
     track.className = 'timeline-track';
-    const lis = e.items.map((node) => {
+    const lis = e.items.map(({ node, size }) => {
       const li = document.createElement('li');
-      li.className = 'timeline-item';
+      li.className = size ? `timeline-item timeline-item-${size}` : 'timeline-item';
       li.append(node);
       return li;
     });
@@ -197,7 +258,10 @@ export default function decorate(block) {
     return section;
   });
 
-  const children = legend && eras.length ? [buildLegend(eras, sections), ...sections] : sections;
-  block.replaceChildren(...children);
+  block.replaceChildren(...sections);
+  if (legend && eras.length) {
+    const nav = buildLegend(anchors, eras, sections);
+    if (!placeLegend(block, nav, anchors)) block.prepend(nav);
+  }
   optimize(block);
 }

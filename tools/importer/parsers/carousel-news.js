@@ -8,6 +8,8 @@
  *   - .view-all-slide: a.view-all-link
  * Rows: image | date | read time | linked title; last row = View all link only.
  * Cloned/duplicate slides (slick/swiper loop mode) are skipped.
+ * Video carousel (.video-carousel-slide[data-video]): rows image | title linked to the video,
+ * variant video.
  * Variant white-cards: the slider sits in the light boxed layout of the
  * foundation/trust pages (not visible in the block markup itself).
  */
@@ -20,6 +22,24 @@ function isFoundationPage(document) {
 
 export default function parse(element, { document }) {
   const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+  // video carousel (div.video-carousel > .video-stories-slideshow, slick): one row per
+  // non-cloned slide: thumbnail | title linked to the slide's data-video  => carousel-news (video)
+  const videoSlides = [...element.querySelectorAll('.video-carousel-slide[data-video]')]
+    .filter((s) => !s.classList.contains('slick-cloned'));
+  if (videoSlides.length) {
+    const rows = videoSlides.map((slide) => {
+      const img = slide.querySelector('img');
+      const h3 = document.createElement('h3');
+      const a = document.createElement('a');
+      a.href = slide.getAttribute('data-video');
+      a.textContent = text(slide.querySelector('h1, h2, h3, h4')) || (img && img.alt) || a.href;
+      h3.append(a);
+      return [img || '', h3];
+    });
+    element.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'carousel-news (video)', cells: rows }));
+    return;
+  }
 
   let slides = [...element.querySelectorAll('.swiper-slide, .slick-slide')]
     .filter((s) => !s.classList.contains('slick-cloned') && !s.classList.contains('swiper-slide-duplicate'));

@@ -13,7 +13,11 @@
  *
  * Rows (block contract): era row [h3 years + p name]; image row [img | caption];
  * entry row [h4 date + body]; quote row [blockquote]. Rows keep their natural cell
- * count - the block treats one-cell rows as era/entry/quote rows.
+ * count - the block treats one-cell rows as era/entry/quote rows. An item whose source width
+ * (.item--size-small|medium|large) differs from the block default (images and entries medium,
+ * quotes large) gets a last cell with that size.
+ * Legend rows: subnav links that point outside the eras (e.g. "Growing America" ->
+ * #growing-america, the intro) become link-only rows before the first era.
  *
  * Instances:
  *  - div.anniversary__subnav (era legend links)  -> the whole timeline is built from
@@ -78,12 +82,15 @@ function periodRows(period, document) {
   items.forEach((item) => {
     const type = item.querySelector('[class*="item--type-"]') || item;
     const isQuote = /item--type-quote/.test(type.className);
+    const sizeMatch = item.className.match(/item--size-(small|medium|large)/);
+    const size = sizeMatch ? sizeMatch[1] : null;
+    const sized = (row, byDefault) => (size && size !== byDefault ? [...row, size] : row);
     const media = item.querySelector('.item__media');
     if (media) {
       const img = imgFrom(media, document);
       if (img) {
         const cap = captionFrom(media.querySelector('figure') || media, document);
-        rows.push(cap ? [img, cap] : [img]);
+        rows.push(sized(cap ? [img, cap] : [img], 'medium'));
       }
       return;
     }
@@ -93,7 +100,7 @@ function periodRows(period, document) {
       if (!parts.length) return;
       const bq = document.createElement('blockquote');
       bq.append(...parts);
-      rows.push([bq]);
+      rows.push(sized([bq], 'large'));
       return;
     }
     const titleEl = item.querySelector('.item__title');
@@ -106,7 +113,7 @@ function periodRows(period, document) {
       entry.push(h4);
     }
     entry.push(...parts);
-    rows.push([entry]);
+    rows.push(sized([entry], 'medium'));
   });
   return rows;
 }
@@ -130,6 +137,19 @@ export default function parse(element, { document }) {
   }
 
   const cells = [];
+  if (name.includes('era-legend')) {
+    const eraIds = periods.map((p) => p.id).filter(Boolean);
+    element.querySelectorAll('a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id || eraIds.includes(id) || !clean(a.textContent)) return;
+      const p = document.createElement('p');
+      const link = document.createElement('a');
+      link.href = `#${id}`;
+      link.textContent = clean(a.textContent);
+      p.append(link);
+      cells.push([p]);
+    });
+  }
   periods.forEach((p) => cells.push(...periodRows(p, document)));
 
   if (!cells.length) {

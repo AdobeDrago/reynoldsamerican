@@ -423,6 +423,11 @@ main .section.dark {
   color: #fff;
 }
 
+/* timeline era-legend: room for the era bar the block places under the title band (no shift) */
+main:has(.timeline.era-legend):not(:has(> .timeline-legend-bar)) > .section:first-child:has(h1) {
+  margin-bottom: 87px;
+}
+
 main .section.dark > .default-content-wrapper {
   width: min(1550px, 90%);
   margin: 0 auto;
@@ -442,6 +447,25 @@ main .section.dark p {
 
 main .section.dark:has(+ .columns-intro-container) {
   margin-bottom: 0;
+}
+
+/* dark h2 band (section heading, e.g. Our History "Timeline"): no rainbow, flush on the next block */
+main .section.dark h2 {
+  margin: 0;
+  font: 700 44px/48px var(--heading-font-family);
+  color: #fff;
+}
+
+main .section.dark:has(h2):not(:has(h1)) {
+  margin-bottom: 0;
+}
+
+main .section.dark:has(h2):not(:has(h1))::after {
+  display: none;
+}
+
+main > .section:has(.columns-media.media-text) + .section.dark {
+  margin-top: 64px;
 }
 
 /* general content: inner-page body sections (.general-content on live) */

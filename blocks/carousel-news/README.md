@@ -13,6 +13,7 @@ Single block table. Content: one row per article: image | date | read time | tit
 | Variation | Option class |
 | --- | --- |
 | White Cards | `white-cards` |
+| Video | `video` (rows: image \| title linked to a Vimeo/YouTube URL; square thumbnails, centred titles, arrows beside the dots; a click plays the video in a modal) |
 
 ## Universal Editor fields
 

@@ -5,8 +5,20 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
  * Rows (one per article): image | date | read time | title (linked).
  * Missing cells are tolerated; a row holding only a link (no image) becomes a
  * closing "View all" slide.
- * Options: white-cards (cards sit in boxes; styling hook only).
+ * Options: white-cards (cards sit in boxes; styling hook only);
+ * video (rows: image | title linked to a Vimeo/YouTube video; the video plays in a modal,
+ * square images, arrows beside the dots).
  */
+const VIDEO_LINK = /(^|\.)(vimeo\.com|youtube\.com|youtu\.be)$/;
+
+function isVideoLink(a) {
+  try {
+    return VIDEO_LINK.test(new URL(a.href).hostname);
+  } catch {
+    return false;
+  }
+}
+
 function el(tag, className, ...children) {
   const e = document.createElement(tag);
   if (className) e.className = className;
@@ -110,8 +122,10 @@ export default function decorate(block) {
 
   const count = slides.length;
   let index = 0;
+  const stepWidth = () => slides[0].getBoundingClientRect().width
+    + (parseFloat(getComputedStyle(track).columnGap) || 0);
   const setPos = (pos, animate = true) => {
-    const step = slides[0].getBoundingClientRect().width + 20;
+    const step = stepWidth();
     track.style.transition = animate ? '' : 'none';
     track.style.transform = pos ? `translateX(${-pos * step}px)` : '';
     const active = ((pos % count) + count) % count;
@@ -163,15 +177,18 @@ export default function decorate(block) {
     startX = e.clientX;
     dx = 0;
     swiped = false;
-    baseX = index * (slides[0].getBoundingClientRect().width + 20);
+    baseX = index * stepWidth();
     track.style.transition = 'none';
     viewport.classList.add('dragging');
-    viewport.setPointerCapture(e.pointerId);
   });
   viewport.addEventListener('pointermove', (e) => {
     if (startX === null) return;
     dx = e.clientX - startX;
-    if (Math.abs(dx) > 5) swiped = true;
+    // capture only once a swipe starts (capturing on pointerdown retargets clicks)
+    if (!swiped && Math.abs(dx) > 5) {
+      swiped = true;
+      viewport.setPointerCapture(e.pointerId);
+    }
     track.style.transform = `translateX(${-baseX + dx}px)`;
   });
   const endDrag = (e) => {
@@ -198,7 +215,20 @@ export default function decorate(block) {
   optimizeImages(track);
   block.setAttribute('role', 'region');
   block.setAttribute('aria-roledescription', 'carousel');
-  block.replaceChildren(viewport, nav, dots);
+  if (block.classList.contains('video')) {
+    track.setAttribute('aria-label', 'Videos');
+    track.addEventListener('click', async (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || !isVideoLink(a) || e.defaultPrevented) return;
+      e.preventDefault();
+      const title = a.closest('.carousel-news-card')?.querySelector('.carousel-news-title')?.textContent.trim() || '';
+      const { openMediaModal } = await import('../../scripts/media-modal.js');
+      openMediaModal({ video: a.href, title });
+    });
+    block.replaceChildren(viewport, el('div', 'carousel-news-controls', prev, dots, next));
+  } else {
+    block.replaceChildren(viewport, nav, dots);
+  }
   if (slides.length < 2) {
     nav.hidden = true;
     dots.hidden = true;

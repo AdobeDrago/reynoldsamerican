@@ -88,6 +88,42 @@ function isMediaSplit(block) {
   return img.length === 1 && text.length === 1;
 }
 
+const VIDEO_LINK = /(^|\.)(vimeo\.com|youtube\.com|youtu\.be)$/;
+
+/* a cell holding an image and one Vimeo/YouTube link becomes a poster that plays the video in
+   a modal; returns true when the cell was converted */
+function buildVideoPoster(col) {
+  const pic = col.querySelector('picture');
+  const links = [...col.querySelectorAll('a[href]')];
+  if (!pic || links.length !== 1) return false;
+  const [link] = links;
+  let host;
+  try {
+    host = new URL(link.href).hostname;
+  } catch {
+    return false;
+  }
+  if (!VIDEO_LINK.test(host)) return false;
+  const linkText = link.textContent.trim();
+  if (col.textContent.replace(linkText, '').trim()) return false;
+  const title = linkText && linkText !== link.getAttribute('href') ? linkText : (pic.querySelector('img')?.alt || '');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'columns-media-video';
+  button.setAttribute('aria-label', title ? `Play video: ${title}` : 'Play video');
+  const icon = document.createElement('span');
+  icon.className = 'columns-media-play';
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(pic, icon);
+  button.addEventListener('click', async () => {
+    const { openMediaModal } = await import('../../scripts/media-modal.js');
+    openMediaModal({ video: link.href, title });
+  });
+  col.replaceChildren(button);
+  col.classList.add('columns-media-img-col', 'columns-media-video-col');
+  return true;
+}
+
 export default function decorate(block) {
   const firstRow = block.firstElementChild;
   const colCount = firstRow ? firstRow.children.length : 0;
@@ -98,6 +134,7 @@ export default function decorate(block) {
     row.classList.add('columns-media-row');
     [...row.children].forEach((col) => {
       col.classList.add('columns-media-col');
+      if (buildVideoPoster(col)) return;
       const pics = col.querySelectorAll('picture, img');
       const hasText = [...col.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li')]
         .some((n) => n.textContent.trim());
