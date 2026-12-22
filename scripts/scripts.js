@@ -156,11 +156,26 @@ export function decorateMain(main) {
 }
 
 /**
+ * Loads the third-party scripts listed for a phase in the /configs/site-config workbook
+ * (see loader.js). Never awaited, so it can't hold up the page.
+ * @param {'eager'|'lazy'|'delayed'} phase loading phase
+ */
+function loadMartech(phase) {
+  import('./loader.js')
+    .then(({ default: loadPhase }) => loadPhase(phase))
+    .catch((error) => {
+      // eslint-disable-next-line no-console
+      console.error('Third-party script loader failed', error);
+    });
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  loadMartech('eager');
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
@@ -197,9 +212,7 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
-
-  // Consent manager first: it loads before any tag it governs (live hosts only).
-  import('./integrations.js').then(({ loadOneTrust }) => loadOneTrust());
+  loadMartech('lazy');
 }
 
 /**
@@ -207,15 +220,16 @@ async function loadLazy(doc) {
  * without impacting the user experience.
  */
 function loadDelayed() {
-  import('./consent-check.js');
-  import('./integrations.js').then(({ loadGTM }) => loadGTM());
+  loadMartech('delayed');
   // load anything that can be postponed to the latest here
 }
 
 async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
-  loadDelayed();
+  // delayed phase 3s after the page has loaded, as in the AEM boilerplate: keeps third-party
+  // scripts off the main thread while the visitor starts reading
+  window.setTimeout(() => loadDelayed(), 3000);
 }
 
 loadPage();
