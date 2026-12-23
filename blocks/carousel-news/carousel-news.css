@@ -243,3 +243,137 @@
     display: flex;
   }
 }
+
+/* ---------- video: square video thumbnails, centred titles, arrows beside the dots ---------- */
+main > .section.carousel-news-container:has(.carousel-news.video) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+main > .section.carousel-news-container:has(.carousel-news.video) > div {
+  max-width: none;
+  padding: 0;
+}
+
+.carousel-news.video {
+  width: min(1256px, calc(90% - 40px));
+  padding: 85px 0 39px;
+}
+
+.carousel-news.video .carousel-news-track {
+  gap: 40px;
+}
+
+@media (width >= 600px) and (width < 900px) {
+  .carousel-news.video .carousel-news-slide {
+    flex-basis: calc((100% - 40px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-news.video {
+    padding: 121px 0 80px;
+  }
+
+  .carousel-news.video .carousel-news-slide {
+    flex-basis: calc((100% - 80px) / 3);
+  }
+}
+
+.carousel-news.video .carousel-news-viewport {
+  padding: 0;
+}
+
+.carousel-news.video .carousel-news-card {
+  padding: 0 0 15px;
+}
+
+.carousel-news.video .carousel-news-image {
+  cursor: pointer;
+}
+
+.carousel-news.video .carousel-news-image img {
+  aspect-ratio: 1 / 1;
+}
+
+.carousel-news.video .carousel-news-title {
+  margin: 15px 0 0;
+  text-align: center;
+}
+
+.carousel-news.video .carousel-news-title a:any-link {
+  font: 700 30px/45px var(--heading-font-family);
+  color: rgb(0 79 159);
+}
+
+.carousel-news.video .carousel-news-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.carousel-news.video .carousel-news-prev,
+.carousel-news.video .carousel-news-next {
+  display: block;
+  position: static;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background-color: transparent;
+  background-size: 20px 20px;
+  transform: none;
+}
+
+.carousel-news.video .carousel-news-prev {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a8bc0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'/></svg>");
+}
+
+.carousel-news.video .carousel-news-next {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a8bc0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'/></svg>");
+}
+
+.carousel-news.video .carousel-news-prev:hover,
+.carousel-news.video .carousel-news-next:hover {
+  background-color: transparent;
+}
+
+.carousel-news.video .carousel-news-dots {
+  display: flex;
+  position: static;
+  align-items: center;
+  gap: 20px;
+  height: auto;
+}
+
+/* one slide: no arrows or dots (these rules set display, so [hidden] needs restating) */
+.carousel-news.video .carousel-news-controls [hidden] {
+  display: none;
+}
+
+.carousel-news.video .carousel-news-dot {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background-color: rgb(203 214 226);
+  opacity: 1;
+}
+
+.carousel-news.video .carousel-news-dot[aria-current="true"] {
+  width: 20px;
+  height: 20px;
+  background-color: rgb(14 43 99);
+}
+
+@media (width < 900px) {
+  .carousel-news.video .carousel-news-controls {
+    margin-top: 35px;
+  }
+
+  .carousel-news.video .carousel-news-title a:any-link {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}

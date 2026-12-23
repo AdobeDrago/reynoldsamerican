@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
 
 /**
  * timeline: history timeline grouped into eras with dated entries.
@@ -9,10 +9,13 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
  *   - Image row: image | caption.
  *   - Entry row: one cell with a date heading (h4) and body paragraphs.
  *   - Quote row: one cell holding a blockquote.
- * Rows before the first era row form an untitled era.
+ *   - Any item row may end with a cell reading small, medium or large (item width on desktop);
+ *     such a cell is always read as the size, never as a caption.
+ * Rows before the first era row form an untitled era. Each era gets an id from its name
+ * ("Growth, Expansion & Progression" -> #growth-expansion-progression), so the era-legend block
+ * can link to it. Images get a zoom button (modal).
  *
- * Options: `pager` (each era becomes a horizontal slider with prev/next and dots),
- * `era-legend` (jump links to every era, active one tracked on scroll).
+ * Option: `pager` (each era becomes a horizontal slider with prev/next arrows).
  */
 let instance = 0;
 
@@ -24,8 +27,9 @@ function optimize(scope) {
   });
 }
 
-function classify(row) {
-  const cells = [...row.children];
+const SIZES = ['small', 'medium', 'large'];
+
+function classifyCells(row, cells) {
   const first = cells[0];
   if (!first) return null;
   const img = row.querySelector('picture, img');
@@ -40,6 +44,21 @@ function classify(row) {
       caption.append(...captionCell.childNodes);
       figure.append(caption);
     }
+    const description = (figure.querySelector('img')?.alt
+      || figure.querySelector('figcaption')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'timeline-zoom';
+    zoom.setAttribute('aria-label', description ? `Enlarge image: ${description}` : 'Enlarge image');
+    zoom.addEventListener('click', async () => {
+      const image = figure.querySelector('img');
+      const url = new URL(image.currentSrc || image.src, window.location.href);
+      const src = url.origin === window.location.origin
+        ? `${url.pathname}?width=2000&format=webply&optimize=medium` : url.href;
+      const { openMediaModal } = await import('../../scripts/media-modal.js');
+      openMediaModal({ image: src, title: description });
+    });
+    figure.append(zoom);
     return { type: 'figure', node: figure };
   }
   if (cells.length === 1 && first.querySelector(':scope > blockquote')) {
@@ -59,6 +78,20 @@ function classify(row) {
   return { type: 'entry', node: div };
 }
 
+function classify(row) {
+  let cells = [...row.children];
+  let size = null;
+  const last = cells[cells.length - 1];
+  if (cells.length > 1 && SIZES.includes(last.textContent.trim().toLowerCase())) {
+    size = last.textContent.trim().toLowerCase();
+    last.remove();
+    cells = cells.slice(0, -1);
+  }
+  const parsed = classifyCells(row, cells);
+  if (parsed && size) parsed.size = size;
+  return parsed;
+}
+
 function buildPager(track, items, label) {
   const controls = document.createElement('div');
   controls.className = 'timeline-pager';
@@ -70,15 +103,9 @@ function buildPager(track, items, label) {
   next.type = 'button';
   next.className = 'timeline-next';
   next.setAttribute('aria-label', `Next ${label} item`);
-  const dots = document.createElement('div');
-  dots.className = 'timeline-dots';
   let index = 0;
   const offset = (n) => items[n].offsetLeft - items[0].offsetLeft;
   const mark = () => {
-    [...dots.children].forEach((d, n) => {
-      if (n === index) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-    });
     prev.disabled = index === 0;
     next.disabled = index === items.length - 1;
   };
@@ -87,13 +114,6 @@ function buildPager(track, items, label) {
     track.scrollTo({ left: offset(index), behavior: 'smooth' });
     mark();
   };
-  items.forEach((_, n) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Go to item ${n + 1}`);
-    dot.addEventListener('click', () => go(n));
-    dots.append(dot);
-  });
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
   track.addEventListener('scroll', () => {
@@ -108,45 +128,13 @@ function buildPager(track, items, label) {
     }
   }, { passive: true });
   mark();
-  controls.append(prev, dots, next);
+  controls.append(prev, next);
   return controls;
-}
-
-function buildLegend(eras, sections) {
-  const nav = document.createElement('nav');
-  nav.className = 'timeline-legend';
-  nav.setAttribute('aria-label', 'Timeline eras');
-  const ul = document.createElement('ul');
-  const links = eras.map((e, i) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = `#${sections[i].id}`;
-    a.textContent = e.label?.textContent.trim() || e.heading?.textContent.trim() || `Era ${i + 1}`;
-    li.append(a);
-    ul.append(li);
-    return a;
-  });
-  nav.append(ul);
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const n = sections.indexOf(entry.target);
-        links.forEach((a, m) => {
-          if (m === n) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach((s) => io.observe(s));
-  }
-  return nav;
 }
 
 export default function decorate(block) {
   instance += 1;
   const pager = block.classList.contains('pager');
-  const legend = block.classList.contains('era-legend');
   const eras = [];
   let era = null;
 
@@ -166,14 +154,16 @@ export default function decorate(block) {
         era.label.append(...rest);
       }
     } else {
-      era.items.push(parsed.node);
+      era.items.push(parsed);
     }
   });
 
   const sections = eras.map((e, i) => {
     const section = document.createElement('section');
     section.className = 'timeline-era';
-    section.id = e.heading?.id ? `era-${e.heading.id}` : `timeline-${instance}-era-${i + 1}`;
+    const name = toClassName(e.label?.textContent || '');
+    section.id = (name && !document.getElementById(name) && name)
+      || (e.heading?.id ? `era-${e.heading.id}` : `timeline-${instance}-era-${i + 1}`);
     if (e.heading) {
       const header = document.createElement('div');
       header.className = 'timeline-era-header';
@@ -183,9 +173,9 @@ export default function decorate(block) {
     }
     const track = document.createElement('ol');
     track.className = 'timeline-track';
-    const lis = e.items.map((node) => {
+    const lis = e.items.map(({ node, size }) => {
       const li = document.createElement('li');
-      li.className = 'timeline-item';
+      li.className = size ? `timeline-item timeline-item-${size}` : 'timeline-item';
       li.append(node);
       return li;
     });
@@ -197,7 +187,6 @@ export default function decorate(block) {
     return section;
   });
 
-  const children = legend && eras.length ? [buildLegend(eras, sections), ...sections] : sections;
-  block.replaceChildren(...children);
+  block.replaceChildren(...sections);
   optimize(block);
 }

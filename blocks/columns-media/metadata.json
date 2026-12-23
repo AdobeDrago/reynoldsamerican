@@ -35,6 +35,10 @@
       "label": "Text Panel"
     },
     {
+      "class": "media-text",
+      "label": "Media Text"
+    },
+    {
       "class": "media-split",
       "label": "Media Split"
     }
@@ -70,5 +74,5 @@
     ],
     "reuseCount": 19
   },
-  "reuseGuidance": "Default for text + image + CTA columns. Use text-panel for a 50/50 photo and solid text panel, image-left-narrow for a narrow photo beside a statement, captioned-image when a photo carries a source caption, dark for centred text tiles. For a statement beside a text panel without imagery use columns-intro."
+  "reuseGuidance": "Default for text + image + CTA columns. Use text-panel for a 50/50 photo and solid text panel, image-left-narrow for a narrow photo beside a statement, captioned-image when a photo carries a source caption, dark for centred text tiles. For a statement beside a text panel without imagery use columns-intro. Use media-text for alternating 50/50 image (or video poster) and heading + text rows. A cell with an image plus a single Vimeo/YouTube link becomes a video poster."
 }
