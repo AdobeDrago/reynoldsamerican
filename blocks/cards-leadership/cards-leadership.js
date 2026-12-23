@@ -67,10 +67,23 @@ export default function decorate(block) {
       close.className = 'cards-leadership-dialog-close';
       close.setAttribute('aria-label', 'Close');
       close.addEventListener('click', () => dialog.close());
-      const dialogHead = overlay.cloneNode(true);
+
+      const dialogInner = document.createElement('div');
+      dialogInner.className = 'cards-leadership-dialog-inner';
+      const rainbow = document.createElement('div');
+      rainbow.className = 'cards-leadership-dialog-rainbow';
+      rainbow.setAttribute('aria-hidden', 'true');
+
+      const dialogHead = document.createElement('div');
       dialogHead.className = 'cards-leadership-dialog-head';
-      dialogHead.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-      dialog.append(close, dialogHead, bio);
+      if (picture) dialogHead.append(picture.cloneNode(true));
+      const dialogMeta = overlay.cloneNode(true);
+      dialogMeta.className = 'cards-leadership-dialog-meta';
+      dialogMeta.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      dialogHead.append(dialogMeta);
+
+      dialogInner.append(rainbow, dialogHead, bio);
+      dialog.append(close, dialogInner);
       dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
       const open = document.createElement('button');

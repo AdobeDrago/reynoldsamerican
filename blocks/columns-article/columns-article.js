@@ -76,6 +76,14 @@ function decorateVideos(body) {
   });
 }
 
+function stripBackArrows(block) {
+  const section = block.closest('.section');
+  if (!section) return;
+  section.querySelectorAll(':scope > .default-content-wrapper > p > a:only-child').forEach((a) => {
+    a.textContent = a.textContent.replace(/^\s*←\s*/, '');
+  });
+}
+
 export default function decorate(block) {
   [...block.children].forEach((row) => {
     row.classList.add('columns-article-row');
@@ -108,4 +116,5 @@ export default function decorate(block) {
     if (main) decorateVideos(main);
   });
   optimizeImages(block);
+  stripBackArrows(block);
 }
