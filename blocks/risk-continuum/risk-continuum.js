@@ -61,7 +61,7 @@ function buildDialog(row, index) {
   closeBtn.type = 'button';
   closeBtn.className = 'risk-continuum-close';
   closeBtn.setAttribute('aria-label', 'Close dialog');
-  closeBtn.textContent = '\u00d7';
+  closeBtn.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   closeBtn.addEventListener('click', () => dialog.close());
 
   const dialogRow = document.createElement('div');
@@ -69,7 +69,11 @@ function buildDialog(row, index) {
 
   if (mediaCell) {
     const img = mediaCell.querySelector('img');
-    if (img) dialogRow.append(img);
+    if (img) {
+      // lazy images inside a closed dialog do not load reliably when it opens
+      img.loading = 'eager';
+      dialogRow.append(img);
+    }
   }
 
   const content = document.createElement('div');
