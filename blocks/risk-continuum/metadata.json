@@ -1,0 +1,32 @@
+{
+  "variantName": "risk-continuum",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "custom",
+    "structure": "image + text rows",
+    "purpose": "Interactive Risk Continuum chart whose plus buttons open per-product dialogs"
+  },
+  "contentPattern": {
+    "description": "Interactive Risk Continuum chart whose plus buttons open per-product dialogs.",
+    "rows": [
+      "Graph row (first row, required): two image-only cells, desktop graph SVG | mobile graph SVG. SVGs must keep button group IDs btn_1-btn_4 (desktop) and mobile_btn_1-mobile_btn_4 (mobile).",
+      "Product row: icon | heading (h3) + paragraph. One row per product in fixed order (Nicotine Pouches, e-cigarettes, Tobacco Heating Products, Smokeless Tobacco Products); rows map to the graph buttons in order."
+    ],
+    "structure": "Graph row first: two image-only cells, desktop graph SVG | mobile graph SVG. Product row: icon | heading (h3) + paragraph, one row per product in fixed order"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/reducing-harm/"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use only on the Reducing Harm page, in a light-grey section. Keep product row order aligned with the graph button mapping documented in the README."
+}

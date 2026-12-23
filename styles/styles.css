@@ -748,3 +748,117 @@ main:has(> .section.columns-article-container) > .section.cards-news-container >
   line-height: 1.5;
   color: #0e2b63;
 }
+
+/* reducing-harm columns-intro panel: centred text and 600 weight on highlighted word */
+main > .section.columns-intro-container:has(+ .section.brand-blue) .columns-intro-panel {
+  text-align: center;
+}
+
+main > .section.columns-intro-container:has(+ .section.brand-blue) .columns-intro-panel p strong {
+  font-weight: 600;
+  line-height: inherit;
+}
+
+/* brand-blue callout band without a heading (reducing-harm) */
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper {
+  box-sizing: border-box;
+  width: min(1550px, 90%);
+  margin: 0 auto;
+  padding: 25px;
+  background-color: #004f9f;
+  color: #fff;
+}
+
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p {
+  margin: 0;
+  font: 400 22px/1.25 var(--body-font-family);
+  letter-spacing: normal;
+  color: #fff;
+}
+
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p strong {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p strong:nth-of-type(1) {
+  color: #00b1eb;
+}
+
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p strong:nth-of-type(2) {
+  color: #396;
+}
+
+main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p strong:nth-of-type(3) {
+  color: #9c0;
+}
+
+/* light-grey highlights section (reducing-harm "Empowering Adult Smoker Choice") */
+main > .section.light-grey.highlights {
+  margin-top: 50px;
+}
+
+main > .section.light-grey.highlights:has(+ .section.light-grey) {
+  margin-bottom: 0;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper h2,
+main > .section.light-grey.risk-continuum-container > .default-content-wrapper h2 {
+  margin-bottom: 20px;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper p strong:nth-of-type(1) {
+  color: #0cf;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper p strong:nth-of-type(2) {
+  color: #f90;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper p strong:nth-of-type(3) {
+  color: #800080;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper p:nth-of-type(n + 2) {
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #777589;
+}
+
+main > .section.light-grey.highlights > .default-content-wrapper p:nth-of-type(n + 3) {
+  margin-top: 0;
+}
+
+main > .section.light-grey.risk-continuum-container:has(+ .section.light-grey) {
+  margin-bottom: 50px;
+}
+
+main > .section.light-grey.risk-continuum-container > .default-content-wrapper p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper {
+    padding: 50px;
+  }
+
+  main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p {
+    font-size: 26px;
+    line-height: 39px;
+  }
+
+  main > .section.brand-blue:not(:has(h1, h2, h3)) > .default-content-wrapper p strong {
+    font-size: 34px;
+    line-height: 51px;
+  }
+
+  main > .section.light-grey.highlights {
+    margin-top: 75px;
+  }
+
+  main > .section.light-grey.highlights > .default-content-wrapper h2,
+  main > .section.light-grey.risk-continuum-container > .default-content-wrapper h2 {
+    margin-bottom: 28px;
+  }
+}
