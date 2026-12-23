@@ -1,0 +1,137 @@
+.search {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+.search .search-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 64px;
+}
+
+.search .search-label {
+  display: block;
+}
+
+.search .search-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.search .search-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 30px;
+  background-color: #fff;
+  color: #172962;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 52px;
+  box-shadow: 0 2px 20px rgb(0 0 0 / 7%);
+}
+
+.search .search-submit {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 30px;
+  background-color: #172962;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 52px;
+  box-shadow: 0 2px 20px rgb(0 0 0 / 7%);
+  cursor: pointer;
+}
+
+.search a:any-link {
+  color: #00e;
+  text-decoration: underline;
+}
+
+.search .search-result {
+  padding: 32px 0;
+  border-bottom: 2px solid rgb(0 0 0 / 7%);
+}
+
+.search .search-result + .search-result {
+  margin-top: 16px;
+}
+
+.search .search-result h2 {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #000;
+}
+
+.search .search-summary p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #000;
+}
+
+.search .search-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.search .search-pagination .search-page-current {
+  color: #000;
+  text-decoration: none;
+}
+
+.search .search-empty {
+  font-size: 16px;
+  line-height: 24px;
+  color: #000;
+}
+
+@media (width >= 768px) {
+  .search .search-form {
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+  }
+
+  .search .search-field,
+  .search .search-submit {
+    height: 60px;
+    font-size: 24px;
+    line-height: 60px;
+  }
+}

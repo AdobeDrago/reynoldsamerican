@@ -61,6 +61,17 @@
   color: #152c60;
 }
 
+.columns-intro .columns-intro-statement p {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: #777589;
+}
+
+.columns-intro .columns-intro-statement * + p {
+  margin-top: 20px;
+}
+
 .columns-intro .columns-intro-statement h3 {
   color: #0e2b63;
 }
@@ -100,9 +111,27 @@
     flex: 1 1 0;
   }
 
+  .columns-intro .columns-intro-statement p {
+    font-size: 19px;
+    line-height: 28px;
+    letter-spacing: normal;
+  }
+
+  .columns-intro .columns-intro-statement * + p {
+    margin-top: 28px;
+  }
+
   .columns-intro .columns-intro-panel {
     font-size: 19px;
     line-height: 28px;
     letter-spacing: normal;
+  }
+}
+
+@media (width > 1500px) {
+  .columns-intro .columns-intro-statement p,
+  .columns-intro .columns-intro-panel {
+    font-size: 22px;
+    line-height: 33px;
   }
 }

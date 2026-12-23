@@ -1,0 +1,33 @@
+{
+  "variantName": "search",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + button + results list",
+    "purpose": "Site search results over the query index with ranked, paginated results"
+  },
+  "contentPattern": {
+    "description": "Site search results over the query index with ranked, paginated results.",
+    "rows": [
+      "Row 1: link whose URL is the query index (default /query-index.json).",
+      "Row 2: search input placeholder text.",
+      "Row 3: submit button label. Term is read from ?s= or ?q=; pagination uses ?page= (10 results per page)."
+    ],
+    "structure": "Row 1: query index link. Row 2: input placeholder. Row 3: submit label"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.reynoldsamerican.com/?s="
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use once on the /search page. Header search submits ?s= and the news filter submits ?q=; both are supported."
+}
