@@ -1,0 +1,112 @@
+/* era-legend: values measured on reynoldsamerican.com/our-history (1440 / 375) */
+main > .section.era-legend-container {
+  position: sticky;
+  top: var(--era-legend-top, 0);
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(255 255 255);
+  box-shadow: rgb(217 217 217 / 25%) 0 4px 4px 0;
+}
+
+main > .section.era-legend-container > .era-legend-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* colour strip on top of the bar (stays visible while it sticks) */
+.era-legend::before {
+  display: block;
+  height: 15px;
+  background-image:
+    linear-gradient(90deg, #0e2b63 42%, transparent 42%),
+    linear-gradient(90deg, #004f9f 58%, transparent 58%),
+    linear-gradient(90deg, #10b0e6 72%, transparent 72%),
+    linear-gradient(90deg, #c6c8ca 81%, transparent 81%),
+    linear-gradient(90deg, #ec230e 90%, transparent 90%),
+    linear-gradient(90deg, #ae1e23 100%, transparent);
+  content: '';
+}
+
+.era-legend ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  padding: 24px max(5%, calc((100% - 1296px) / 2));
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.era-legend ul::-webkit-scrollbar {
+  display: none;
+}
+
+.era-legend li {
+  flex: none;
+}
+
+/* one colour per link, in order: green, pink, orange, navy */
+.era-legend li:nth-child(4n + 1) {
+  --era-legend-color: rgb(79 175 70);
+}
+
+.era-legend li:nth-child(4n + 2) {
+  --era-legend-color: rgb(231 36 129);
+}
+
+.era-legend li:nth-child(4n + 3) {
+  --era-legend-color: rgb(239 125 0);
+}
+
+.era-legend li:nth-child(4n + 4) {
+  --era-legend-color: rgb(15 43 100);
+}
+
+.era-legend a:any-link {
+  display: flex;
+  gap: 12px;
+  color: var(--era-legend-color);
+  font-family: Aeroport, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.64px;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.era-legend a::before {
+  content: '';
+  flex: none;
+  align-self: flex-start;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background-color: currentcolor;
+  opacity: 0.7;
+}
+
+.era-legend a[aria-current='true'],
+.era-legend a:hover,
+.era-legend a[aria-current='true']::before,
+.era-legend a:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .era-legend a:any-link,
+  .era-legend a::before {
+    transition: opacity 0.3s ease-in-out;
+  }
+}
+
+@media (width >= 900px) {
+  .era-legend a:any-link {
+    gap: 20px;
+  }
+}

@@ -36,6 +36,10 @@
     {
       "class": "white-cards",
       "label": "White Cards"
+    },
+    {
+      "class": "video",
+      "label": "Video"
     }
   ],
   "memberVariantIds": [
@@ -73,5 +77,5 @@
     ],
     "reuseCount": 25
   },
-  "reuseGuidance": "Use for horizontally sliding lists of news or article teasers (3 visible on desktop). Add (white-cards) when the cards sit in boxes on a tinted section. For a static grid of news use cards-news."
+  "reuseGuidance": "Use for horizontally sliding lists of news or article teasers (3 visible on desktop). Add (white-cards) when the cards sit in boxes on a tinted section. For a static grid of news use cards-news. Add (video) for a slider of video thumbnails whose titles link to Vimeo/YouTube: a click opens the video in a modal."
 }

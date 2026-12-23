@@ -444,6 +444,32 @@ main .section.dark:has(+ .columns-intro-container) {
   margin-bottom: 0;
 }
 
+/* section style "no-rainbow": a dark band without the colour strip and bottom gap
+   (e.g. the Our History title band, whose strip is drawn by the era-legend bar below it) */
+main .section.dark.no-rainbow {
+  margin-bottom: 0;
+}
+
+main .section.dark.no-rainbow::after {
+  display: none;
+}
+
+/* section style "heading-band": dark band holding a section heading (Our History "Timeline");
+   64px above, flush on the next section, no colour strip. The source keeps 44px at every width. */
+main .section.dark.heading-band {
+  margin: 64px 0 0;
+}
+
+main .section.dark.heading-band::after {
+  display: none;
+}
+
+main .section.dark.heading-band h2 {
+  margin: 0;
+  font: 700 44px/48px var(--heading-font-family);
+  color: #fff;
+}
+
 /* general content: inner-page body sections (.general-content on live) */
 main > .section:not(.rainbow, .explore, .news, .rule, .dark, .carousel-news-container) > .default-content-wrapper {
   width: min(1550px, 90%);

@@ -28,11 +28,17 @@ const splitSections = (root) => {
 };
 const isMetadata = (el) => el.tagName === 'TABLE' && tableName(el) === 'section metadata';
 const sectionText = (s) => s.filter((el) => !isMetadata(el)).map((el) => el.textContent).join(' ').replace(/\s+/g, ' ').trim();
-const setStyle = (s, style, document) => {
+const setStyle = (s, style, document) => setMetadata(s, style ? { style } : null, document);
+// replaces the section's Section Metadata with these rows ({ style, id }); null drops it
+const setMetadata = (s, cells, document) => {
   const kept = s.filter((el) => !isMetadata(el));
-  if (style) kept.push(WebImporter.Blocks.createBlock(document, { name: 'Section Metadata', cells: { style } }));
+  if (cells) kept.push(WebImporter.Blocks.createBlock(document, { name: 'Section Metadata', cells }));
   return kept;
 };
+// block tables are named "columns-media (media-text)" or "Columns Media (media-text)": compare loosely
+const norm = (t) => t.replace(/-/g, ' ').replace(/\s+/g, ' ');
+const isBlock = (el, name) => el.tagName === 'TABLE' && norm(tableName(el)).startsWith(norm(name));
+const hasBlock = (s, name) => s.some((el) => isBlock(el, name));
 const writeSections = (main, sections, document) => {
   main.replaceChildren();
   sections.forEach((s, i) => {
@@ -47,6 +53,10 @@ const CORRECTIONS = {
     // block (built from the era subnav at the top) moves under the navy "Timeline" heading
     // band; the "Job Growth" section loses the navy style meant for that band; the empty
     // section left holding only a stray style is dropped.
+    // Then: the era-legend bar gets its own section right under the title band (which drops
+    // its colour strip, drawn by the bar); the intro row carries the #growing-america anchor
+    // and the bar's 64px gap; the row under the video carousel has no top space; the
+    // "Timeline" band is a heading band.
     (main, document) => {
       let sections = splitSections(main);
       const timelineIdx = sections.findIndex((s) => s.some((el) => el.tagName === 'TABLE' && tableName(el).startsWith('timeline')));
@@ -64,6 +74,27 @@ const CORRECTIONS = {
       sections.splice(sections.indexOf(timeline), 1);
       const heading = sections.findIndex((s) => sectionText(s) === 'Timeline');
       sections.splice(heading + 1, 0, timeline);
+
+      const legendSection = sections.find((s) => hasBlock(s, 'era-legend'));
+      if (legendSection) {
+        const legend = legendSection.find((el) => isBlock(el, 'era-legend'));
+        sections = sections.map((s) => (s === legendSection ? s.filter((el) => el !== legend) : s))
+          .filter((s) => sectionText(s) !== '' || s.some((el) => el.tagName === 'TABLE' && !isMetadata(el)));
+        const title = sections.findIndex((s) => sectionText(s) === 'Our History');
+        sections.splice(title + 1, 0, [legend]);
+      }
+      sections = sections.map((s) => {
+        const text = sectionText(s);
+        if (text === 'Our History') return setStyle(s, 'dark, no-rainbow', document);
+        if (text === 'Timeline') return setStyle(s, 'dark, heading-band', document);
+        return s;
+      });
+      const intro = sections.findIndex((s) => hasBlock(s, 'columns media (media-text)'));
+      if (intro >= 0) sections[intro] = setMetadata(sections[intro], { style: 'space-top-s', id: 'growing-america' }, document);
+      const carousel = sections.findIndex((s) => hasBlock(s, 'carousel news (video)'));
+      if (carousel >= 0 && sections[carousel + 1] && hasBlock(sections[carousel + 1], 'columns media (media-text)')) {
+        sections[carousel + 1] = setStyle(sections[carousel + 1], 'space-top-none', document);
+      }
       writeSections(main, sections, document);
     },
   ],

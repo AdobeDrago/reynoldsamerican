@@ -1,0 +1,33 @@
+{
+  "variantName": "era-legend",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "sparse",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link list",
+    "purpose": "Sticky bar of jump links to sections of a long page, current one highlighted on scroll"
+  },
+  "contentPattern": {
+    "structure": "One row per link; each holds one link to an id on the page (#growing-america, #establishing-the-foundation)",
+    "rows": [
+      {
+        "name": "link",
+        "repeat": true,
+        "cells": [
+          "link to #id"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "usage": {
+    "pagesUsing": [
+      "https://www.reynoldsamerican.com/our-history/"
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use in its own section right under the title band of a long page with anchored sections (timeline eras get ids from their names; other sections via Section Metadata id). Give the title band the style dark, no-rainbow."
+}

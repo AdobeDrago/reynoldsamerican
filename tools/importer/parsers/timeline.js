@@ -13,13 +13,16 @@
  *
  * Rows (block contract): era row [h3 years + p name]; image row [img | caption];
  * entry row [h4 date + body]; quote row [blockquote]. Rows keep their natural cell
- * count - the block treats one-cell rows as era/entry/quote rows.
+ * count - the block treats one-cell rows as era/entry/quote rows. An item whose source width
+ * (.item--size-small|medium|large) differs from the block default (images and entries medium,
+ * quotes large) gets a last cell with that size.
  *
  * Instances:
- *  - div.anniversary__subnav (era legend links)  -> the whole timeline is built from
- *    every .anniversary__period on the page, as 'timeline (era-legend, pager)' (the
- *    source has a jump-link legend and per-era sliders); the consumed period markup is
- *    removed so it is not imported a second time as default content.
+ *  - div.anniversary__subnav (era jump links)    -> an 'era-legend' block (one row per subnav
+ *    link, e.g. "Growing America" -> #growing-america) followed by the whole timeline, built
+ *    from every .anniversary__period on the page as 'timeline (pager)'; the consumed period
+ *    markup is removed so it is not imported a second time as default content. The page
+ *    corrections move the era-legend block into its own section under the title band.
  *  - .slick-dots / nav-only element (pager)      -> builds the timeline the same way if
  *    the periods are still on the page; otherwise it is slider chrome and is removed.
  *  - div.anniversary__period itself              -> a timeline of that era only.
@@ -78,12 +81,15 @@ function periodRows(period, document) {
   items.forEach((item) => {
     const type = item.querySelector('[class*="item--type-"]') || item;
     const isQuote = /item--type-quote/.test(type.className);
+    const sizeMatch = item.className.match(/item--size-(small|medium|large)/);
+    const size = sizeMatch ? sizeMatch[1] : null;
+    const sized = (row, byDefault) => (size && size !== byDefault ? [...row, size] : row);
     const media = item.querySelector('.item__media');
     if (media) {
       const img = imgFrom(media, document);
       if (img) {
         const cap = captionFrom(media.querySelector('figure') || media, document);
-        rows.push(cap ? [img, cap] : [img]);
+        rows.push(sized(cap ? [img, cap] : [img], 'medium'));
       }
       return;
     }
@@ -93,7 +99,7 @@ function periodRows(period, document) {
       if (!parts.length) return;
       const bq = document.createElement('blockquote');
       bq.append(...parts);
-      rows.push([bq]);
+      rows.push(sized([bq], 'large'));
       return;
     }
     const titleEl = item.querySelector('.item__title');
@@ -106,7 +112,7 @@ function periodRows(period, document) {
       entry.push(h4);
     }
     entry.push(...parts);
-    rows.push([entry]);
+    rows.push(sized([entry], 'medium'));
   });
   return rows;
 }
@@ -122,11 +128,20 @@ export default function parse(element, { document }) {
     // legend / pager chrome: build the timeline from the eras on the page
     periods = [...document.querySelectorAll('.anniversary__period')];
     consumeOthers = true;
-    if (element.matches('.anniversary__subnav') || element.querySelector('.anniversary__period-list')) {
-      name = 'timeline (era-legend, pager)';
-    } else {
-      name = 'timeline (pager)';
-    }
+    name = 'timeline (pager)';
+  }
+
+  let legend = null;
+  if (element.matches('.anniversary__subnav')) {
+    const rows = [...element.querySelectorAll('a[href^="#"]')]
+      .filter((a) => a.getAttribute('href').length > 1 && clean(a.textContent))
+      .map((a) => {
+        const link = document.createElement('a');
+        link.href = a.getAttribute('href');
+        link.textContent = clean(a.textContent);
+        return [link];
+      });
+    if (rows.length) legend = WebImporter.Blocks.createBlock(document, { name: 'era-legend', cells: rows });
   }
 
   const cells = [];
@@ -135,12 +150,14 @@ export default function parse(element, { document }) {
   if (!cells.length) {
     // nothing left to build (eras already imported by the legend instance): this is
     // only slider navigation chrome
-    element.remove();
+    if (legend) element.replaceWith(legend);
+    else element.remove();
     return;
   }
 
   if (consumeOthers) periods.forEach((p) => { if (!p.contains(element)) p.remove(); });
 
   const block = WebImporter.Blocks.createBlock(document, { name, cells });
-  element.replaceWith(block);
+  if (legend) element.replaceWith(legend, block);
+  else element.replaceWith(block);
 }
