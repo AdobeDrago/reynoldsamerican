@@ -1,1 +1,27 @@
 /* add global styles that can be loaded post LCP here */
+
+/*
+ * OneTrust cookie banner, phones only: show about three lines of the policy text and let the
+ * rest scroll inside the banner. At full height the text block is larger than the first screen
+ * of short pages (media-center, search, reducing-harm, news categories), so it became their
+ * Largest Contentful Paint when the banner appeared seconds after load. The full text and its
+ * Privacy Policy link stay available; the fade shows there is more to read.
+ */
+@media (width < 600px) {
+  #onetrust-banner-sdk #onetrust-policy-text {
+    max-height: 4.5em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* sits over the last visible line until the visitor scrolls to the end */
+  #onetrust-banner-sdk #onetrust-policy-text::after {
+    content: '';
+    display: block;
+    position: sticky;
+    bottom: 0;
+    height: 1.5em;
+    background: linear-gradient(rgb(255 255 255 / 0%), rgb(255 255 255));
+    pointer-events: none;
+  }
+}
