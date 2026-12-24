@@ -54,6 +54,44 @@ body.media-modal-open {
   object-fit: contain;
 }
 
+/* text: white panel with the close button in its top-right corner (timeline "Read more…") */
+.media-modal.media-modal-text-dialog {
+  width: min(600px, calc(100vw - 40px));
+  height: fit-content;
+  max-height: calc(100vh - 80px);
+  margin: auto;
+  background-color: #fff;
+}
+
+.media-modal.media-modal-text-dialog[open] {
+  display: flex;
+}
+
+.media-modal-text {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 80px 40px 40px;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.media-modal-text p {
+  margin: 0 0 24px;
+}
+
+.media-modal-text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (width < 600px) {
+  .media-modal-text {
+    padding: 70px 20px 24px;
+  }
+}
+
 .media-modal-close {
   position: fixed;
   top: 0;
@@ -71,4 +109,9 @@ body.media-modal-open {
 .media-modal-close:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -4px;
+}
+
+/* text panel: the close button sits on the panel, not the viewport corner */
+.media-modal-text-dialog .media-modal-close {
+  position: absolute;
 }

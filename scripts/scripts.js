@@ -143,6 +143,22 @@ function decorateButtons(main) {
 }
 
 /**
+ * Marks links that sit inside running text (a paragraph or list item that has text besides its
+ * links) with `inline-link`, so they are underlined and not told apart by colour alone. Links
+ * that are the whole paragraph (buttons, "Back", card titles) are left alone.
+ * @param {HTMLElement} main The main container element
+ */
+function decorateInlineLinks(main) {
+  main.querySelectorAll('p a[href], li a[href]').forEach((a) => {
+    if (a.classList.contains('button') || a.querySelector('img, picture, svg')) return;
+    const holder = a.closest('p, li');
+    const others = [...holder.querySelectorAll('a')]
+      .reduce((text, link) => text.replace(link.textContent, ''), holder.textContent);
+    if (others.trim()) a.classList.add('inline-link');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -153,6 +169,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateInlineLinks(main);
 }
 
 /**

@@ -170,6 +170,11 @@ a:hover {
   text-decoration: underline;
 }
 
+/* links inside running text (marked by scripts.js): underlined, not told apart by colour alone */
+main a.inline-link:any-link {
+  text-decoration: underline;
+}
+
 /* buttons */
 p.button-wrapper {
   margin: 12px 0;

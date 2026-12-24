@@ -9,6 +9,8 @@ import { createOptimizedPicture, toClassName } from '../../scripts/aem.js';
  *   - Image row: image | caption.
  *   - Entry row: one cell with a date heading (h4) and body paragraphs.
  *   - Quote row: one cell holding a blockquote.
+ *   - Entry and quote rows can have a second cell with the full text: it adds a "Read more…"
+ *     button that shows that text in a dialog.
  *   - Any item row may end with a cell reading small, medium or large (item width on desktop);
  *     such a cell is always read as the size, never as a caption.
  * Rows before the first era row form an untitled era. Each era gets an id from its name
@@ -28,6 +30,34 @@ function optimize(scope) {
 }
 
 const SIZES = ['small', 'medium', 'large'];
+
+/**
+ * Optional "Read more…" for an entry or quote: the row's second cell holds the full text, kept
+ * in the page (hidden) and shown in a dialog, as on the source timeline.
+ * @param {Element} item the entry or quote element the button is added to
+ * @param {Element} cell the authored full-text cell
+ * @param {string} title dialog name (the entry's date), empty for quotes
+ */
+function addReadMore(item, cell, title) {
+  if (!cell || !cell.textContent.trim()) return;
+  const full = document.createElement('div');
+  full.className = 'timeline-more';
+  full.hidden = true;
+  full.append(...cell.childNodes);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'timeline-read-more';
+  button.textContent = 'Read more…';
+  button.setAttribute('aria-haspopup', 'dialog');
+  if (title) button.setAttribute('aria-label', `Read more about ${title}`);
+  button.addEventListener('click', async () => {
+    const { openMediaModal } = await import('../../scripts/media-modal.js');
+    const content = document.createElement('div');
+    content.append(...[...full.childNodes].map((n) => n.cloneNode(true)));
+    openMediaModal({ text: content, title: title || 'Read more' });
+  });
+  item.append(button, full);
+}
 
 function classifyCells(row, cells) {
   const first = cells[0];
@@ -61,10 +91,11 @@ function classifyCells(row, cells) {
     figure.append(zoom);
     return { type: 'figure', node: figure };
   }
-  if (cells.length === 1 && first.querySelector(':scope > blockquote')) {
+  if (cells.length <= 2 && first.querySelector(':scope > blockquote')) {
     const div = document.createElement('div');
     div.className = 'timeline-quote';
     div.append(...first.childNodes);
+    addReadMore(div, cells[1], '');
     return { type: 'quote', node: div };
   }
   const heading = first.querySelector(':scope > h1, :scope > h2, :scope > h3');
@@ -74,7 +105,12 @@ function classifyCells(row, cells) {
   if (!row.textContent.trim()) return null;
   const div = document.createElement('div');
   div.className = 'timeline-entry';
-  cells.forEach((c) => div.append(...c.childNodes));
+  div.append(...first.childNodes);
+  // entry | full text: the second cell is the "Read more…" text; any further cells are kept
+  const [, full, ...rest] = cells;
+  rest.forEach((c) => div.append(...c.childNodes));
+  const date = div.querySelector('h4, h5, h6')?.textContent.replace(/\s+/g, ' ').trim() || '';
+  addReadMore(div, full, date);
   return { type: 'entry', node: div };
 }
 

@@ -12,7 +12,8 @@
  *   Cloned slides (.tns-slide-cloned / .slick-cloned) are skipped.
  *
  * Rows (block contract): era row [h3 years + p name]; image row [img | caption];
- * entry row [h4 date + body]; quote row [blockquote]. Rows keep their natural cell
+ * entry row [h4 date + body]; quote row [blockquote]. An entry or quote with a "Read more…"
+ * (.item__read-more) gets a second cell with that full text. Rows keep their natural cell
  * count - the block treats one-cell rows as era/entry/quote rows. An item whose source width
  * (.item--size-small|medium|large) differs from the block default (images and entries medium,
  * quotes large) gets a last cell with that size.
@@ -58,6 +59,17 @@ function bodyParts(textEl) {
   return [...textEl.children].filter((c) => clean(c.textContent) || c.querySelector('img'));
 }
 
+// "Read more…" text: .item__read-more > .read-more-modal-content holds the entry's full text
+// (shown in a modal on the source). Returned as the row's second cell, or null.
+function readMoreCell(item, document) {
+  const content = item.querySelector('.item__read-more .read-more-modal-content');
+  const parts = bodyParts(content);
+  if (!parts.length) return null;
+  const cell = document.createElement('div');
+  cell.append(...parts);
+  return cell;
+}
+
 function periodRows(period, document) {
   const rows = [];
   const years = period.querySelector('.anniversary__period-top .years, .years');
@@ -94,12 +106,14 @@ function periodRows(period, document) {
       return;
     }
     const text = item.querySelector('.item__text');
+    const more = readMoreCell(item, document);
+    const withMore = (row) => (more ? [...row, more] : row);
     if (isQuote) {
       const parts = bodyParts(text);
       if (!parts.length) return;
       const bq = document.createElement('blockquote');
       bq.append(...parts);
-      rows.push(sized([bq], 'large'));
+      rows.push(sized(withMore([bq]), 'large'));
       return;
     }
     const titleEl = item.querySelector('.item__title');
@@ -112,7 +126,7 @@ function periodRows(period, document) {
       entry.push(h4);
     }
     entry.push(...parts);
-    rows.push(sized([entry], 'medium'));
+    rows.push(sized(withMore([entry]), 'medium'));
   });
   return rows;
 }

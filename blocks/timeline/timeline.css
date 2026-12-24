@@ -190,6 +190,11 @@
   line-height: 27px;
 }
 
+/* no gap between the text and its "Read more…" */
+.timeline .timeline-entry p:has(+ .timeline-read-more) {
+  margin-bottom: 0;
+}
+
 .timeline .timeline-entry p:last-child,
 .timeline .timeline-entry .prosemirror-editor:last-child p {
   margin-bottom: 0;
@@ -197,6 +202,35 @@
 
 .timeline .timeline-entry a:any-link {
   color: rgb(14 43 99);
+}
+
+/* "Read more…" (opens the entry's full text in a dialog), straight under the text as on the source */
+.timeline .timeline-read-more {
+  align-self: flex-start;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: rgb(14 43 99);
+  font: inherit;
+  font-size: 18px;
+  line-height: 27px;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.timeline .timeline-quote .timeline-read-more {
+  color: rgb(255 255 255);
+}
+
+.timeline .timeline-read-more:hover {
+  text-decoration-thickness: 2px;
+}
+
+.timeline .timeline-read-more:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
 }
 
 /* pager: prev / next arrows in the era header, dots below the track */

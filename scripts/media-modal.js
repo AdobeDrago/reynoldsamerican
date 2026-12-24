@@ -46,15 +46,26 @@ function getDialog() {
   return dialog;
 }
 
-/** Opens a video (Vimeo/YouTube link) or an image (URL, picture or img) in a modal. */
-export async function openMediaModal({ video, image, title = '' }) {
+/**
+ * Opens a video (Vimeo/YouTube link), an image (URL, picture or img) or text (an element whose
+ * content is shown in a white panel) in a modal. `title` names the dialog for screen readers.
+ */
+export async function openMediaModal({
+  video, image, text, title = '',
+}) {
   // styles first, so the first open never shows an unstyled dialog
   styles = styles || loadCSS(`${window.hlx.codeBasePath}/styles/media-modal.css`);
   await styles;
   const modal = getDialog();
   const body = modal.querySelector('.media-modal-body');
+  modal.classList.toggle('media-modal-text-dialog', Boolean(text));
+  if (title) modal.setAttribute('aria-label', title);
+  else modal.removeAttribute('aria-label');
   const src = video && videoEmbedUrl(video);
-  if (src) {
+  if (text) {
+    body.className = 'media-modal-body media-modal-text';
+    body.replaceChildren(...text.childNodes);
+  } else if (src) {
     const iframe = document.createElement('iframe');
     iframe.src = src;
     iframe.title = title || 'Video player';
