@@ -79,7 +79,15 @@ export default function decorate(block) {
     const url = new URL(img.src, window.location.href);
     if (textList || url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
     const width = img.closest('.cards-news-featured') ? '1200' : '750';
-    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width }]));
+    const picture = createOptimizedPicture(img.src, img.alt, false, [{ width }]);
+    // keep the authored dimensions so the browser reserves the space before the image loads
+    const { width: authoredWidth, height: authoredHeight } = img.attributes;
+    if (authoredWidth && authoredHeight) {
+      const optimizedImg = picture.querySelector('img');
+      optimizedImg.setAttribute('width', authoredWidth.value);
+      optimizedImg.setAttribute('height', authoredHeight.value);
+    }
+    img.closest('picture').replaceWith(picture);
   });
   block.replaceChildren(ul);
 }

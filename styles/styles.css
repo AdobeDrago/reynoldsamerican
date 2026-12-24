@@ -52,13 +52,22 @@
   --heading-font-size-xs: 20px;
 
   /* nav height */
-  --nav-height: 125px;
+  --nav-height: 188px;
 }
 
 /* fallback face dropped: the parity gate compares the computed font-family string exactly (source: "Aeroport, sans-serif") */
 
+/* the header utility bar wraps to two lines on phones */
+@media (width < 500px) {
+  :root {
+    --nav-height: 209px;
+  }
+}
+
 @media (width >= 900px) {
   :root {
+    --nav-height: 220px;
+
     /* body sizes */
     --body-font-size-m: 14px;
     --body-font-size-s: 14px;
