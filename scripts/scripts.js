@@ -231,4 +231,16 @@ async function loadPage() {
   window.setTimeout(() => loadDelayed(), 3000);
 }
 
-loadPage();
+/**
+ * The source site serves search results at /?s=term. Here results live at /search, so send
+ * homepage requests carrying an `s` param there (keeps the query).
+ * @returns {boolean} true when a redirect started
+ */
+function redirectLegacySearch() {
+  const { pathname, search, hash } = window.location;
+  if (pathname !== '/' || !new URLSearchParams(search).has('s')) return false;
+  window.location.replace(`/search${search}${hash}`);
+  return true;
+}
+
+if (!redirectLegacySearch()) loadPage();
