@@ -910,3 +910,15 @@ main > .section.light-grey.risk-continuum-container > .default-content-wrapper p
     margin-bottom: 28px;
   }
 }
+
+main > .section.highlights:not(.light-grey) > .default-content-wrapper p:nth-of-type(2) strong {
+  color: #00b1eb;
+}
+
+main > .section.highlights:not(.light-grey) > .default-content-wrapper p:nth-of-type(4) strong {
+  color: #50af47;
+}
+
+main > .section.highlights:not(.light-grey) > .default-content-wrapper p:nth-of-type(6) strong {
+  color: #ef7d00;
+}

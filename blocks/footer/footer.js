@@ -36,8 +36,13 @@ function decorateItems(head, items) {
     links.forEach((a) => {
       const host = Object.keys(SOCIAL).find((h) => a.href.includes(h));
       const link = el('a', { href: a.href, 'aria-label': a.textContent.trim() });
-      if (host && SOCIAL[host]) link.append(el('img', { src: `${IMG}/${SOCIAL[host]}`, alt: a.textContent.trim() }));
-      else link.innerHTML = X_ICON;
+      if (host && SOCIAL[host]) {
+        link.append(el('img', {
+          src: `${IMG}/${SOCIAL[host]}`, alt: a.textContent.trim(), width: '16', height: '16',
+        }));
+      } else {
+        link.innerHTML = X_ICON;
+      }
       box.append(link);
     });
   } else if (text.includes('stock')) {
