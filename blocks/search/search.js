@@ -9,13 +9,15 @@ function getSearchParams() {
   const query = (params.get('s') ?? params.get('q') ?? '').trim();
   const rawPage = Number.parseInt(params.get('page') || '1', 10);
   const page = Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage;
-  return { query, page };
+  // `/?s` with no term lists everything, as the source (WordPress) does
+  const browseAll = !query && params.has('s');
+  return { query, page, browseAll };
 }
 
-function buildSearchUrl(query, page) {
+function buildSearchUrl(query, page, browseAll = false) {
   const url = new URL(window.location.href);
   url.searchParams.delete('q');
-  if (query) {
+  if (query || browseAll) {
     url.searchParams.set('s', query);
   } else {
     url.searchParams.delete('s');
@@ -52,9 +54,9 @@ function scoreEntry(item, terms) {
   }, 0);
 }
 
-function filterEntries(entries, query) {
+function filterEntries(entries, query, browseAll = false) {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!terms.length) return [];
+  if (!terms.length && !browseAll) return [];
   return entries
     .filter((item) => {
       const path = (item.path || '').toLowerCase();
@@ -118,7 +120,7 @@ function createResultArticle(item) {
   return article;
 }
 
-function createPaginationNav(query, current, total, onNavigate) {
+function createPaginationNav(query, current, total, onNavigate, browseAll = false) {
   if (total <= 1) return null;
 
   const nav = document.createElement('nav');
@@ -128,11 +130,11 @@ function createPaginationNav(query, current, total, onNavigate) {
   const makeLink = (label, targetPage, className) => {
     const a = document.createElement('a');
     a.className = className;
-    a.href = buildSearchUrl(query, targetPage).toString();
+    a.href = buildSearchUrl(query, targetPage, browseAll).toString();
     a.textContent = label;
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      onNavigate(query, targetPage);
+      onNavigate(query, targetPage, browseAll);
     });
     return a;
   };
@@ -211,17 +213,17 @@ export default async function decorate(block) {
 
   block.append(form, resultsContainer);
 
-  async function render(query, page, pushHistory = false) {
+  async function render(query, page, pushHistory = false, browseAll = false) {
     input.value = query;
     if (pushHistory) {
-      window.history.pushState({}, '', buildSearchUrl(query, page));
+      window.history.pushState({}, '', buildSearchUrl(query, page, browseAll));
     }
 
     resultsContainer.textContent = '';
-    if (!query) return;
+    if (!query && !browseAll) return;
 
     const entries = await fetchIndex(indexUrl);
-    const matches = filterEntries(entries, query);
+    const matches = filterEntries(entries, query, browseAll);
 
     if (!matches.length) {
       const empty = document.createElement('div');
@@ -240,10 +242,10 @@ export default async function decorate(block) {
       resultsContainer.append(createResultArticle(item));
     });
 
-    const pagination = createPaginationNav(query, safePage, totalPages, (q, p) => {
-      render(q, p, true);
+    const pagination = createPaginationNav(query, safePage, totalPages, (q, p, all) => {
+      render(q, p, true, all);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }, browseAll);
     if (pagination) {
       resultsContainer.append(pagination);
     }
@@ -251,14 +253,14 @@ export default async function decorate(block) {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    render(input.value.trim(), 1, true);
+    render(input.value.trim(), 1, true, true);
   });
 
   window.addEventListener('popstate', () => {
-    const { query, page } = getSearchParams();
-    render(query, page, false);
+    const { query, page, browseAll } = getSearchParams();
+    render(query, page, false, browseAll);
   });
 
   const initial = getSearchParams();
-  await render(initial.query, initial.page, false);
+  await render(initial.query, initial.page, false, initial.browseAll);
 }

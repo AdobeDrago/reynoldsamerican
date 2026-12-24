@@ -8,7 +8,6 @@ test/*
 sync-block-collection.sh
 import-work/
 
-docs/*
 catalog/
 
 # migration tooling (not served)
