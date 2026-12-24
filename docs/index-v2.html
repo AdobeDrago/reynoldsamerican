@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reynolds American — EDS Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=optional" rel="stylesheet">
+<style>
+  :root {
+    /* Brand — swap these four for the project's own brand if it has one;
+       otherwise leave the Adobe Drago default navy/blue below. */
+    --brand-navy: #003b71;
+    --brand-blue: #0074ad;
+    --brand-blue-hover: #005a87;
+    --brand-text: #0d1c3d;
+    --brand-grey-text: #677083;
+    --brand-pale-blue: #f0f7fa;
+    --accent: var(--brand-blue);
+
+    --gray-50: #ffffff;
+    --gray-75: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #eaeaea;
+    --gray-300: #e1e1e1;
+    --gray-400: #cacaca;
+    --gray-500: #b3b3b3;
+    --gray-600: #8e8e8e;
+    --gray-700: #6e6e6e;
+    --gray-800: #4b4b4b;
+    --gray-900: #2c2c2c;
+
+    --font: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: 'Source Code Pro', 'Fira Mono', 'Courier New', monospace;
+    --sidebar-width: 248px;
+    --content-max: 860px;
+    --header-h: 56px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  .topnav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--header-h);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    z-index: 100;
+    box-shadow: 0 1px 0 var(--gray-200);
+  }
+  .topnav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .topnav-logo .mark {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .topnav-divider { width: 1px; height: 20px; background: var(--gray-300); }
+  .topnav-title {
+    color: var(--gray-800);
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .topnav-badge {
+    margin-left: auto;
+    background: var(--brand-pale-blue);
+    color: var(--brand-blue);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; margin-top: var(--header-h); min-height: calc(100vh - var(--header-h)); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    border-right: 1px solid var(--gray-200);
+    background: var(--gray-75);
+    padding: 24px 0 40px;
+  }
+  .sidebar-section { margin-bottom: 8px; }
+  .sidebar-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-600);
+    padding: 8px 20px 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 20px;
+    font-size: 13px;
+    color: var(--gray-800);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: background 0.1s, color 0.1s, border-color 0.1s;
+  }
+  .sidebar-link:hover { background: var(--gray-200); color: var(--gray-900); }
+  .sidebar-link.active {
+    background: var(--brand-pale-blue);
+    color: var(--brand-blue);
+    border-left-color: var(--brand-blue);
+    font-weight: 700;
+  }
+  .sidebar-link .icon { width: 16px; height: 16px; opacity: 0.6; flex-shrink: 0; }
+  .sidebar-link.active .icon { opacity: 1; }
+
+  /* ── MAIN ── */
+  .main { flex: 1; min-width: 0; padding: 48px 56px 80px; }
+  .main-inner { max-width: var(--content-max); }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    scroll-margin-top: var(--header-h);
+    margin-bottom: 48px;
+  }
+  .page-hero-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--brand-blue);
+    margin-bottom: 8px;
+  }
+  .page-hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .page-hero-sub { font-size: 16px; color: var(--gray-700); max-width: 640px; line-height: 1.5; }
+
+  /* ── SECTIONS ── */
+  .doc-section { margin-bottom: 56px; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .doc-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .section-rule { height: 1px; background: var(--gray-200); margin: 12px 0 24px; }
+  .doc-section h3 { font-size: 14px; font-weight: 700; color: var(--gray-900); margin: 24px 0 8px; }
+  .doc-section p { font-size: 14px; color: var(--gray-800); margin-bottom: 12px; line-height: 1.65; }
+
+  /* ── SECTION ICON BADGE ── */
+  .section-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: #e9f1fc; color: var(--brand-blue); }
+  .icon-navy   { background: #e6eef7; color: var(--brand-navy); }
+  .icon-green  { background: #eaf6f1; color: #268e6c; }
+  .icon-purple { background: #f3edfb; color: #7240ab; }
+  .icon-seafoam{ background: #e6f4f4; color: #16878c; }
+  .icon-orange { background: #fff4e5; color: #da7b11; }
+
+  /* ── URL CARDS ── */
+  .url-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .url-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .url-card:hover { border-color: var(--brand-blue); box-shadow: 0 0 0 1px var(--brand-blue); }
+  .url-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .url-card-label .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-blue   { background: var(--brand-blue); }
+  .dot-navy   { background: var(--brand-navy); }
+  .dot-green  { background: #268e6c; }
+  .dot-orange { background: #da7b11; }
+  .url-card-title { font-size: 13px; font-weight: 700; color: var(--gray-900); }
+  .url-card-url { font-size: 12px; font-family: var(--mono); color: var(--brand-blue); word-break: break-all; }
+  .url-card-desc { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+
+  /* ── STEPS ── */
+  .steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 0; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 30px; bottom: 30px;
+    width: 1px;
+    background: var(--gray-300);
+  }
+  .step { display: flex; gap: 16px; padding-bottom: 24px; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step-num {
+    counter-increment: step;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num::after { content: counter(step); }
+  .step-body { padding-top: 5px; flex: 1; }
+  .step-title { font-size: 14px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+  .step-body p { font-size: 13px; color: var(--gray-700); margin-bottom: 8px; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--gray-900);
+    color: #d4d4d4;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 8px 0 4px;
+    white-space: pre;
+  }
+  .code-block .cmt  { color: #6a9955; }
+  .code-block .str  { color: #ce9178; }
+  .code-block .kw   { color: #569cd6; }
+  .code-block .var  { color: #9cdcfe; }
+  .code-inline {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    color: var(--gray-900);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* ── NOTICES ── */
+  .notice {
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .notice-icon { flex-shrink: 0; margin-top: 1px; }
+  .notice.info     { background: #e9f1fc; color: #0d51b5; border-left: 3px solid var(--brand-blue); }
+  .notice.tip      { background: #eaf6f1; color: #1a6b50; border-left: 3px solid #268e6c; }
+  .notice.warning  { background: #fff4e5; color: #8a4b08; border-left: 3px solid #da7b11; }
+  /* .todo is NOT part of the original DRiV template — added by this skill
+     to flag skipped/placeholder content distinctly from a normal warning. */
+  .notice.todo {
+    background: repeating-linear-gradient(45deg, #fff8ec, #fff8ec 10px, #fdf1d8 10px, #fdf1d8 20px);
+    color: #8a4b08;
+    border: 1px dashed #da7b11;
+    border-left: 3px dashed #da7b11;
+  }
+  .notice.todo strong { text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; }
+
+  /* ── SPEC TABLE ── */
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .spec-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gray-600);
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--gray-200);
+    background: var(--gray-75);
+  }
+  .spec-table td { padding: 9px 12px; border-bottom: 1px solid var(--gray-200); color: var(--gray-800); vertical-align: top; }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td:first-child { font-weight: 700; color: var(--gray-900); }
+
+  /* ── STATUS PILL (sidebar/table use) ── */
+  .nav-status {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 8px;
+    text-transform: uppercase;
+  }
+  .ns-progress { background: #fff4e5; color: #8a4b08; }
+  .ns-done     { background: #eaf6f1; color: #1a6b50; }
+
+  .status-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+  }
+  .sb-done { background: #eaf6f1; color: #1a6b50; }
+
+  .req-list { margin: 8px 0 0 18px; font-size: 13px; color: var(--gray-700); }
+  .req-list li { margin-bottom: 4px; }
+
+  /* ── PROGRESS CHECKLIST ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 4px 0; }
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    background: var(--gray-50);
+  }
+  .check-mark {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .check-mark svg { width: 12px; height: 12px; }
+  .cm-done { background: #eaf6f1; color: #268e6c; }
+  .check-body { flex: 1; }
+  .check-title { font-weight: 700; font-size: 13px; color: var(--gray-900); }
+  .check-note { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+  /* ── LIGHTHOUSE COMPARISON ── */
+  .lh-compare { display: flex; flex-direction: column; gap: 24px; margin: 16px 0; }
+  .lh-compare-page {
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    background: var(--gray-50);
+    overflow: hidden;
+  }
+  .lh-compare-page-title {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+  .lh-compare-page-title span {
+    font-size: 12px;
+    font-weight: 400;
+    font-family: var(--mono);
+    color: var(--gray-600);
+    margin-left: 8px;
+  }
+  .lh-compare-cols {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  .lh-compare-side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .lh-compare-side + .lh-compare-side {
+    border-top: 1px solid var(--gray-200);
+  }
+  .lh-compare-side-header {
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--gray-200);
+    background: #fff;
+  }
+  .lh-compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #000;
+  }
+  .lh-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .lh-score {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .lh-score-good { background: #eaf6f1; color: #1a6b50; }
+  .lh-score-ok   { background: #fff4e5; color: #8a4b08; }
+  .lh-score-bad  { background: #fdecea; color: #a1281c; }
+  .lh-compare-side img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lh-compare-pending {
+    padding: 24px;
+    text-align: center;
+    color: var(--gray-600);
+    font-size: 13px;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    border-top: 1px solid var(--gray-200);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: var(--gray-500);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 24px 20px 60px; }
+    .page-hero h1 { font-size: 24px; }
+    .url-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav"><a class="topnav-logo" href="#overview"><span class="mark">RA</span>Reynolds American</a><div class="topnav-divider"></div><span class="topnav-title">reynoldsamerican.com — EDS Migration</span><span class="topnav-badge">Docs</span></nav>
+<div class="layout">
+<nav class="sidebar" aria-label="Page navigation"><div class="sidebar-section"><div class="sidebar-label">Getting Started</div><a class="sidebar-link" href="#overview"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2zm7 0h5v5H9zM2 9h5v5H2zm7 0h5v5H9z"/></svg>Overview</a><a class="sidebar-link" href="#references"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"/></svg>Key references</a><a class="sidebar-link" href="#setup"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06l2.72 2.72 6.72-6.72a.75.75 0 011.06 0z"/></svg>Install &amp; run</a><a class="sidebar-link" href="#linting"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5zm1.75-.25a.25.25 0 00-.25.25v.5h13v-.5a.25.25 0 00-.25-.25H1.75zM1.5 5.5v6.75c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V5.5h-13z"/></svg>Linting &amp; CI</a></div><div class="sidebar-section"><div class="sidebar-label">Architecture</div><a class="sidebar-link" href="#block-routing"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1 3.5A1.5 1.5 0 012.5 2h2A1.5 1.5 0 016 3.5v2A1.5 1.5 0 014.5 7h-2A1.5 1.5 0 011 5.5v-2zm5.5 0A1.5 1.5 0 018 2h2a1.5 1.5 0 011.5 1.5v2A1.5 1.5 0 0110 7H8A1.5 1.5 0 016.5 5.5v-2zm-5.5 5A1.5 1.5 0 012.5 7h2A1.5 1.5 0 016 8.5v2A1.5 1.5 0 014.5 12h-2A1.5 1.5 0 011 10.5v-2zm5.5 0A1.5 1.5 0 018 7h2a1.5 1.5 0 011.5 1.5v2A1.5 1.5 0 0110 12H8A1.5 1.5 0 016.5 10.5v-2z"/></svg>Block-loading routing</a><a class="sidebar-link" href="#page-decoration"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>Page decoration</a><a class="sidebar-link" href="#eds-blocks"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1A1.5 1.5 0 001 2.5v11A1.5 1.5 0 002.5 15h11a1.5 1.5 0 001.5-1.5v-11A1.5 1.5 0 0013.5 1h-11zm8.4 1.3l-.1 1.6a.2.2 0 00.32.17l.55-.42.47.36a.2.2 0 00.32-.17l-.13-2.03h.8v11.4H4.4V2.3h6.5z"/></svg>EDS blocks</a><a class="sidebar-link" href="#block-library"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2A2.5 2.5 0 002 4.5v7A2.5 2.5 0 004.5 14h7a2.5 2.5 0 002.5-2.5v-7A2.5 2.5 0 0011.5 2h-7zM5 5.5A.5.5 0 015.5 5h5a.5.5 0 010 1h-5A.5.5 0 015 5.5zm0 2.5a.5.5 0 01.5-.5h5a.5.5 0 010 1h-5A.5.5 0 015 8zm.5 2a.5.5 0 000 1h3a.5.5 0 000-1h-3z"/></svg>Block library (DA)</a><a class="sidebar-link" href="#supporting-modules"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm8-3.25a.75.75 0 01.75.75v2.69l1.78 1.78a.75.75 0 11-1.06 1.06l-2-2A.75.75 0 017.25 8.5v-3a.75.75 0 01.75-.75z"/></svg>Supporting modules</a></div><div class="sidebar-section"><div class="sidebar-label">Content</div><a class="sidebar-link" href="#page-templates"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75V1.75zm8.755 3a2.25 2.25 0 012.25-2.25H14.5v9h-3.757c-.71 0-1.4.2-1.992.572l.004-7.322zm-1.504 7.324l.004-5.073-.002-2.253A2.25 2.25 0 005.003 2.5H1.5v9h3.757a3.75 3.75 0 011.994.574z"/></svg>Page templates</a><a class="sidebar-link" href="#migrated-pages"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0114.25 16H1.75A1.75 1.75 0 010 14.25V1.75zm1.75-.25a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V1.75a.25.25 0 00-.25-.25H1.75zM3.5 3.75c0-.192.168-.35.375-.35h8.25c.207 0 .375.158.375.35v1.5a.35.35 0 01-.375.35H3.875a.35.35 0 01-.375-.35v-1.5zm0 4c0-.192.168-.35.375-.35h8.25c.207 0 .375.158.375.35v1.5a.35.35 0 01-.375.35H3.875A.35.35 0 013.5 9.25v-1.5zm0 4c0-.192.168-.35.375-.35H8c.207 0 .375.158.375.35v1.5A.35.35 0 018 12.85H3.875a.35.35 0 01-.375-.35v-1.5z"/></svg>Migrated pages</a><a class="sidebar-link" href="#migration-tooling"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2zm7 0h5v5H9zM2 9h5v5H2zm7 0h5v5H9z"/></svg>Migration tooling</a></div><div class="sidebar-section"><div class="sidebar-label">Deployment</div><a class="sidebar-link" href="#deploying"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"/></svg>Deploying</a></div></nav>
+<main class="main"><div class="main-inner">
+<div class="page-hero" id="overview"><div class="page-hero-eyebrow">Reynolds American · EDS</div><h1>Reynolds American EDS Site</h1>
+<p class="page-hero-sub">The reynoldsamerican.com corporate site on Edge Delivery Services, built on the standard <code class="code-inline">aem-boilerplate</code> and authored through DA.live — 31 blocks, a consent-gated third-party loader, and a template-driven import. 11 pages are prototype-ready; the rest are untested.</p></div>
+<section class="doc-section">
+<h3>Purpose</h3><ul class="req-list"><li>Rebuild reynoldsamerican.com (home, company, responsibility, ESG, history, leadership, news and media) block by block on Edge Delivery Services, authored in DA.live and matched to the source site.</li></ul>
+<h3>Core engineering requirements</h3><ul class="req-list">
+<li>EDS block-based development only; <code class="code-inline">scripts/aem.js</code> is vendored and never edited.</li>
+<li>No build step; the only dependencies are lint tooling.</li>
+<li>Scope block CSS to <code class="code-inline">.blockname</code>; <code class="code-inline">fragment/fragment.js</code> is the only cross-block import. Shared helpers go in <code class="code-inline">/scripts/</code> (for example <code class="code-inline">media-modal.js</code>).</li>
+<li>Blocks decorate defensively: authors omit and add cells, so most blocks locate cells by content, not position.</li>
+<li>Third-party tags (OneTrust, GTM, Clarity) load only on production hosts and, where configured, only after consent.</li>
+<li>Every PR needs a <code class="code-inline">https://{branch}--reynoldsamerican--AdobeDrago.aem.page/{path}</code> preview link.</li></ul>
+<h3>Repository</h3>
+<table class="spec-table"><tbody><tr><td>Effort</td><td>Reynolds American → Edge Delivery Services</td></tr><tr><td>GitHub repo</td><td><code class="code-inline">AdobeDrago/reynoldsamerican</code> · branch <code class="code-inline">main</code> · 36 commits</td></tr><tr><td>Base</td><td><code class="code-inline">@adobe/aem-boilerplate</code> — <code class="code-inline">package.json</code> still carries the upstream name, repository and author fields</td></tr><tr><td>Dev model</td><td>EDS block-based only</td></tr><tr><td>Backend services</td><td>None; third-party tags only, loaded by <code class="code-inline">scripts/loader.js</code></td></tr><tr><td>Content source</td><td>DA.live — <code class="code-inline">adobedrago/reynoldsamerican</code></td></tr><tr><td>Reference site</td><td>reynoldsamerican.com</td></tr><tr><td>Testing</td><td>No test suite in the repo. The GitHub workflow runs lint only. Migration parity was checked with a pixel/computed-style gate recorded under <code class="code-inline">import-work/</code>.</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="references">
+<h2><span class="section-icon icon-blue"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"/></svg></span>Key references</h2>
+<div class="section-rule"></div>
+<div class="url-grid"><a class="url-card" href="https://github.com/AdobeDrago/reynoldsamerican" target="_blank" rel="noopener"><span class="url-card-label"><span class="dot dot-navy"></span>Code</span><span class="url-card-title">GitHub repo</span><span class="url-card-url">github.com/AdobeDrago/reynoldsamerican</span></a><a class="url-card" href="https://da.live/#/adobedrago/reynoldsamerican" target="_blank" rel="noopener"><span class="url-card-label"><span class="dot dot-navy"></span>Author</span><span class="url-card-title">DA.live</span><span class="url-card-url">da.live/#/adobedrago/reynoldsamerican</span></a><a class="url-card" href="https://main--reynoldsamerican--AdobeDrago.aem.page/" target="_blank" rel="noopener"><span class="url-card-label"><span class="dot dot-blue"></span>Preview</span><span class="url-card-title">main branch preview</span><span class="url-card-url">main--reynoldsamerican--AdobeDrago.aem.page</span></a><a class="url-card" href="https://main--reynoldsamerican--AdobeDrago.aem.live/" target="_blank" rel="noopener"><span class="url-card-label"><span class="dot dot-green"></span>Live</span><span class="url-card-title">main branch live</span><span class="url-card-url">main--reynoldsamerican--AdobeDrago.aem.live</span></a><a class="url-card" href="https://www.reynoldsamerican.com" target="_blank" rel="noopener"><span class="url-card-label"><span class="dot dot-orange"></span>Reference</span><span class="url-card-title">Source site</span><span class="url-card-url">reynoldsamerican.com</span><span class="url-card-desc">Source of truth this migration is matched against.</span></a></div>
+</section>
+<section class="doc-section" id="setup">
+<h2><span class="section-icon icon-blue"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"/></svg></span>Install &amp; run</h2>
+<div class="section-rule"></div>
+<ol class="steps"><li class="step"><div class="step-num"></div><div class="step-body"><div class="step-title">Clone and install</div><div class="code-block">git clone https://github.com/AdobeDrago/reynoldsamerican.git
+cd reynoldsamerican
+npm install</div></div></li><li class="step"><div class="step-num"></div><div class="step-body"><div class="step-title">Run the AEM CLI</div><div class="code-block">npx -y @adobe/aem-cli up</div><p>Starts the local dev server at <code class="code-inline">http://localhost:3000</code>, serving local code against previewed DA.live content. Check real markup first with <code class="code-inline">curl localhost:3000/&lt;path&gt;.plain.html</code>.</p></div></li></ol>
+</section>
+<section class="doc-section" id="linting">
+<h2><span class="section-icon icon-navy"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5zm1.75-.25a.25.25 0 00-.25.25v.5h13v-.5a.25.25 0 00-.25-.25H1.75zM1.5 5.5v6.75c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V5.5h-13z"/></svg></span>Linting &amp; CI</h2>
+<div class="section-rule"></div>
+<div class="code-block">npm run lint <span class="cmt"># lint:js (eslint, airbnb-base) + lint:css (stylelint-config-standard)</span>
+npm run lint:fix <span class="cmt"># auto-fixes both</span></div><div class="notice info"><span><code class="code-inline">.github/workflows/main.yaml</code> runs <code class="code-inline">npm ci</code> and <code class="code-inline">npm run lint</code> on every push — lint only, no build, deploy or test step. Deployment is handled by AEM Code Sync (see <a href="#deploying" style="color:inherit;">Deploying</a>).</span></div>
+</section>
+<section class="doc-section" id="block-routing">
+<h2><span class="section-icon icon-navy"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5zm1.75-.25a.25.25 0 00-.25.25v.5h13v-.5a.25.25 0 00-.25-.25H1.75zM1.5 5.5v6.75c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V5.5h-13z"/></svg></span>Block-loading routing</h2>
+<div class="section-rule"></div>
+<p><code class="code-inline">scripts/aem.js</code> handles block discovery, loading and lifecycle. The project's routing is <code class="code-inline">decorateMain()</code> in <code class="code-inline">scripts/scripts.js</code>, which runs in order:</p><table class="spec-table"><thead><tr><th>Pass</th><th>What it does</th></tr></thead><tbody><tr><td><code class="code-inline">decorateIcons</code></td><td>Standard icon decoration.</td></tr><tr><td><code class="code-inline">buildAutoBlocks</code></td><td>Inlines <code class="code-inline">/fragments/</code> links and converts <code class="code-inline">/widgets/</code> links into <code class="code-inline">widget</code> blocks.</td></tr><tr><td><code class="code-inline">decorateSections</code></td><td>Standard section wrapping.</td></tr><tr><td><code class="code-inline">decorateBlocks</code></td><td>Standard block decoration. Each block loads <code class="code-inline">blocks/&lt;name&gt;/&lt;name&gt;.js</code> and <code class="code-inline">.css</code>.</td></tr><tr><td><code class="code-inline">decorateButtons</code></td><td>Turns authored bold/italic links into buttons.</td></tr></tbody></table><p>Unlike some sibling projects, this repo has no custom Section Metadata handling in <code class="code-inline">scripts.js</code>.</p>
+</section>
+<section class="doc-section" id="page-decoration">
+<h2><span class="section-icon icon-purple"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg></span>Page decoration (<code class="code-inline">scripts/scripts.js</code>)</h2>
+<div class="section-rule"></div>
+<table class="spec-table"><thead><tr><th>Behavior</th><th>What triggers it</th></tr></thead><tbody><tr><td>Trusted Types policy</td><td>Runs at module load if <code class="code-inline">window.trustedTypes</code> exists; the CSP in <code class="code-inline">head.html</code> requires Trusted Types, so a default policy strips <code class="code-inline">srcdoc</code> attributes and script elements for some sinks.</td></tr><tr><td>loadEager</td><td>Sets <code class="code-inline">lang="en"</code>, decorates the page, adds <code class="code-inline">.appear</code>, loads the first section (waiting for its first image). Fonts load at 900px and wider or when already loaded.</td></tr><tr><td>loadLazy</td><td>Loads the header, remaining sections, scrolls to a URL hash, loads the footer, <code class="code-inline">lazy-styles.css</code>, fonts, then the lazy third-party phase.</td></tr><tr><td>loadDelayed</td><td>Runs 3 seconds after page load and starts the delayed third-party phase.</td></tr><tr><td>buildAutoBlocks → fragments</td><td>Any <code class="code-inline">a[href*="/fragments/"]</code> outside a <code class="code-inline">.fragment</code> block is replaced by that fragment's content.</td></tr><tr><td>buildAutoBlocks → widgets</td><td>Any <code class="code-inline">a[href*="/widgets/"]</code> becomes a <code class="code-inline">widget</code> block.</td></tr><tr><td>decorateButtons</td><td>A link alone in a paragraph becomes a button only if authored bold or italic: bold = <code class="code-inline">primary</code>, italic = <code class="code-inline">secondary</code>, both = <code class="code-inline">accent</code>.</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="eds-blocks">
+<h2><span class="section-icon icon-green"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1A1.5 1.5 0 001 2.5v11A1.5 1.5 0 002.5 15h11a1.5 1.5 0 001.5-1.5v-11A1.5 1.5 0 0013.5 1h-11zm8.4 1.3l-.1 1.6a.2.2 0 00.32.17l.55-.42.47.36a.2.2 0 00.32-.17l-.13-2.03h.8v11.4H4.4V2.3h6.5z"/></svg></span>EDS blocks</h2>
+<div class="section-rule"></div>
+<p>31 blocks, roughly grouped: <strong>heroes</strong> (<code class="code-inline">hero</code>, <code class="code-inline">hero-banner</code>); <strong>card grids</strong> (<code class="code-inline">cards</code>, <code class="code-inline">cards-foundation</code>, <code class="code-inline">cards-highlight</code>, <code class="code-inline">cards-image-overlay</code>, <code class="code-inline">cards-leadership</code>, <code class="code-inline">cards-news</code>, <code class="code-inline">cards-topic</code>); <strong>carousels</strong> (<code class="code-inline">carousel-news</code>, <code class="code-inline">carousel-stats</code>, <code class="code-inline">carousel-stewardship</code>); <strong>columns</strong> (<code class="code-inline">columns</code>, <code class="code-inline">columns-article</code>, <code class="code-inline">columns-benefits</code>, <code class="code-inline">columns-intro</code>, <code class="code-inline">columns-media</code>); <strong>news listing tools</strong> (<code class="code-inline">news-filter</code>, <code class="code-inline">pagination</code>, <code class="code-inline">search</code>); <strong>page-specific</strong> (<code class="code-inline">timeline</code>, <code class="code-inline">era-legend</code>, <code class="code-inline">risk-continuum</code>); and <strong>shell and utility</strong> (<code class="code-inline">header</code>, <code class="code-inline">footer</code>, <code class="code-inline">fragment</code>, <code class="code-inline">widget</code>, <code class="code-inline">accordion-faq</code>, <code class="code-inline">embed-video</code>, <code class="code-inline">table-legal</code>, <code class="code-inline">tabs-grant</code>).</p><table class="spec-table"><thead><tr><th>Block</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/accordion-faq" target="_blank" rel="noopener">accordion-faq</a></td><td>FAQ items as animated <code class="code-inline">&lt;details&gt;</code> disclosures; honours reduced-motion.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards" target="_blank" rel="noopener">cards</a></td><td>Carousel of article cards. Rows: image | date | read time | linked title. A one-cell link-only row becomes the closing "View All" slide.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-foundation" target="_blank" rel="noopener">cards-foundation</a></td><td>Logo panel above a coloured description panel, one card per row (logo | description).</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-highlight" target="_blank" rel="noopener">cards-highlight</a></td><td>Short highlight tiles: icon badge + title, contact boxes, quotes, coloured pillar panels. Options: <code class="code-inline">contact</code>, <code class="code-inline">contact-2</code>, <code class="code-inline">no-box</code>, <code class="code-inline">quote</code>, <code class="code-inline">quote-2</code>, <code class="code-inline">icon-left</code>, <code class="code-inline">cyan-orange-yellow</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-image-overlay" target="_blank" rel="noopener">cards-image-overlay</a></td><td>Photo tiles with the title overlaid on the image; a linked title makes the whole tile a link.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-leadership" target="_blank" rel="noopener">cards-leadership</a></td><td>Executive portrait grid with name and title over the photo. A row without a heading is a quote tile; a bio opens in a dialog when the name is not linked.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-news" target="_blank" rel="noopener">cards-news</a></td><td>News teaser grid linking to articles (image | date | read time | title). Tolerates missing cells. Options: <code class="code-inline">text-list</code>, <code class="code-inline">featured-first</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/cards-topic" target="_blank" rel="noopener">cards-topic</a></td><td>"Discover more" round image links to topic pages, with an optional intro row. Options: <code class="code-inline">light</code>, <code class="code-inline">blue-image-orange</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/carousel-news" target="_blank" rel="noopener">carousel-news</a></td><td>Sliding news cards with prev/next and dots. Options: <code class="code-inline">white-cards</code>; <code class="code-inline">video</code> plays Vimeo/YouTube links in a modal.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/carousel-stats" target="_blank" rel="noopener">carousel-stats</a></td><td>One statistic at a time with arrows and dots (statistic | description).</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/carousel-stewardship" target="_blank" rel="noopener">carousel-stewardship</a></td><td>One image + text panel at a time with a "1 – 3" counter and wrap-around arrows.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/columns" target="_blank" rel="noopener">columns</a></td><td>Boilerplate columns: column count class and image-column flag.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/columns-article" target="_blank" rel="noopener">columns-article</a></td><td>Article body beside a narrow byline sidebar (main | aside); a missing second cell renders full width.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/columns-benefits" target="_blank" rel="noopener">columns-benefits</a></td><td>Benefits list beside a panel of icon highlight items, with an optional spanning heading row.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/columns-intro" target="_blank" rel="noopener">columns-intro</a></td><td>Fixed two-column intro: a statement on the left and a summary panel on the right.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/columns-media" target="_blank" rel="noopener">columns-media</a></td><td>Columns of text, images and CTAs; an image-only cell becomes a media column; video links open in the media modal. Options include <code class="code-inline">dark</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/embed-video" target="_blank" rel="noopener">embed-video</a></td><td>Responsive lazy video player for YouTube, Vimeo or direct mp4/webm/mov links; loads on click with a poster, on scroll without one.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/era-legend" target="_blank" rel="noopener">era-legend</a></td><td>Sticky bar of in-page jump links (e.g. the Our History eras); marks the link whose target has scrolled under it.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/footer" target="_blank" rel="noopener">footer</a></td><td>Loads the fragment named by <code class="code-inline">footer</code> metadata and builds a rainbow bar plus social, stock and link groups.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/fragment" target="_blank" rel="noopener">fragment</a></td><td>Includes another page by path; exports <code class="code-inline">loadFragment</code>, the only cross-block import.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/header" target="_blank" rel="noopener">header</a></td><td>Loads the fragment named by <code class="code-inline">nav</code> metadata; logo, main navigation and a search button/field. Desktop layout from 1150px.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/hero" target="_blank" rel="noopener">hero</a></td><td>Image row, content row and optional option rows: <code class="code-inline">Position</code>, <code class="code-inline">Height</code>, <code class="code-inline">Overlay</code>, <code class="code-inline">Link</code>, <code class="code-inline">Video</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/hero-banner" target="_blank" rel="noopener">hero-banner</a></td><td>Page-opening banner with background image or video and overlaid content. Options include <code class="code-inline">logo</code> and <code class="code-inline">video-background</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/news-filter" target="_blank" rel="noopener">news-filter</a></td><td>Category dropdown (navigates to the category listing) plus a search field that submits to the search page.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/pagination" target="_blank" rel="noopener">pagination</a></td><td>Numbered page controls for news listings, authored as a link list or as <code class="code-inline">Pages</code>/<code class="code-inline">Param</code> config rows.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/risk-continuum" target="_blank" rel="noopener">risk-continuum</a></td><td>Interactive Risk Continuum chart: desktop and mobile SVGs whose "+" buttons open product dialogs built from the product rows.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/search" target="_blank" rel="noopener">search</a></td><td>Search results page logic: reads <code class="code-inline">?s=</code> or <code class="code-inline">?q=</code>, paginates 10 results per page, shows excerpts of up to 55 words from the index.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/table-legal" target="_blank" rel="noopener">table-legal</a></td><td>Bordered data table for legal pages; first row is the header unless <code class="code-inline">no-header</code>.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/tabs-grant" target="_blank" rel="noopener">tabs-grant</a></td><td>Tabs where a panel holding only a link to a <code class="code-inline">/fragments/</code> path loads that fragment.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/timeline" target="_blank" rel="noopener">timeline</a></td><td>History timeline grouped into eras with dated entries and captioned images; images open in the media modal.</td></tr><tr><td><a href="https://github.com/AdobeDrago/reynoldsamerican/tree/main/blocks/widget" target="_blank" rel="noopener">widget</a></td><td>Loads <code class="code-inline">widgets/&lt;folder&gt;/&lt;name&gt;.{html,css,js}</code> for a link to <code class="code-inline">/widgets/…</code>.</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="block-library">
+<h2><span class="section-icon icon-green"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1A1.5 1.5 0 001 2.5v11A1.5 1.5 0 002.5 15h11a1.5 1.5 0 001.5-1.5v-11A1.5 1.5 0 0013.5 1h-11zm8.4 1.3l-.1 1.6a.2.2 0 00.32.17l.55-.42.47.36a.2.2 0 00.32-.17l-.13-2.03h.8v11.4H4.4V2.3h6.5z"/></svg></span>Block library (DA.live)</h2>
+<div class="section-rule"></div>
+<p>Authors insert blocks from the DA block library. It lives at <a href="https://da.live/#/adobedrago/reynoldsamerican/library" target="_blank" rel="noopener" style="color:var(--brand-blue);">da.live/#/adobedrago/reynoldsamerican/library</a> and is DA content, not repo code.</p><table class="spec-table"><thead><tr><th>Path</th><th>What it holds</th></tr></thead><tbody><tr><td><code class="code-inline">/library/blocks</code> (folder)</td><td>27 block pages, one per authorable block: <code class="code-inline">accordion-faq</code>, <code class="code-inline">cards</code>, <code class="code-inline">cards-foundation</code>, <code class="code-inline">cards-highlight</code>, <code class="code-inline">cards-image-overlay</code>, <code class="code-inline">cards-leadership</code>, <code class="code-inline">cards-news</code>, <code class="code-inline">cards-topic</code>, <code class="code-inline">carousel-news</code>, <code class="code-inline">carousel-stats</code>, <code class="code-inline">carousel-stewardship</code>, <code class="code-inline">columns</code>, <code class="code-inline">columns-article</code>, <code class="code-inline">columns-benefits</code>, <code class="code-inline">columns-intro</code>, <code class="code-inline">columns-media</code>, <code class="code-inline">embed-video</code>, <code class="code-inline">era-legend</code>, <code class="code-inline">hero</code>, <code class="code-inline">hero-banner</code>, <code class="code-inline">news-filter</code>, <code class="code-inline">pagination</code>, <code class="code-inline">risk-continuum</code>, <code class="code-inline">search</code>, <code class="code-inline">table-legal</code>, <code class="code-inline">tabs-grant</code>, <code class="code-inline">timeline</code>.</td></tr><tr><td><code class="code-inline">/library/blocks</code> (sheet)</td><td>Library index sheet that registers the block pages with the editor.</td></tr><tr><td><code class="code-inline">/library/templates</code> (folder)</td><td>Page templates for authors. The contents could not be listed with the access used for this page.</td></tr><tr><td><code class="code-inline">/library/templates</code> (sheet)</td><td>Library index sheet for the templates.</td></tr></tbody></table><div class="notice info"><span>Not in the library: <code class="code-inline">header</code>, <code class="code-inline">footer</code>, <code class="code-inline">fragment</code> and <code class="code-inline">widget</code>. Library page descriptions were not read; the block descriptions above come from the code.</span></div>
+</section>
+<section class="doc-section" id="supporting-modules">
+<h2><span class="section-icon icon-orange"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2A2.5 2.5 0 002 4.5v7A2.5 2.5 0 004.5 14h7a2.5 2.5 0 002.5-2.5v-7A2.5 2.5 0 0011.5 2h-7zM5 5.5A.5.5 0 015.5 5h5a.5.5 0 010 1h-5A.5.5 0 015 5.5zm0 2.5a.5.5 0 01.5-.5h5a.5.5 0 010 1h-5A.5.5 0 015 8zm.5 2a.5.5 0 000 1h3a.5.5 0 000-1h-3z"/></svg></span>Supporting modules (<code class="code-inline">scripts/</code>)</h2>
+<div class="section-rule"></div>
+<table class="spec-table"><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="code-inline">aem.js</code></td><td>Vendored boilerplate library; never edited.</td></tr><tr><td><code class="code-inline">scripts.js</code></td><td>Page decoration and phase loading (see above).</td></tr><tr><td><code class="code-inline">loader.js</code></td><td>Third-party script loader driven by the DA sheet <code class="code-inline">/configs/site-config</code> (served as <code class="code-inline">/configs/site-config.json</code>). One tab per phase, <code class="code-inline">lazy</code> and <code class="code-inline">delayed</code>; an eager tab is ignored. Columns: <code class="code-inline">key</code> (<code class="code-inline">script.&lt;name&gt;</code>), <code class="code-inline">value</code> (https URL, <code class="code-inline">data-*</code> attributes after <code class="code-inline">#</code>) and <code class="code-inline">OneTrustConsentGroup</code> (e.g. <code class="code-inline">C0002|C0004</code>; empty = no consent needed). Only OneTrust, GTM and Clarity URLs are accepted.</td></tr><tr><td><code class="code-inline">media-modal.js</code></td><td>Shared dialog for video (Vimeo/YouTube embed URLs, privacy-friendly domains) and images. Exports <code class="code-inline">videoEmbedUrl</code> and <code class="code-inline">openMediaModal</code>; imported on demand by <code class="code-inline">carousel-news</code>, <code class="code-inline">columns-media</code> and <code class="code-inline">timeline</code>. Its CSS is <code class="code-inline">styles/media-modal.css</code>.</td></tr></tbody></table><h3>Loader behavior</h3><table class="spec-table"><thead><tr><th>Aspect</th><th>Behavior</th></tr></thead><tbody><tr><td>Production only</td><td>Tags load only on <code class="code-inline">www.reynoldsamerican.com</code> and <code class="code-inline">reynoldsamerican.com</code>. Elsewhere only OneTrust loads.</td></tr><tr><td>Testing</td><td>On <code class="code-inline">*.aem.page</code> and localhost: <code class="code-inline">?martech=on</code> loads the tags, <code class="code-inline">?consent=accept</code> or <code class="code-inline">?consent=decline</code> forces the decision.</td></tr><tr><td>Publishing</td><td>The sheet must be published for <code class="code-inline">*.aem.live</code> and production. Anyone who can edit it controls what runs on the site, so limit edit and publish rights like code.</td></tr><tr><td>Saved choice</td><td>OneTrust's own cookies (<code class="code-inline">OptanonConsent</code>, <code class="code-inline">OptanonAlertBoxClosed</code>).</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="page-templates">
+<h2><span class="section-icon icon-purple"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg></span>Page templates</h2>
+<div class="section-rule"></div>
+<p>Only the prototype-ready pages (see Migrated pages) have been tested. The import was driven by eight page templates, defined in <code class="code-inline">tools/importer/page-templates.json</code> with one importer script per template under <code class="code-inline">tools/importer/</code>. The count is the number of source URLs mapped to each template.</p><table class="spec-table"><thead><tr><th>Template</th><th>Source URLs</th><th>Description</th></tr></thead><tbody><tr><td><code class="code-inline">news-article</code></td><td>115</td><td>Article page with title, byline sidebar and rich text body, followed by a related news card list</td></tr><tr><td><code class="code-inline">content-page</code></td><td>26</td><td>Section landing page with hero banner, media-and-text columns, card grids and a discover-more topic band</td></tr><tr><td><code class="code-inline">news-category</code></td><td>13</td><td>Category listing with a filter bar, a grid of news cards and pagination</td></tr><tr><td><code class="code-inline">person-profile</code></td><td>10</td><td>Profile page with portrait, name, role and rich text biography</td></tr><tr><td><code class="code-inline">legal-page</code></td><td>4</td><td>Long-form text page with a page title, rich text body and legal tables</td></tr><tr><td><code class="code-inline">landing-page</code></td><td>3</td><td>Landing page with full-width hero banner, multi-block feature sections, card grids and a news carousel</td></tr><tr><td><code class="code-inline">news-release-listing</code></td><td>2</td><td>Listing page with page title, intro text, a year filter sidebar and a dated list of release headlines</td></tr><tr><td><code class="code-inline">tag-listing</code></td><td>1</td><td>Tag archive page with a title and a plain list of tagged articles</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="migrated-pages">
+<h2><span class="section-icon icon-seafoam"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.75C4 .784 4.784 0 5.75 0h5.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0114.25 16h-8.5A1.75 1.75 0 014 14.25V1.75zM5.75 1.5a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h8.5a.25.25 0 00.25-.25V6h-2.75A1.75 1.75 0 0110 4.25V1.5H5.75z"/></svg></span>Migrated pages</h2>
+<div class="section-rule"></div>
+<p>Only <strong>11 pages</strong> are prototype-ready. They were built and checked against reynoldsamerican.com. <strong>All other pages have not been tested</strong>, even where a document exists in DA or a URL appears in the sitemap.</p><h3>Prototype-ready</h3><table class="spec-table"><thead><tr><th>Path (preview link)</th><th>Page</th><th>Template</th><th>Status</th></tr></thead><tbody><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/</a></td><td>Home</td><td><code class="code-inline">landing-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/who-we-are/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/who-we-are/</a></td><td>Who We Are</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/leadership/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/leadership/</a></td><td>Leadership</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/our-history/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/our-history/</a></td><td>Our History</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/reducing-harm/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/reducing-harm/</a></td><td>Reducing Harm</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/esg-reports/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/esg-reports/</a></td><td>ESG Reports</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/media-center/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/media-center/</a></td><td>Media Center</td><td><code class="code-inline">content-page</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/news-category/press-releases/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/news-category/press-releases/</a></td><td>Press releases category</td><td><code class="code-inline">news-category</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/news/velo-nicotine-pouches-receive-u-s-fda-marketing-authorization/</a></td><td>News article: VELO nicotine pouches FDA marketing authorization</td><td><code class="code-inline">news-article</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/" target="_blank" rel="noopener" style="color:var(--brand-blue);">/news/reynolds-american-unveils-50000-square-foot-mural-on-reynolds-boulevard/</a></td><td>News article: 50,000 square foot mural on Reynolds Boulevard</td><td><code class="code-inline">news-article</code></td><td><span class="nav-status ns-done">Prototype ready</span></td></tr><tr><td><a href="https://main--reynoldsamerican--AdobeDrago.aem.page/?s" target="_blank" rel="noopener" style="color:var(--brand-blue);">/?s</a></td><td>Search results</td><td>—</td><td><span class="nav-status ns-done">Prototype ready</span></td></tr></tbody></table><h3>Not tested</h3><p>The published <code class="code-inline">sitemap.xml</code> on <code class="code-inline">main--reynoldsamerican--adobedrago.aem.live</code> lists 211 URLs. Excluding the 11 above and the <code class="code-inline">/nav</code> and <code class="code-inline">/footer</code> fragments, the remaining pages are untested:</p><table class="spec-table"><thead><tr><th>Area</th><th>Approx. count</th><th>Notes</th></tr></thead><tbody><tr><td><code class="code-inline">/news/…</code></td><td>116</td><td>Other news articles and press releases</td></tr><tr><td><code class="code-inline">/news-category/…</code></td><td>35</td><td>Other category and tag listings</td></tr><tr><td><code class="code-inline">/people/…</code></td><td>10</td><td>Leadership profiles</td></tr><tr><td>Top-level pages</td><td>37</td><td>Includes <code class="code-inline">/environment</code>, <code class="code-inline">/product-stewardship</code>, <code class="code-inline">/responsible-marketing</code>, <code class="code-inline">/careers</code>, <code class="code-inline">/contact</code>, <code class="code-inline">/privacy-policy</code>, <code class="code-inline">/ca-privacy-notice</code>, <code class="code-inline">/accessibility-statement</code>, <code class="code-inline">/eeo-aa</code> and others</td></tr></tbody></table><div class="notice warning"><span>Counts come from the sitemap and are approximate. Page templates other than the ones used by the prototype-ready pages (<code class="code-inline">landing-page</code>, <code class="code-inline">content-page</code>, <code class="code-inline">news-category</code>, <code class="code-inline">news-article</code>) should be treated as untested too: <code class="code-inline">legal-page</code>, <code class="code-inline">person-profile</code>, <code class="code-inline">news-release-listing</code>, <code class="code-inline">tag-listing</code>.</span></div>
+</section>
+<section class="doc-section" id="migration-tooling">
+<h2><span class="section-icon icon-orange"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2A2.5 2.5 0 002 4.5v7A2.5 2.5 0 004.5 14h7a2.5 2.5 0 002.5-2.5v-7A2.5 2.5 0 0011.5 2h-7zM5 5.5A.5.5 0 015.5 5h5a.5.5 0 010 1h-5A.5.5 0 015 5.5zm0 2.5a.5.5 0 01.5-.5h5a.5.5 0 010 1h-5A.5.5 0 015 8zm.5 2a.5.5 0 000 1h3a.5.5 0 000-1h-3z"/></svg></span>Migration tooling</h2>
+<div class="section-rule"></div>
+<table class="spec-table"><thead><tr><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="code-inline">tools/importer/</code></td><td>Per-template importer scripts (<code class="code-inline">content-page</code>, <code class="code-inline">landing-page</code>, <code class="code-inline">legal-page</code>, <code class="code-inline">news-article</code>, <code class="code-inline">news-category</code>, <code class="code-inline">news-release-listing</code>, <code class="code-inline">person-profile</code>, <code class="code-inline">tag-listing</code>), <code class="code-inline">page-templates.json</code> and block <code class="code-inline">parsers/</code> (21 parsers, one per custom block).</td></tr><tr><td><code class="code-inline">import-work/</code></td><td>Working files from the home-page pilot: captured pages, a parity gate (pixel and computed-style comparison at 1440 and 1280 widths) and a rebuild ledger.</td></tr><tr><td>Served?</td><td>No. <code class="code-inline">.hlxignore</code> excludes <code class="code-inline">tools/importer/</code>, <code class="code-inline">import-work/</code>, <code class="code-inline">.migration/</code> and <code class="code-inline">migration-work/</code>.</td></tr></tbody></table>
+</section>
+<section class="doc-section" id="deploying">
+<h2><span class="section-icon icon-navy"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5zm1.75-.25a.25.25 0 00-.25.25v.5h13v-.5a.25.25 0 00-.25-.25H1.75zM1.5 5.5v6.75c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V5.5h-13z"/></svg></span>Deploying</h2>
+<div class="section-rule"></div>
+<p>There is no build or deploy script in <code class="code-inline">package.json</code>. The AEM Code Sync GitHub App syncs code to preview and live on every push. Merging <code class="code-inline">main</code> ships code; content publishes separately.</p><ol class="steps"><li class="step"><div class="step-num"></div><div class="step-body"><div class="step-title">Push to a feature branch</div><p>AEM Code Sync publishes it to <code class="code-inline">https://&lt;branch&gt;--reynoldsamerican--AdobeDrago.aem.page/</code>.</p></div></li><li class="step"><div class="step-num"></div><div class="step-body"><div class="step-title">Open a PR to <code class="code-inline">main</code></div><p>CI runs lint. The PR needs a preview link for a changed path or it is rejected.</p></div></li><li class="step"><div class="step-num"></div><div class="step-body"><div class="step-title">Merge to main</div><p>AEM Code Sync updates <code class="code-inline">main--reynoldsamerican--AdobeDrago.aem.live</code>.</p></div></li></ol><div class="notice info"><span>All committed files are served unless excluded in <code class="code-inline">.hlxignore</code>. That file currently excludes <code class="code-inline">docs/*</code>, so this page is not published; remove that line to serve it.</span></div>
+</section>
+<div class="doc-footer"><span>Reynolds American — AEM → Edge Delivery Services · docs/</span></div>
+</div>
+</main>
+</div>
+<script>
+(() => {
+  const links = document.querySelectorAll('.sidebar-link[href^="#"], .sidebar-project[href^="#"]');
+  const sections = new Map();
+  links.forEach((link) => {
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    if (target) sections.set(target, link);
+  });
+
+  const setActive = (link) => {
+    links.forEach((l) => l.classList.toggle('active', l === link));
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting);
+    if (!visible.length) return;
+    visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    setActive(sections.get(visible[0].target));
+  }, { rootMargin: '-64px 0px -70% 0px', threshold: 0 });
+
+  sections.forEach((_, target) => observer.observe(target));
+})();
+</script>
+</body>
+</html>
